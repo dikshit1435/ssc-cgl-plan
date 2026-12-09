@@ -84,8 +84,22 @@ def main():
     quiz_log = opt("--quiz-log", "")
     now = dt.datetime.now(IST)
     run = {"at": now.strftime("%Y-%m-%d %H:%M IST"), "sources": []}
+    news_log = opt("--news-log", "")
+    pib = None
+    if news_log and os.path.exists(news_log):
+        m = re.search(r"PIB feed items: en (\d+), hi (\d+)", open(news_log, encoding="utf-8", errors="replace").read())
+        if m:
+            pib = (int(m.group(1)), int(m.group(2)))
     for sid, name, url, kind in sources(now.date()):
-        run["sources"].append(dict(id=sid, name=name, **probe(url, kind)))
+        if pib is not None and sid in ("pib_en", "pib_hi"):
+            n = pib[0] if sid == "pib_en" else pib[1]
+            run["sources"].append(dict(id=sid, name=name, ok=n > 0, code=200 if n else 403, items=n,
+                                       note="Working (daily news job)" if n else "Blocked or empty for the daily news job"))
+            continue
+        res = probe(url, kind)
+        if sid == "pib_rel" and not res["ok"]:
+            res["note"] += " - quiz skips PIB pages and uses PIB items from the daily news instead"
+        run["sources"].append(dict(id=sid, name=name, **res))
     if quiz_log and os.path.exists(quiz_log):
         lines = [l.strip() for l in open(quiz_log, encoding="utf-8", errors="replace") if l.startswith("sources ")]
         run["quiz"] = lines[-1][:400] if lines else "Quiz step printed no summary (it may have failed)"
