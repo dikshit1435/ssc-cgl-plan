@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>CGL Student Admin</title>
+<title>Namaste SSC · Student Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -124,7 +124,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header class="top" id="top" hidden>
-  <div class="row"><h1>CGL Students</h1><span class="mutd" id="who"></span><button class="btn ghost" id="theme" title="Theme">◐</button><label class="trkm" title="Full = every click is saved. Lean = only test and quiz results are saved (uses far fewer free Firestore writes).">Tracking <select id="trkMode" aria-label="Tracking mode"><option value="full">Full</option><option value="lean">Lean (save quota)</option></select></label><button class="btn ghost" id="reload">↻ Refresh</button><button class="btn ghost" id="out">Sign out</button></div>
+  <div class="row"><h1>Namaste SSC · Students</h1><span class="mutd" id="who"></span><button class="btn ghost" id="theme" title="Theme">◐</button><label class="trkm" title="Full = every click is saved. Lean = only test and quiz results are saved (uses far fewer free Firestore writes).">Tracking <select id="trkMode" aria-label="Tracking mode"><option value="full">Full</option><option value="lean">Lean (save quota)</option></select></label><button class="btn ghost" id="reload">↻ Refresh</button><button class="btn ghost" id="out">Sign out</button></div>
   <nav class="tabs" id="tabs"><a href="#overview">Overview</a><a href="#students">Students</a><a href="#ca">Current affairs</a><a href="#news">News</a><a href="#ask">Ask<span class="hide-s"> about your students</span></a><a href="#export">Export</a></nav>
 </header>
 <main id="main"><p class="loading">Loading…</p></main>
@@ -309,7 +309,7 @@ async function boot() {
 
 function signInView(msg) {
   $('top').hidden = true;
-  main.innerHTML = `<div class="center"><div class="signin card"><h1>Student admin</h1><p class="soft">SSC CGL Roadmap · sign in with the admin Google account.</p>
+  main.innerHTML = `<div class="center"><div class="signin card"><h1>Student admin</h1><p class="soft">Namaste SSC · sign in with the admin Google account.</p>
   <button class="btn gbtn" id="gsign"><span class="gg"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>Sign in with Google</button>
   ${msg ? `<p class="err" role="alert">${msg}</p>` : ''}</div></div>`;
   $('gsign').onclick = async e => { e.target.disabled = true; try { await FB.signIn(); } catch (x) { signInView(/popup-closed|cancelled/.test(x.code || '') ? '' : esc('Sign-in failed: ' + (x.code || x.message))); } };
@@ -369,7 +369,7 @@ function viewOverview() {
   USERS.forEach(u => Object.entries((u.sum || {}).tp || {}).forEach(([k, v]) => { const w = weak[k] || (weak[k] = {n: topicLabel(k, v), a: 0, c: 0, who: 0}); w.a += (v.a || 0) + (v.pa || 0); w.c += (v.c || 0) + (v.pc || 0); w.who++; }));
   const weakL = Object.values(weak).filter(w => w.a >= 5).sort((a, b) => a.c / a.a - b.c / b.a).slice(0, 6);
   const li = r => `<a class="li" href="#s=${encodeURIComponent(r.id)}"><span class="who">${avatar(r.u)}<span>${esc(r.name)}<small>Week ${r.week} · day ${r.day} · ${ago(r.lastSeen)}</small></span></span><span class="v">${r.pct}%</span></a>`;
-  main.innerHTML = `<div class="tiles">
+  main.innerHTML = `<div id="srcH"></div><div class="tiles">
     ${[[N, 'students'], [act1, 'active today'], [act7, 'active in 7 days'], [avg + '%', 'average progress'], [n0(mocks), 'mocks taken'], [hrs + ' h', 'total active time'], [n0(vids), 'videos played']].map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
   <div class="two sec">
     <div class="card"><h2>Top performers</h2><p class="mutd" style="margin:2px 0 10px">By % of plan done</p><div class="list">${rank.slice(0, 5).map(li).join('') || '<p class="soft">No students yet.</p>'}</div></div>
@@ -381,6 +381,24 @@ function viewOverview() {
       <div class="caxis"><span>${dt(buckets[0].d)}</span><span>today</span></div></div>
     <div class="card"><h2>Weakest topics (all students)</h2><p class="mutd" style="margin:2px 0 10px">Practice accuracy, topics with 5+ answers</p><div class="list">${weakL.map(w => `<div class="li"><span>${esc(w.n)} <small class="soft">· ${w.who} student${w.who > 1 ? 's' : ''}, ${w.a} answers</small></span><span class="v">${pct(w.c, w.a)}%</span></div>`).join('') || '<p class="soft">Not enough practice yet.</p>'}</div></div>
   </div>`;
+  srcHealth('srcH', false);
+}
+
+
+/* ---------------- daily news source health (written by the GitHub job: data/source_status.json) ---------------- */
+async function srcHealth(id, full) {
+  const box = document.getElementById(id); if (!box) return;
+  const st = await fetch('data/source_status.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!st || !st.runs || !st.runs.length) { if (full) box.innerHTML = '<div class="card sec"><h2>News sources</h2><p class="soft" style="margin-top:6px">No source check yet. It runs every morning at 6:30 am.</p></div>'; return; }
+  const run = st.runs[0], bad = run.sources.filter(x => !x.ok);
+  const ageH = (Date.now() - Date.parse(run.at.replace(' IST', '+05:30').replace(' ', 'T'))) / 36e5;
+  const stale = !(ageH < 30);
+  if (!full && !bad.length && !stale) { box.innerHTML = `<div class="card sec" style="padding:10px 14px"><span class="tag ok">News sources OK</span> <span class="mutd">checked ${esc(run.at)} · ${run.ca_today || 0} new quiz items today</span></div>`; return; }
+  const since = s => { let n = 0; for (const r of st.runs) { const x = (r.sources || []).find(y => y.id === s.id); if (x && !x.ok) n++; else break; } return n; };
+  const rows = run.sources.map(x => `<div class="li"><span>${x.ok ? '✅' : '❌'} <b>${esc(x.name)}</b> <small class="soft">· ${esc(x.note)}${x.ok ? '' : ' · failing ' + since(x) + ' run' + (since(x) > 1 ? 's' : '') + ' in a row'}</small></span><span class="v">${x.items} items</span></div>`).join('');
+  box.innerHTML = `<div class="card sec" style="${bad.length || stale ? 'border:2px solid #dc2626' : ''}"><h2>News sources ${bad.length ? `<span class="tag bad">${bad.length} not working</span>` : '<span class="tag ok">all working</span>'}${stale ? ' <span class="tag bad">daily job did not run</span>' : ''}</h2>
+  <p class="mutd" style="margin:2px 0 10px">Checked ${esc(run.at)} by the daily GitHub job · newest quiz item ${esc(run.ca_latest || '—')} · ${run.ca_today || 0} new today · newest news ${esc(run.news_latest || '—')}</p>
+  <div class="list">${rows}</div>${run.quiz ? `<p class="mutd" style="margin-top:8px">Quiz run: ${esc(run.quiz)}</p>` : ''}</div>`;
 }
 
 /* ---------------- students table ---------------- */
@@ -646,8 +664,9 @@ async function viewNews() {
 }
 function drawNews() {
   const days = (NWS.n && NWS.n.days) || [];
-  main.innerHTML = `<div class="card"><h2>News</h2><p class="soft" style="margin-top:4px">Written every morning by the GitHub job from PIB (fallback: DD News / All India Radio). ${NWS.n && NWS.n.updated ? 'Last update ' + esc(NWS.n.updated) + '.' : 'No news file yet.'} Hide an item and students stop seeing it.</p></div>
+  main.innerHTML = `<div id="srcN"></div><div class="card"><h2>News</h2><p class="soft" style="margin-top:4px">Written every morning by the GitHub job from PIB (fallback: DD News / All India Radio). ${NWS.n && NWS.n.updated ? 'Last update ' + esc(NWS.n.updated) + '.' : 'No news file yet.'} Hide an item and students stop seeing it.</p></div>
   ${days.map(d => `<div class="card sec"><h2>${esc(d.date)} <span class="mutd">· ${(d.items || []).length} items</span></h2>${(d.items || []).map(x => { const h = !!NWS.hidden[x.id]; return `<div class="qrow${h ? ' hid' : ''}"><div><p><span class="tag">${esc(x.cat || '')}</span> <b>${esc(x.title_en || x.title_hi || '')}</b></p>${x.title_hi && x.title_en ? `<p class="mutd">${esc(x.title_hi)}</p>` : ''}<p class="mutd">${esc(x.ministry || '')}${x.source ? ' · ' + esc(x.source) : ''}${x.url_en || x.url_hi ? ` · <a href="${esc(x.url_en || x.url_hi)}" target="_blank" rel="noopener">open</a>` : ''}${h ? ' · hidden' : ''}</p></div><button class="btn ${h ? '' : 'ghost '}sm" data-nhide="${esc(x.id)}">${h ? 'Unhide' : 'Hide'}</button></div>`; }).join('')}</div>`).join('') || '<p class="soft sec">No news items.</p>'}`;
+  srcHealth('srcN', true);
   main.querySelectorAll('[data-nhide]').forEach(b => b.onclick = async () => { const id = b.dataset.nhide; let it = null; days.forEach(d => (d.items || []).forEach(x => { if (x.id === id) it = x; })); b.disabled = true;
     try { if (NWS.hidden[id]) { await FB.unhide('news_hidden', id); delete NWS.hidden[id]; toast('Visible again'); } else { await FB.hide('news_hidden', id, {title: it ? (it.title_en || it.title_hi || '').slice(0, 200) : '', by: ME.email}); NWS.hidden[id] = {}; toast('Hidden from students'); } drawNews(); }
     catch (e) { toast('Could not change: ' + (e.code || e.message)); b.disabled = false; } });

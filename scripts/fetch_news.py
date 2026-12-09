@@ -85,6 +85,12 @@ FALLBACK_FEEDS = [
 PAGE = "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID={id}&reg=48&lang={lang}"
 PUBLIC = "https://pib.gov.in/PressReleasePage.aspx?PRID={id}"
 KEEP_DAYS = 30
+# The first paragraphs of each PIB release ("body_en" / "body_hi") feed the daily quiz maker
+# (make_ca_quiz.py), which cannot open PIB pages itself. Kept only for recent days so the file the
+# app downloads stays small.
+BODY_PARAS = 3
+BODY_CHARS = 1500
+BODY_DAYS = 4
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0 Safari/537.36")
 
@@ -142,8 +148,18 @@ def page(prid, lang):
     summary = " ".join(paras[:2])
     if len(summary) > 420:
         summary = summary[:420].rsplit(" ", 1)[0] + "…"
+    body = []
+    for p in paras[:BODY_PARAS]:      # whole paragraphs only, so no sentence is cut in the middle
+        if body and len("\n".join(body + [p])) > BODY_CHARS:
+            break
+        if len(p) > BODY_CHARS:      # one very long paragraph: keep its whole sentences up to the limit
+            cut = max(p.rfind(". ", 0, BODY_CHARS), p.rfind("। ", 0, BODY_CHARS))
+            p = p[:cut + 1] if cut > 0 else ""
+        if p:
+            body.append(p)
     return {"title": text(title.group(1)) if title else (html.unescape(og.group(1)) if og else ""),
-            "ministry": text(mini.group(1)) if mini else "", "date": date, "summary": summary, "pair": pair}
+            "ministry": text(mini.group(1)) if mini else "", "date": date, "summary": summary, "pair": pair,
+            "body": "\n".join(body)}
 
 
 def has(text, words):
@@ -261,6 +277,7 @@ def main():
         item = {"id": eid or ("h" + hid), "hi_id": hid,
                 "title_en": e["title"] if e else "", "title_hi": h["title"] if h else "",
                 "summary_en": e["summary"] if e else "", "summary_hi": h["summary"] if h else "",
+                "body_en": e["body"] if e else "", "body_hi": h["body"] if h else "",
                 "ministry": (e or h)["ministry"], "ministry_hi": h["ministry"] if h else "", "cat": cat,
                 "url_en": PUBLIC.format(id=eid) if eid else "", "url_hi": PUBLIC.format(id=hid) if hid else "",
                 "date": base["date"] or dt.date.today().isoformat()}
@@ -277,11 +294,13 @@ def main():
             print(f"+ [{item['cat']}] ({item['source']}) {item['title_en']}")
 
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS)).isoformat()
+    body_cutoff = (dt.date.today() - dt.timedelta(days=BODY_DAYS)).isoformat()
     days = {}
     for it in known.values():
         d = it.get("date") or ""
         if d >= cutoff:
-            days.setdefault(d, []).append({k: v for k, v in it.items() if k != "date"})
+            drop = ("date", "body_en", "body_hi") if d < body_cutoff else ("date",)
+            days.setdefault(d, []).append({k: v for k, v in it.items() if k not in drop})
     out = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "source": "PIB (pib.gov.in) RSS; fallback DD News / All India Radio RSS",
            "days": [{"date": d, "items": sorted(days[d], key=lambda x: x["id"], reverse=True)}

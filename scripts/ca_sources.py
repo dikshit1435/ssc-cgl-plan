@@ -196,6 +196,51 @@ def pib_day_list(http, day):
     return out
 
 
+def whole_sentences(s):
+    """Text cut with '…' (the news.json summary) -> only its complete sentences, so no rule reads half a sentence."""
+    s = text(s)
+    if not s.endswith("…"):
+        return s
+    s = s[:-1]
+    cut = max(s.rfind(". "), s.rfind("। "), s.rfind("? "), s.rfind("! "))
+    return s[:cut + 1].strip() if cut > 0 else ""
+
+
+def news_json_paras(item, lang):
+    """Paragraphs of one news.json PIB item: the kept 'body' paragraphs, else the whole sentences of the summary."""
+    body = item.get("body_" + lang) or ""
+    paras = [text(p) for p in body.split("\n") if text(p)]
+    if not paras:
+        summary = whole_sentences(item.get("summary_" + lang) or "")
+        paras = [summary] if summary else []
+    return [p for p in paras if len(p) > 40 and not p.startswith("***")][:8]
+
+
+def news_json_pib_items(path):
+    """{prid: normalised item} for the PIB releases in data/news.json (written by fetch_news.py).
+    Used when a PIB page cannot be opened from here: fetch_news.py already read it, so its title,
+    first paragraphs, ministry and the Hindi version are taken from the file instead of being dropped."""
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for d in data.get("days", []):
+        for x in d.get("items", []):
+            prid = str(x.get("id", ""))
+            if not prid.isdigit() or x.get("source", "PIB") != "PIB" or not x.get("title_en"):
+                continue      # DD/AIR fallback rows and Hindi-only rows: those sources are read directly
+            page_en = {"title": x["title_en"], "ministry": x.get("ministry", ""), "date": d.get("date"),
+                       "paras": news_json_paras(x, "en"), "pairs": {"हिन्दी": x["hi_id"]} if x.get("hi_id") else {}}
+            it = norm_pib(prid, page_en, list_date=d.get("date"))
+            if x.get("title_hi"):
+                add_pib_hindi(it, {"title": x["title_hi"], "ministry": x.get("ministry_hi", ""),
+                                   "paras": news_json_paras(x, "hi")})
+            it["from_news_json"] = True
+            out[prid] = it
+    return out
+
+
 def news_json_ids(path):
     """(prid, title, ministry, date) of every PIB item in data/news.json (written by fetch_news.py)."""
     try:

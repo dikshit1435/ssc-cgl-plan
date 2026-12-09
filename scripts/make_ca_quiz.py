@@ -1429,7 +1429,7 @@ def r_mou_country(it, bank):
             continue
         if re.match(r"[^,]{3,60},\s*[\w\s]{3,40}\band\b", m.group("a")):
             continue    # 'projects in education, health and agriculture': cutting at the comma would misstate it
-        area = re.split(r"\s+(?:between|during|in the presence|at|with|which|that|under|signed|and other|among others)\b|,", m.group("a"))[0].strip()
+        area = re.split(r"\s+(?:between|during|in the presence|at|with|which|that|under|signed|and other|among others|after|following|ahead of|on the sidelines|as part of)\b|,", m.group("a"))[0].strip()
         area = re.sub(r"^(?:the\s+|cooperation\s+(?:in|on)\s+(?:the\s+)?(?:fields?\s+of\s+)?|(?:the\s+)?fields?\s+of\s+)", "", area)
         if len(area) < 5 or len(area.split()) > 10 or BAD_AREA.match(area) or \
                 re.search(r"\b(?:different|various|several|multiple|diverse|key|many)\s+(?:fields|areas|sectors|domains|subjects)\b", area, re.I) or \
@@ -1688,6 +1688,8 @@ def r_cabinet_outlay(it, bank):
         name = re.split(r"\s+[-–—:]\s+", name)[0].replace("“", "").replace("”", "").replace('"', "").strip(" ,.")
         name = re.sub(r"^'([^']+)'", r"\1", name).strip(" ,.")
         name = re.sub(r"^(?:the\s+)?(?:proposal\s+(?:of|for)\s+)?", "", name, flags=re.I)
+        # a headline tail is not part of the name: 'X, expands disability pension eligibility', 'X to boost ...'
+        name = re.split(r",\s+(?=[a-z]+s\b)|\s+to\s+(?:boost|strengthen|enhance|promote|improve|accelerate|support|transform|ensure)\b", name)[0].strip(" ,.")
         if re.search(r"\d[\d,]*\s*(?:lakh\s+)?crore|Rs\.?\s?\d|₹|:|\b(?:Moves|Delivers|Gets|Boosts?|Paves|Set to)\b", name):
             continue
         if len(name) < 8 or len(name) > 120 or re.search(r"\b(?:and|&)\b.*\b(?:and|&)\b", name):
@@ -2208,11 +2210,15 @@ def collect_live(news_path, days, seen_sids, use_pib=True, use_air=True, use_dd=
                 print("PIB list not reachable for", d, repr(e), file=sys.stderr)
         for prid, title, mini, d in S.news_json_ids(news_path):
             ids.setdefault(prid, (title, mini, d))
-        n = 0
+        from_file = S.news_json_pib_items(news_path)
+        n = n_file = 0
         for prid, (title, mini, d) in sorted(ids.items()):
-            if blocked:
-                break
             if "pib" + prid in seen_sids or (SKIP_TITLE.search(title) and not KEEP_ANYWAY.search(title)):
+                continue
+            if blocked:
+                if prid in from_file:     # the page was read by fetch_news.py: use its copy, do not ask PIB again
+                    items.append(from_file[prid])
+                    n_file += 1
                 continue
             try:
                 pe = S.pib_parse_page(http.get(S.PIB_PAGE.format(id=prid, lang=1)))
@@ -2225,11 +2231,18 @@ def collect_live(news_path, days, seen_sids, use_pib=True, use_air=True, use_dd=
                 items.append(it)
                 n += 1
             except urllib.error.HTTPError as e:
-                print("PIB refused the request; PIB is skipped this run:", repr(e), file=sys.stderr)
+                print("PIB refused the request; PIB pages are skipped this run (news.json copies used):", repr(e), file=sys.stderr)
                 blocked = True
+                if prid in from_file:
+                    items.append(from_file[prid])
+                    n_file += 1
             except Exception as e:
                 print("PIB page failed", prid, repr(e), file=sys.stderr)
-        log["pib"] = n
+                if prid in from_file:
+                    items.append(from_file[prid])
+                    n_file += 1
+        log["pib"] = n + n_file
+        log["pib_from_news_json"] = n_file
     if use_air:
         en, hi = [], []
         for d in span:

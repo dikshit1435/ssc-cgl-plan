@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SSC CGL Roadmap</title>
+<title>Namaste SSC</title>
 <meta name="claude:search" content="A free bilingual (Hindi and English) SSC CGL preparation site. A 6-month planner with weekly tick boxes and day cards links to a lesson for every topic with notes, a worked example and practice questions, plus full timed Tier 1 and Tier 2 mock tests with negative marking and answer review. Also called a study planner, test series or exam prep app.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -837,6 +837,38 @@ body:has(#shs) #toast{z-index:90}
 body.dark .shb{background:var(--x);border-color:var(--x);color:#0f1115}
 body.dark .shwa{background:#25c063;border-color:#25c063;color:#0f1115}
 body.dark #shs{background:rgba(0,0,0,.6)}
+/* app bar (Namaste SSC): the bar's colour follows the selected day's progress (grey -> green).
+   hdrUI sets --hb-bg-l/-d, --hb-strong-l/-d and --hb-pct; everything else is the palette below */
+.appbar{
+ --hb-bg:var(--hb-bg-l,hsl(140 0% 92%));--hb-strong:var(--hb-strong-l,hsl(140 0% 48%));
+ --hb-ink:#14161b;--hb-track:#ffffffaa;--hb-chip:rgba(255,255,255,.72);--hb-chip-ink:#14161b;--hb-chip-line:rgba(20,22,27,.08);
+ --hb-av-bg:#64748b;--hb-av-gap:rgba(255,255,255,.9);--hb-safe:var(--hb-bg)}
+body.dark .appbar{--hb-bg:var(--hb-bg-d,hsl(140 0% 20%));--hb-strong:var(--hb-strong-d,hsl(140 0% 60%));
+ --hb-ink:#eceef2;--hb-track:#ffffff22;--hb-chip:rgba(255,255,255,.08);--hb-chip-ink:#eceef2;--hb-chip-line:rgba(255,255,255,.08);--hb-av-gap:rgba(0,0,0,.35)}
+.appbar,body.dark .appbar{position:sticky;background:var(--hb-bg);border-bottom:0;color:var(--hb-ink);transition:background-color .5s;box-shadow:none}
+body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
+.appbar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:var(--hb-safe);transition:background-color .5s}
+.hline{position:absolute;left:0;bottom:0;height:4px;width:var(--hb-pct,4%);background:var(--hb-strong);border-radius:0 4px 4px 0;transition:width .5s,background-color .5s}
+.appbar .in{min-height:64px;gap:12px}
+.appbar .logo{margin-right:0;min-height:44px;display:flex;align-items:center}
+.hring{width:44px;height:44px;flex:none;display:block}
+.hring circle{fill:none;stroke-width:4}
+.hring .trk{stroke:var(--hb-track)}
+.hring .arc{stroke:var(--hb-strong);stroke-linecap:round;transition:stroke-dashoffset .5s,stroke .5s}
+.hring text{font:800 15px Inter,sans-serif;fill:var(--hb-strong);transition:fill .5s}
+.hx{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;flex:1}
+.htl{font:800 17px/1.1 Inter,'Noto Sans Devanagari',sans-serif;letter-spacing:-.01em;color:var(--hb-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsub{font:600 12.5px/1.25 Inter,'Noto Sans Devanagari',sans-serif;color:var(--hb-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;transition:color .5s}
+.hr{display:flex;align-items:center;gap:8px;flex:none}
+.hfl{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:16px;font:700 14px Inter,'Noto Sans Devanagari',sans-serif;color:var(--hb-chip-ink);background:var(--hb-chip);box-shadow:inset 0 0 0 1px var(--hb-chip-line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hfl .fi{font-size:15px;line-height:1}
+.hfl.off .fi{filter:grayscale(1);opacity:.7}
+.hav{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%}
+.hav>span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font:800 16px Inter,sans-serif;color:#fff;background:var(--hb-av-bg);box-shadow:0 0 0 2px var(--hb-av-gap)}
+.hav>span img{width:100%;height:100%;object-fit:cover}
+.hav:focus-visible{outline:2px solid var(--hb-ink);outline-offset:1px}
+.hav:active>span{transform:scale(.94)}
+.hctx .stk{display:none!important}
 /* desktop: the same app as the phone, centred in a framed column */
 @media(min-width:641px){
  :root{--colw:600px;--colx:calc(50% - var(--colw)/2)}
@@ -846,8 +878,8 @@ body.dark #shs{background:rgba(0,0,0,.6)}
  body::after{content:"";position:fixed;top:0;bottom:0;left:var(--colx);width:var(--colw);background:var(--bg);box-shadow:0 0 0 1px var(--line),0 20px 60px -20px rgba(20,22,27,.22);z-index:-1;pointer-events:none}
  .bar,#app,#app~section.band,.mscr{max-width:var(--colw);margin-inline:auto}
  .band{padding-inline:16px}
- .bn,.topprog{left:var(--colx);right:var(--colx)}
- #utoast{left:calc(var(--colx) + 16px);right:calc(var(--colx) + 16px)}
+ .bn,.topprog{left:var(--colx);right:auto;width:var(--colw)}
+ #utoast{left:calc(var(--colx) + 16px);right:auto;width:calc(var(--colw) - 32px)}
  .mbox{width:min(860px,100%)}
  .mhead::before{display:none}
  #panel .pal,.morefade{left:max(0px,calc(50% - 430px));right:max(0px,calc(50% - 430px))}
@@ -859,16 +891,48 @@ body.dark #shs{background:rgba(0,0,0,.6)}
  .bn button:hover:not([aria-current=page]) .ic{background:var(--pale)}
  .seg button:hover:not([aria-pressed=true]){color:var(--ink)}
 }
+/* wide desktop (>=1024px): app column on the left, lessons / tests open in a pane on the right */
+@media(min-width:1024px){
+ :root{--colw:440px;--pw:min(900px,calc(100% - 492px));--colx:max(16px,calc(50% - (460px + var(--pw))/2));--px:calc(var(--colx) + 460px)}
+ .bar,#app,#app~section.band,.mscr{margin-left:var(--colx);margin-right:0}
+ #modal,body.dark #modal{inset:16px auto 16px var(--px);width:var(--pw);padding:0;background:transparent;animation:none;z-index:40}
+ #modal .mbox{width:100%;border-radius:20px;animation:none;padding-bottom:calc(28px + var(--palh,0px));box-shadow:0 0 0 1px var(--line),0 20px 60px -24px rgba(20,22,27,.35)}
+ #modal .mhead{border-radius:20px 20px 0 0}
+ .morefade,.morebelow{display:none!important}
+ #panel .pal{left:var(--px);right:auto;width:var(--pw);bottom:16px;border-radius:20px}
+ .palscrim{inset:16px auto 16px var(--px);width:var(--pw);border-radius:20px}
+ body:has(#modal:not([hidden])){overflow-x:clip!important;overflow-y:visible!important}
+ #panel .flow .ptitle{margin-top:14px}
+ .findex{position:sticky;top:var(--mh,72px);z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -18px 0;padding:8px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+ .findex::-webkit-scrollbar{display:none}
+ .findex button{all:unset;cursor:pointer;flex:none;white-space:nowrap;font:700 14px Inter,'Noto Sans Devanagari',sans-serif;color:var(--soft);padding:7px 12px;border-radius:18px;background:var(--pale)}
+ .findex button:hover{color:var(--ink)}
+ .findex button[aria-current=true]{background:var(--ink);color:var(--bg)}
+ .findex button:focus-visible{outline:2px solid var(--x);outline-offset:2px}
+ .fsec{padding-top:18px}
+ .fsec+.fsec{margin-top:14px;border-top:1px dashed var(--line)}
+ .fsh{display:flex;align-items:center;gap:8px;font-size:19px}
+ .fsh::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--sc)}
+ .fsec .fbody>:first-child{margin-top:10px}
+ .plock{display:grid;place-items:center}
+ .lockpane{max-width:420px;text-align:center;display:grid;gap:12px;justify-items:center;font-size:17px;font-weight:600;color:var(--soft);padding:24px}
+ .lkic{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:32px;background:var(--pale)}
+ #mhome .act{background:color-mix(in srgb,var(--x) 11%,transparent);box-shadow:inset 3px 0 0 var(--x);border-radius:12px}
+ body:has(#panel #timer) :is(#mhome,#mset,#bnav){pointer-events:none}
+ body:has(#panel #timer) :is(#mhome,#mset,#bnav button){opacity:.45;filter:saturate(.4)}
+}
 </style>
 </head>
 <body>
-<header class="bar"><div class="in">
-  <a class="logo" href="#plan">SSC CGL Roadmap</a>
+<header class="bar appbar"><div class="in">
+  <a class="logo" href="#plan" aria-label="Namaste SSC"><svg class="hring" viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="18"/><circle class="arc" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)"/><text x="22" y="27" text-anchor="middle"></text></svg></a>
+  <div class="hx" id="hx"></div>
   <nav class="nav" id="nav"></nav>
   <span class="stk" id="stk" hidden></span>
   <div class="lang" role="group" aria-label="Language"><button id="lEn">English</button><button id="lHi">हिंदी</button></div>
   <div class="uchip" id="uchip" hidden></div>
-</div></header>
+  <div class="hr" id="hr"></div>
+</div><i class="hline" id="hline" aria-hidden="true"></i></header>
 <div id="gate" hidden></div>
 <div id="modal" hidden></div>
 <main id="app"><p class="loading">Loading…</p></main>
@@ -876,10 +940,10 @@ body.dark #shs{background:rgba(0,0,0,.6)}
 
 <script>
 {
-const APP_VER='20261210031248';
+const APP_VER='20261210035754';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
- title:['SSC CGL Roadmap','SSC CGL रोडमैप'],
+ title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
  intro:['A free 6-month plan where everything is on this site: video classes, easy notes, practice questions and full mock tests. Click any task to study it. Days unlock one by one: finish all of a day’s tasks, then pass its 10-question day test (85%).','6 महीने की मुफ़्त योजना — सब कुछ इसी साइट पर: वीडियो क्लास, आसान नोट्स, अभ्यास प्रश्न और पूरे मॉक टेस्ट। पढ़ने के लिए किसी भी काम पर क्लिक करें। दिन एक-एक करके खुलते हैं: दिन के सारे काम पूरे करें, फिर उसका 10 प्रश्नों का डे टेस्ट (85%) पास करें।'],
  totalTime:['total study time','कुल पढ़ाई का समय'],questions:['questions','प्रश्न'],fullMocks:['full mocks','पूरे मॉक'],ticked:['tasks ticked','पूरे किए काम'],months:['6 months','6 महीने'],weeks26:['26 weeks','26 सप्ताह'],
  done:['done','पूरा'],topics:['topics','टॉपिक'],of:['of','में से'],
@@ -1053,7 +1117,7 @@ const viewPlan=()=>{trackUnlocks();
 };
 const toast=(m,ic='🔒 ')=>{let T2=$('toast');if(!T2){T2=document.createElement('div');T2.id='toast';T2.setAttribute('role','status');document.body.appendChild(T2)}T2.textContent=ic+m;T2.classList.add('on');clearTimeout(T2._t);T2._t=setTimeout(()=>T2.classList.remove('on'),3500)};
 const openModal=()=>{const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};trk('task_open',{id:OPEN,w,d,i,s:t.s,kind:t.ti!==undefined?'lesson':'mock',topic:t.ti!==undefined?T[t.s][t.ti]:mockName(t.mock||['t1',0]),tab:t.ti!==undefined?ltab:undefined});M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:${SUB[t.s][1]}"><div class="mhead"><span><b>${L('week')} ${w+1} · ${tr(DAYN[d])}</b> · ${t.ti!==undefined?esc(tn(t.s,t.ti)):esc(mockName(t.mock||['t1',0]))}</span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel();if(t.ti!==undefined)tabMark(ltab)};
-const closeModal=()=>{tabMark(null);vidEnd();if(MOPEN){trk('task_close',{id:MOPEN.id,sec:Math.round((Date.now()-MOPEN.t0)/1000),inMock:!!(EX&&EX.inPanel&&!EX.done)});MOPEN=null}OPEN=null;const M=$('modal');M.hidden=true;M.innerHTML='';document.body.style.overflow='';viewPlan()};
+const closeModal=()=>{paneT=null;tabMark(null);vidEnd();if(MOPEN){trk('task_close',{id:MOPEN.id,sec:Math.round((Date.now()-MOPEN.t0)/1000),inMock:!!(EX&&EX.inPanel&&!EX.done)});MOPEN=null}OPEN=null;const M=$('modal');M.hidden=true;M.innerHTML='';document.body.style.overflow='';viewPlan()};
 const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p><button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button></div>`}};
 const libHTML=()=>`<section class="band alt" id="library"><div class="in"><h2>${L('lib')}</h2><p class="soft" style="margin-top:6px;max-width:75ch">${L('libIntro')}</p><p style="margin-top:6px;font-weight:600">${L('libWeek')}</p>
  <div class="lib">${['m','r','e','g','c'].map(s=>`<div class="libc" style="--sc:${SUB[s][1]}"><h3><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)}</h3><ol>${T[s].map((_,i)=>`<li><span class="lrow">${topicLink(s,i)}${topicDone(i,s)?' ✓':''}<a class="wkl" href="#week-${i+1}" title="${L('openWeek')}">${L('wk')} ${i+1}</a></span></li>`).join('')}</ol></div>`).join('')}</div>
@@ -1062,7 +1126,7 @@ const libHTML=()=>`<section class="band alt" id="library"><div class="in"><h2>${
  <div class="libc" style="--sc:var(--x)"><h3>${L('tier2')}</h3><div class="chips">${Array.from({length:MCFG.t2.n},(_,i)=>`<a href="#mock-t2-${i+1}">${i+1}${mres['t2-'+(i+1)]?' ✓':''}</a>`).join('')}</div></div>
  <div class="libc" style="--sc:var(--ok)"><h3>${L('pyq')}</h3>${PYQ.length?`<ol>${PYQ.map((p,i)=>`<li><a class="tl" href="#pyq-${i}">${esc(p.paper)}</a>${mres['pyq-'+i]?' ✓':''}</li>`).join('')}</ol>`:`<p class="soft" style="margin-top:8px">${L('pyqSoon')}</p>`}</div></div></div></section>`;
 /* ---------- lesson view ---------- */
-let OPEN=null,CUR=null;
+let OPEN=null,CUR=null;const WIDE=matchMedia('(min-width:1024px)');
 const host=()=>$('panel')||$('app');
 const onPlan=()=>!/^#(topic|mock|pyq)/.test(location.hash);
 const refresh=()=>{if(onPlan())viewPlan();else route()};
@@ -1070,19 +1134,22 @@ let ltab='video',pstate={};
 const viewTopic=(s,i)=>{CUR={s,i};if(ltab==='pyq'&&READY&&!topicPyq(s,i).length)ltab='practice';if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
  const data=lesson(s,i),title=tn(s,i),color=SUB[s][1],key=s+'-'+i,best=prac[key];
  const extras=RES&&RES.topics?(RES.topics[s+'|'+T[s][i]]||[]):[];
- let body='';
  const vd=VID[s+'|'+T[s][i]],src=vd?(vd.list?'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(vd.list)+'&':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vd.id)+'?')+'enablejsapi=1&origin='+encodeURIComponent(location.origin):'';
  const vmeta=vd?{vid:vd.id||vd.list,title:vd.title||'',topic:T[s][i],s,i}:null;
- if(ltab==='video')body=`<p class="soft" style="margin-top:16px;max-width:80ch">${L('howTo')}</p>`+(vd?`<div class="vid"><iframe src="${src}" title="${esc(vd.title||'')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="soft" style="font-size:13px;margin-top:6px">${esc(vd.title||'')} · ${esc(vd.author||'')}</p>`:`<div class="empty">${L('noVideo')}</div>`)+`<div class="topper"><h3>${L('toppers')}</h3><p><b>${L('teacher')}:</b> ${tr(TOP[s][0])}</p><p><b>${L('book')}:</b> ${tr(TOP[s][1])}</p></div>`;
- else if(!data&&ltab!=='pyq')body=`<div class="empty">${L('notReady')}</div>`;
- else if(ltab==='notes'){const ls=pick(data.lesson);body=ls?`<div class="board2">${ls.map((x,k)=>`<article class="step"><span class="sn">${k+1}</span><div><h3>${rich(x.h)}</h3><p class="st">${rich(x.t)}</p>${x.ex?`<div class="sx"><b>${L('eg')}</b> ${rich(x.ex)}</div>`:''}${x.tip?`<div class="tip"><b>💡 ${L('tipL')}</b> ${rich(x.tip)}</div>`:''}</div></article>`).join('')}</div>`:`<ol class="notes">${(pick(data.notes)||[]).map(n=>`<li>${rich(n)}</li>`).join('')}</ol>`}
- else if(ltab==='example'){const ex=pick(data.example);body=ex?`<div class="ex"><p class="q">${rich(ex.q)}</p><ol>${ex.steps.map(x=>`<li>${rich(x)}</li>`).join('')}</ol></div>`:''}
- else if(ltab==='practice'||ltab==='pyq'){const Q=qset(s,i,ltab),pk=ltab==='pyq'?key+'-pyq':key,st=pstate[pk]||(pstate[pk]={}),best=prac[pk];const got=Object.keys(st).filter(j=>st[j]===Q[j].a).length,ans=Object.keys(st).length;
+ const bodyFor=k=>{let body='';
+  if(k==='video')body=`<p class="soft" style="margin-top:16px;max-width:80ch">${L('howTo')}</p>`+(vd?`<div class="vid"><iframe src="${src}" title="${esc(vd.title||'')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="soft" style="font-size:13px;margin-top:6px">${esc(vd.title||'')} · ${esc(vd.author||'')}</p>`:`<div class="empty">${L('noVideo')}</div>`)+`<div class="topper"><h3>${L('toppers')}</h3><p><b>${L('teacher')}:</b> ${tr(TOP[s][0])}</p><p><b>${L('book')}:</b> ${tr(TOP[s][1])}</p></div>`;
+ else if(!data&&k!=='pyq')body=`<div class="empty">${L('notReady')}</div>`;
+ else if(k==='notes'){const ls=pick(data.lesson);body=ls?`<div class="board2">${ls.map((x,k)=>`<article class="step"><span class="sn">${k+1}</span><div><h3>${rich(x.h)}</h3><p class="st">${rich(x.t)}</p>${x.ex?`<div class="sx"><b>${L('eg')}</b> ${rich(x.ex)}</div>`:''}${x.tip?`<div class="tip"><b>💡 ${L('tipL')}</b> ${rich(x.tip)}</div>`:''}</div></article>`).join('')}</div>`:`<ol class="notes">${(pick(data.notes)||[]).map(n=>`<li>${rich(n)}</li>`).join('')}</ol>`}
+ else if(k==='example'){const ex=pick(data.example);body=ex?`<div class="ex"><p class="q">${rich(ex.q)}</p><ol>${ex.steps.map(x=>`<li>${rich(x)}</li>`).join('')}</ol></div>`:''}
+ else if(k==='practice'||k==='pyq'){const Q=qset(s,i,k),pk=k==='pyq'?key+'-pyq':key,st=pstate[pk]||(pstate[pk]={}),best=prac[pk];const got=Object.keys(st).filter(j=>st[j]===Q[j].a).length,ans=Object.keys(st).length;
   body=`<div class="score"><span class="pill">${L('scoreL')}: ${got} / ${Q.length}</span>${best!==undefined?`<span class="pill">${L('best')}: ${best} / ${Q.length}</span>`:''}${ans?`<button class="btn ghost sm" id="retry">${L('retry')}</button>`:''}</div>`+
-  (ltab==='pyq'?`<p class="soft" style="margin-top:10px">${Q.length?L('pyqTopicIntro'):L('noPyq')}</p>`:'')+Q.map((q,j)=>{const v=pick(q),chosen=st[j];const pr=ltab==='pyq'?(pyqFor(s,i)[j]||{}).qid:'x'+s+'-'+i+'-'+j;return `<div class="qcard"><p class="qn">Q${j+1}${q.src?' · '+esc(q.src):''} ${star({r:pr,s,i,src:q.src,q})}</p><p class="qt">${rich(v.q)}</p>${qFig(q,v)}<div class="opts${hasOFig(q)?' fopts':''}">${v.o.map((o,k)=>{let c='';if(chosen!==undefined){if(k===q.a)c=' right';else if(k===chosen)c=' wrong'}return `<button class="opt${c}" data-q="${j}" data-o="${k}"${chosen!==undefined?' disabled':''}><b>${'ABCD'[k]}</b>${oBody(q,o,k)}</button>`}).join('')}</div>${chosen!==undefined?`<div class="xp"><b>${chosen===q.a?'✓ '+L('correct'):'✗ '+L('wrong')+' · '+L('answer')+': '+'ABCD'[q.a]}</b><br>${rich(v.x)}</div>`:''}</div>`}).join('')}
+  (k==='pyq'?`<p class="soft" style="margin-top:10px">${Q.length?L('pyqTopicIntro'):L('noPyq')}</p>`:'')+Q.map((q,j)=>{const v=pick(q),chosen=st[j];const pr=k==='pyq'?(pyqFor(s,i)[j]||{}).qid:'x'+s+'-'+i+'-'+j;return `<div class="qcard"><p class="qn">Q${j+1}${q.src?' · '+esc(q.src):''} ${star({r:pr,s,i,src:q.src,q})}</p><p class="qt">${rich(v.q)}</p>${qFig(q,v)}<div class="opts${hasOFig(q)?' fopts':''}">${v.o.map((o,k)=>{let c='';if(chosen!==undefined){if(k===q.a)c=' right';else if(k===chosen)c=' wrong'}return `<button class="opt${c}" data-q="${j}" data-o="${k}"${chosen!==undefined?' disabled':''}><b>${'ABCD'[k]}</b>${oBody(q,o,k)}</button>`}).join('')}</div>${chosen!==undefined?`<div class="xp"><b>${chosen===q.a?'✓ '+L('correct'):'✗ '+L('wrong')+' · '+L('answer')+': '+'ABCD'[q.a]}</b><br>${rich(v.x)}</div>`:''}</div>`}).join('')}
  else body=`<p style="margin-top:16px">${L('extraHelp')}</p><div class="extra">${extras.length?extras.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}<span>${esc(x.url)}</span></a>`).join(''):'<p class="soft">—</p>'}</div>`;
+ return body};
+ let body=bodyFor(ltab);
  const tabs=[['video',L('video')],['notes',L('notes')],['example',L('example')],['practice',L('practice')+(data?' ('+(data.questions||[]).length+')':'')],...(topicPyq(s,i).length?[['pyq',L('pyqTab')+' ('+topicPyq(s,i).length+')']]:[]),['more',L('more')]];
  const tabsHTML=`<div class="ltabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-lt="${k}" aria-selected="${ltab===k}">${t}</button>`).join('')}</div>`;
+ if($('panel')&&WIDE.matches){flowTopic(s,i,color,title,tabs,bodyFor);vidHook(vmeta);return}
  if($('panel')){host().innerHTML=`<div style="--sc:${color}"><p class="ptitle"><i class="k" style="background:${color}"></i>${sname(s)} · <b>${esc(title)}</b></p>${tabsHTML}${body}</div>`;vidHook(ltab==='video'?vmeta:null);return}
  $('app').innerHTML=`<section class="band" style="--sc:${color}"><div class="in"><p class="crumb"><a class="tl" href="#plan">${L('back')}</a></p>
  <div class="lhead" style="margin-top:10px"><div><p class="crumb"><i class="k" style="background:${color}"></i>${sname(s)} · <a class="tl" href="#week-${i+1}">${L('inWeek')} ${i+1}</a></p><h1 style="margin-top:4px">${esc(title)}</h1></div>
@@ -1090,6 +1157,17 @@ const viewTopic=(s,i)=>{CUR={s,i};if(ltab==='pyq'&&READY&&!topicPyq(s,i).length)
  <div class="ltabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-lt="${k}" aria-selected="${ltab===k}">${t}</button>`).join('')}</div>${body}
  <div class="navb" style="margin-top:24px">${i>0?`<a class="btn ghost" href="#topic-${s}-${i-1}">← ${esc(tn(s,i-1))}</a>`:''}${i<21?`<a class="btn ghost" href="#topic-${s}-${i+1}">${esc(tn(s,i+1))} →</a>`:''}</div></div></section>`;vidHook(ltab==='video'?vmeta:null);
 };
+/* wide pane: the lesson as one scrolling page (video, notes, example, practice, real exam Qs, more) with a sticky section index */
+const flowTopic=(s,i,color,title,tabs,bodyFor)=>{const P=$('panel'),key=s+'-'+i+'-'+lang,old=P.querySelector('.flow');
+ const idx=`<nav class="findex" aria-label="${esc(title)}">${tabs.map(([k,t])=>`<button type="button" data-fj="${k}">${t}</button>`).join('')}</nav>`;
+ if(old&&old.dataset.k===key){tabs.forEach(([k])=>{if(k==='video')return;const sec=old.querySelector(`[data-fs="${k}"] .fbody`);if(!sec)return;const h=bodyFor(k);if(sec._h!==h){sec._h=h;sec.innerHTML=h}});return}
+ P.innerHTML=`<div class="flow" data-k="${key}" style="--sc:${color}"><p class="ptitle"><i class="k" style="background:${color}"></i>${sname(s)} · <b>${esc(title)}</b></p>${idx}${tabs.map(([k,t])=>`<section class="fsec" data-fs="${k}"><h3 class="fsh">${t}</h3><div class="fbody">${bodyFor(k)}</div></section>`).join('')}</div>`;
+ P.querySelectorAll('.fbody').forEach(b=>b._h=b.innerHTML);flowSpy()};
+const flowSpy=()=>{const mb=document.querySelector('#modal .mbox'),P=$('panel');if(!mb||!P)return;const B=[...P.querySelectorAll('.findex button')],S=[...P.querySelectorAll('.fsec')];if(!B.length)return;
+ const f=()=>{const top=mb.getBoundingClientRect().top+(mb.querySelector('.mhead')||{offsetHeight:0}).offsetHeight+70;let c=0;S.forEach((x,j)=>{if(x.getBoundingClientRect().top<=top)c=j});B.forEach((b,j)=>b.setAttribute('aria-current',String(j===c)))};
+ if(!mb._fs){mb._fs=1;mb.addEventListener('scroll',()=>{if(!mb._fr)mb._fr=requestAnimationFrame(()=>{mb._fr=0;flowSpy.f&&flowSpy.f()})},{passive:true})}flowSpy.f=f;f()};
+document.addEventListener('click',e=>{const t=e.target.closest('#panel [data-fj]');if(t){const sec=document.querySelector(`#panel [data-fs="${t.dataset.fj}"]`),mb=t.closest('.mbox');if(sec&&mb){const off=(mb.querySelector('.mhead')||{offsetHeight:0}).offsetHeight+(t.parentNode.offsetHeight||0)+8;mb.scrollTo({top:sec.getBoundingClientRect().top-mb.getBoundingClientRect().top+mb.scrollTop-off,behavior:smooth()})}return}
+ const f=e.target.closest('#panel .flow [data-fs]');if(f&&(f.dataset.fs==='practice'||f.dataset.fs==='pyq'))ltab=f.dataset.fs},true);
 /* ---------- mocks ---------- */
 const pyqSecs=n=>{const P=PYQ[n];if(!P)return[];const g={};P.questions.forEach((q,j)=>{(g[q.s]=g[q.s]||[]).push({s:q.s,i:Math.max(0,T[q.s].indexOf(q.topic)),j,q})});return['g','r','m','e','c'].filter(x=>g[x]).map(x=>[x,g[x]])};
 const MCFG={dt:{n:0,time:12,plus:1,minus:0},pyq:{n:0,time:60,plus:2,minus:.5},t1:{n:13,time:60,plus:2,minus:.5,secs:[['g',25],['r',25],['m',25],['e',25]]},t2:{n:30,time:135,plus:3,minus:1,secs:[['m',30],['r',30],['e',45],['g',25],['c',20]]}};
@@ -1169,7 +1247,7 @@ const startDayTest=(w,d)=>{if(!READY){host().innerHTML='<p class="loading">Loadi
  const all=secs.flatMap(([,Q])=>Q);trk('daytest_start',{w,d,attempt,qs:all.length,real:all.filter(x=>x.src).length});renderExam();startTick()};
 /* after a day becomes complete: events + "next day unlocked" message */
 const afterUnlock=(og0,w,d,viaTest)=>{const og=openUpTo();if(dayDone(w,d))trk('day_complete',{w,d,day:w*7+d+1});
- if(og>og0){trk('day_unlock',{day:og+1,w:Math.floor(og/7),d:og%7});const m=viaTest?L('dtPassMsg').replace('{n}',og+1):L('dayUnl');UTMSG=m}
+ if(og>og0){hdrUI();trk('day_unlock',{day:og+1,w:Math.floor(og/7),d:og%7});const m=viaTest?L('dtPassMsg').replace('{n}',og+1):L('dayUnl');UTMSG=m}
  else if(viaTest)toast(L('dtPassMsg0'),'')};
 const dtFinish=()=>{EX.done=true;clearInterval(tick);const r=score(),key=EX.w+'-'+EX.d,now=Date.now(),og0=openUpTo(),max=r.max,sc=r.tot,pct=Math.round(sc/Math.max(1,max)*100),passed=sc>=dtNeed(max);
  EX.used=Math.min(MCFG.dt.time*60,MCFG.dt.time*60-EX.left);
@@ -1252,7 +1330,22 @@ const stCur=()=>{const S=new Set(streak.days),t=new Date();let n=0;if(!S.has(dke
 const stBest=()=>Math.max(streak.best||0,runBest(streak.days),stCur());
 const markActive=why=>{const k=dkey();if(streak.days.includes(k))return;streak.days=[...new Set(streak.days.concat(k))].sort().slice(-400);streak.best=stBest();store.set('cgl_streak',streak);if(featOn('streak'))trk('streak',{cur:stCur(),best:streak.best,why})};
 const stkChip=()=>featOn('streak')?`<span class="stk" title="${L('stkTip')}">🔥 ${stCur()} <small>${L('stkT')} · ${L('stkBest')} ${stBest()}</small></span>`:'';
-const stkUI=()=>{const s=$('stk');if(!s)return;const h=stkChip();s.hidden=!h;if(s._h!==h){s._h=h;s.innerHTML=h}};
+/* app bar: its colour follows the selected day's progress, grey (nothing done) -> green (day complete) */
+const HSAT=[0,12,22,34,46,58,70,80];
+const hdrUI=()=>{try{const hx=$('hx'),hr=$('hr'),bar=document.querySelector('.appbar');if(!hx||!hr||!bar)return;
+ const og=Math.min(openUpTo(),181),w=typeof hDay==='number'&&hDayW===selW?selW:Math.floor(og/7),d=typeof hDay==='number'&&hDayW===selW?hDay:og%7,g=w*7+d;
+ const A=tasks(w,d),tot=A.length||1,k=unlocked(w,d)?A.filter((t,i)=>done[w+'-'+d+'-'+i]).length:0,ok=unlocked(w,d)&&dayDone(w,d);
+ const n=ok?7:Math.min(6,Math.round(k/tot*6)),pct=ok?100:Math.max(4,Math.round(k/tot*90)),S=HSAT[n];
+ bar.style.setProperty('--hb-bg-l',`hsl(140 ${S}% 92%)`);bar.style.setProperty('--hb-bg-d',`hsl(140 ${Math.round(S*.5)}% 20%)`);
+ bar.style.setProperty('--hb-strong-l',`hsl(140 ${S}% ${48-n}%)`);bar.style.setProperty('--hb-strong-d',`hsl(140 ${S}% 60%)`);bar.style.setProperty('--hb-pct',pct+'%');
+ const R=bar.querySelector('.hring');if(R){R.querySelector('.arc').setAttribute('stroke-dashoffset',(113.1*(1-pct/100)).toFixed(1));const tx=ok?'✓':String(g+1);const T=R.querySelector('text');if(T.textContent!==tx)T.textContent=tx}
+ const x=`<span class="htl">${L('appName')}</span><span class="hsub">${L('week')} ${w+1} · ${L('day')} ${g+1} · ${ok?L('hDone'):k+'/'+A.length+' '+L('hToday')}</span>`;
+ if(hx._h!==x){hx._h=x;hx.innerHTML=x}
+ const u=typeof AUTH!=='undefined'?AUTH.user:null,on=featOn('streak'),sc=on?stCur():0;
+ const r=(on?`<span class="hfl${sc?'':' off'}" title="${L('stkTip')}" aria-label="${sc} ${L('stkT')}"><span class="fi" aria-hidden="true">🔥</span>${sc}</span>`:'')+(u?`<button type="button" class="hav" data-hav aria-label="${L('account')}: ${esc(u.name||u.email||'')}"><span>${u.photo?`<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:esc(((u.name||u.email||'?').trim()[0]||'?').toUpperCase())}</span></button>`:'');
+ if(hr._h!==r){hr._h=r;hr.innerHTML=r}}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-hav]')&&typeof showTab==='function')showTab('set')});
+const stkUI=()=>{hdrUI();const s=$('stk');if(!s)return;const h=stkChip();s.hidden=!h;if(s._h!==h){s._h=h;s.innerHTML=h}};
 /* ---- question references: x{s}-{i}-{j} practice, p{paper}-{q} real exam, c{date}-{hash} current affairs ---- */
 const hstr=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
 const qHash=q=>hstr(((q&&q.en&&q.en.q)||'')+'|'+(q&&q.a));
@@ -1418,8 +1511,8 @@ Object.assign(L0,{shBtn:['📤 Share','📤 शेयर करें'],shHint:[
  shDl:['⬇ Download image','⬇ इमेज डाउनलोड करें'],shCopy:['🔗 Copy link','🔗 लिंक कॉपी करें'],shCopied:['Link copied','लिंक कॉपी हो गया'],shMaking:['Making your card…','आपका कार्ड बन रहा है…'],shAlt:['Your result card','आपका रिज़ल्ट कार्ड'],
  cDay:['Day {n} passed','दिन {n} पास'],cWho:['{n}’s result','{n} का रिज़ल्ट'],cAbove:['{d} above {y} cut-off ✓','{y} कट-ऑफ़ से {d} ऊपर ✓'],cPass:['Passed ✓','पास ✓'],cAcc:['accuracy','सटीकता'],
  cStreak:['day streak','दिन की स्ट्रीक'],cRight:['correct','सही'],cTime:['time used','लगा समय'],cApp:['free, Hindi + English','मुफ़्त, हिंदी + English'],cTag:['6-month day-wise study plan','6 महीने की दिन-वार पढ़ाई योजना'],cScan:['Scan to start free →','स्कैन करें, मुफ़्त शुरू करें →'],
- tDay:['I passed Day {n} of my SSC CGL plan with {s} 🔥 Free day-wise plan with real exam questions: {u}','मैंने अपने SSC CGL प्लान का दिन {n} {s} के साथ पास किया 🔥 असली परीक्षा प्रश्नों वाला मुफ़्त दिन-वार प्लान: {u}'],
- tTest:['I scored {s} in {t} on my SSC CGL plan 🔥{c} Free day-wise plan with real exam questions: {u}','मैंने अपने SSC CGL प्लान में {t} में {s} स्कोर किया 🔥{c} असली परीक्षा प्रश्नों वाला मुफ़्त दिन-वार प्लान: {u}'],
+ tDay:['I passed Day {n} on Namaste SSC with {s} 🔥 Free day-wise plan with real exam questions: {u}','मैंने नमस्ते SSC पर दिन {n} {s} के साथ पास किया 🔥 असली परीक्षा प्रश्नों वाला मुफ़्त दिन-वार प्लान: {u}'],
+ tTest:['I scored {s} in {t} on Namaste SSC 🔥{c} Free day-wise plan with real exam questions: {u}','मैंने नमस्ते SSC पर {t} में {s} स्कोर किया 🔥{c} असली परीक्षा प्रश्नों वाला मुफ़्त दिन-वार प्लान: {u}'],
  tCut:[' That is {d} above the {y} cut-off.',' यह {y} कट-ऑफ़ से {d} ऊपर है।']});
 /* QR code, byte mode, error correction M, versions 1–10 (enough for the share link) */
 const qrMake=text=>{
@@ -1486,8 +1579,8 @@ const drawCard=async(I,showName)=>{await shFonts();const W=1080,H=1350,cv=docume
  C.sub.forEach((c,i)=>{g.fillStyle=c;g.fillRect(i*W/5,0,W/5+1,18)});
  g.textBaseline='alphabetic';
  /* brand row */
- rr(80,78,88,88,20);g.fillStyle=C.ink;g.fill();g.fillStyle='#fff';font(800,30,HEAD);g.textAlign='center';g.fillText('CGL',124,133);g.textAlign='left';
- g.fillStyle=C.ink;font(800,40,HEAD);g.fillText('SSC CGL Plan',192,116);g.fillStyle=C.soft;font(600,27,TXT);g.fillText(L('cTag'),192,156);
+ rr(80,78,88,88,20);g.fillStyle=C.ink;g.fill();g.fillStyle='#fff';font(800,30,HEAD);g.textAlign='center';g.fillText('SSC',124,133);g.textAlign='left';
+ g.fillStyle=C.ink;font(800,40,HEAD);g.fillText(L('appName'),192,116);g.fillStyle=C.soft;font(600,27,TXT);g.fillText(L('cTag'),192,156);
  /* who + headline */
  let y=280;const nm=showName&&AUTH.user&&AUTH.user.name?AUTH.user.name.trim().split(/\s+/)[0]:'';
  if(nm){g.fillStyle=C.soft;fit(L('cWho').replace('{n}',nm),W-160,36,600,TXT);g.fillText(L('cWho').replace('{n}',nm),80,y);y+=96}else y+=40;
@@ -1506,7 +1599,7 @@ const drawCard=async(I,showName)=>{await shFonts();const W=1080,H=1350,cv=docume
  const qr=qrMake(shareLink()),qs=250,qx=W-48-28-qs,qy=by+20;rr(qx,qy,qs,qs,18);g.fillStyle='#fff';g.fill();
  const inner=qs-28,m=Math.floor(inner/qr.size),off=Math.round((qs-m*qr.size)/2);g.fillStyle='#000';
  for(let yy=0;yy<qr.size;yy++)for(let xx=0;xx<qr.size;xx++)if(qr.dark(xx,yy))g.fillRect(qx+off+xx*m,qy+off+yy*m,m,m);
- const tx=88,tmax=qx-tx-24;g.fillStyle=C.ink;fit('SSC CGL Plan',tmax,48,800,HEAD);g.fillText('SSC CGL Plan',tx,by+76);
+ const tx=88,tmax=qx-tx-24;g.fillStyle=C.ink;fit(L('appName'),tmax,48,800,HEAD);g.fillText(L('appName'),tx,by+76);
  g.fillStyle=C.ink;fit('— '+L('cApp'),tmax,32,600,TXT);g.fillText('— '+L('cApp'),tx,by+124);
  g.fillStyle=C.x;fit(L('cScan'),tmax,32,700,TXT);g.fillText(L('cScan'),tx,by+196);
  const u=SHARE_URL.replace(/^https:\/\//,'').replace(/\/$/,'');g.fillStyle=C.soft;fit(u,tmax,27,600,TXT,16);g.fillText(u,tx,by+244);
@@ -1536,7 +1629,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-sh]'
  if(!SHS)return;e.stopPropagation();const S=SHS;
  if(a==='close'){shClose();return}
  if(a==='name'){S.name=t.checked;store.set('cgl_shname',S.name);trk('share_name',{on:S.name});shRender();return}
- if(a==='native'){if(!S.file)return;try{await navigator.share({files:[S.file],text:S.info.text,title:'SSC CGL Plan'});shDone('native')}catch(x){if(!(x&&x.name==='AbortError'))trk('share_error',{msg:String(x&&x.message||x).slice(0,120)})}return}
+ if(a==='native'){if(!S.file)return;try{await navigator.share({files:[S.file],text:S.info.text,title:L('appName')});shDone('native')}catch(x){if(!(x&&x.name==='AbortError'))trk('share_error',{msg:String(x&&x.message||x).slice(0,120)})}return}
  if(a==='wa'){shDone('whatsapp');window.open('https://wa.me/?text='+encodeURIComponent(S.info.text),'_blank','noopener');return}
  if(a==='dl'){if(!S.url)return;const l=document.createElement('a');l.href=S.url;l.download=S.info.k==='dt'?'ssc-cgl-day-'+S.info.day+'.png':'ssc-cgl-result.png';document.body.appendChild(l);l.click();l.remove();shDone('download');return}
  if(a==='copy'){if(await shCopy(shareLink())){toast(L('shCopied'),'✓ ');shDone('copy')}return}},true);
@@ -1703,15 +1796,24 @@ const utoast=()=>{let t=$('utoast');if(!t){t=document.createElement('button');t.
  t.innerHTML=`${icTick}<span>${esc(UTMSG||L('dayUnl'))}</span><b>${L('nextDay')} ${chev(1)}</b>`;UTMSG=null;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),6000)};
 const setHTML=()=>`<div class="sh"><h1>${L('tSet')}</h1></div>${acctHTML()}${UPD?`<section class="setc updc"><h3>${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)}${L('updAvail')}</h3><button type="button" class="btn updb" data-upd>${L('updNow')}</button></section>`:''}<section class="setc"><h3>${svg('<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.6 3-3 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5"/>',20)}${L('langT')}</h3><div class="seg" role="group" aria-label="${L('langT')}"><button type="button" data-setlang="en" aria-pressed="${lang==='en'}" lang="en">English</button><button type="button" data-setlang="hi" aria-pressed="${lang==='hi'}" lang="hi">हिंदी</button></div></section>
  <section class="setc"><h3>${svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',20)}${L('themeT')}</h3><div class="seg" role="group" aria-label="${L('themeT')}"><button type="button" data-settheme="light" aria-pressed="${!document.body.classList.contains('dark')}">${svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',18)}${L('light')}</button><button type="button" data-settheme="dark" aria-pressed="${document.body.classList.contains('dark')}">${svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',18)}${L('dark')}</button></div></section>
- <section class="setc"><h3>${svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',20)}${L('about')}</h3><p><b>🔒 ${L('ruleT')}</b> ${L('ruleB')}</p><p>${L('aboutTxt')}</p><p style="margin-top:14px"><b>🔓 ${L('unlT')}</b></p>${unlockListHTML()}<p class="soft">${L('foot')}</p></section>
+ <section class="setc"><h3>${svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',20)}${L('aboutApp')}</h3><p><b>🔒 ${L('ruleT')}</b> ${L('ruleB')}</p><p>${L('aboutTxt')}</p><p style="margin-top:14px"><b>🔓 ${L('unlT')}</b></p>${unlockListHTML()}<p class="soft">${L('foot')}</p></section>
  <section class="setc"><h3>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',20)}${L('appVer')}</h3><div class="verrow"><span><b>${APP_VER==='__VER__'?'dev':esc(APP_VER)}</b>${UPD?'':`<small>${L('upToDate')}</small>`}</span><button type="button" class="btn ghost" data-upd>${L('refresh')}</button></div></section>`;
-const screens=()=>{const want=onPlan()&&!!$('weekSec');const B=document.body;
+const markAct=()=>{document.querySelectorAll('#mhome .act').forEach(x=>x.classList.remove('act'));if(!OPEN)return;const[w,d,x]=OPEN.split('-');
+ const el=document.querySelector(x==='t'?`#mhome [data-dtest="${w}-${d}"]`:/^\d+$/.test(x)?`#mhome [data-open="${OPEN}"]`:`#mhome [data-xopen="${OPEN}"]`);if(el)(el.closest('.task')||el).classList.add('act')};
+/* wide pane: always shows the selected day's next thing (first unticked task -> day test -> last task); a locked day shows only its lock */
+let paneT=null,paneL=null;
+const paneTarget=()=>{const w=selW,d=hDay===null?defDay():hDay;if(!unlocked(w,d))return w+'-'+d+'-lock';const A=tasks(w,d),i=A.findIndex((t,j)=>!done[w+'-'+d+'-'+j]);if(i>=0)return w+'-'+d+'-'+i;if(needTest(w,d))return w+'-'+d+'-t';const m=A.findIndex(t=>t.mock);return w+'-'+d+'-'+(m>=0?m:Math.max(0,A.length-1))};
+const paneAuto=()=>{if(!WIDE.matches||!onPlan()||!$('mhome')||(EX&&EX.inPanel&&!EX.done)||$('shs'))return;if(paneL!==lang){const re=paneL!==null&&OPEN&&!$('modal').hidden;paneL=lang;if(re){if(/-t$/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);openDt(w,d)}else if(/^\d+-\d+-\d+$/.test(OPEN))openModal();else{const[w,d,k]=OPEN.split('-');openX(+w,+d,k)}return}}const t=paneTarget();if(t===paneT&&!$('modal').hidden)return;paneT=t;const[w,d,x]=t.split('-');
+ if(x==='lock'){if(OPEN)closeModal();const M=$('modal');OPEN=null;M.hidden=false;M.innerHTML=`<div class="mbox plock" role="region"><div id="panel"><div class="lockpane"><span class="lkic" aria-hidden="true">🔒</span><p>${esc(lockTxt(+w,+d))}</p></div></div></div>`;return}
+ if(OPEN===t)return;if(x==='t'){openDt(+w,+d);return}const tk=tasks(+w,+d)[+x];if(!tk)return;OPEN=t;if(tk.ti!==undefined)ltab=+d<6?TABMAP[tk.s][+d]:'video';openModal()};
+WIDE.addEventListener('change',()=>{paneT=null;if(!WIDE.matches){if(OPEN&&!(EX&&EX.inPanel&&!EX.done))closeModal();else if(!OPEN){const M=$('modal');M.hidden=true;M.innerHTML=''}}else{if(OPEN&&$('panel'))fillPanel()}sched()});
+const screens=()=>{hdrUI();const want=onPlan()&&!!$('weekSec');const B=document.body;
  let h=$('mhome'),st=$('mset'),n=$('bnav');
  if(!want){B.classList.remove('has-bn','mt-home','mt-plan','mt-set');[h,st,n].forEach(e=>e&&e.remove());return}
  if(!h){h=document.createElement('div');h.id='mhome';h.className='mscr';$('app').after(h)}
  if(!st){st=document.createElement('div');st.id='mset';st.className='mscr';h.after(st)}
  B.classList.add('has-bn');['home','plan','set'].forEach(k=>B.classList.toggle('mt-'+k,k===mtab));
- const og2=openUpTo();if(lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);const sk=lang+document.body.className+UPD+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
+ const og2=openUpTo();if(lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);markAct();paneAuto();const sk=lang+document.body.className+UPD+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
  if(!n){n=document.createElement('nav');n.id='bnav';n.className='bn';document.body.appendChild(n);n.addEventListener('click',e=>{const b=e.target.closest('[data-tab2]');if(b)showTab(b.dataset.tab2)})}
  const nh=[['home',L('tHome')],['set',L('tSet')]].map(([k,t])=>`<button type="button" data-tab2="${k}" aria-current="${k===mtab?'page':'false'}"><span class="ic">${TIC[k]}${k==='set'&&UPD?'<i class="udot" aria-label="'+L('updAvail')+'"></i>':''}</span><span>${t}</span></button>`).join('');
  if(n._h!==nh){n._h=nh;n.innerHTML=nh;n.setAttribute('aria-label',L('tHome')+' / '+L('tSet'))}
@@ -1724,12 +1826,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-hw],[data-
  if(t.dataset.hw!==undefined){const w=+t.dataset.hw;if(w===selW)return;trk('week_select',{to:w,w,via:'chip',locked:w*7>openUpTo()});hSlide=w>selW?1:-1;selW=w;store.set('cgl_selw',selW);hDayW=null;viewPlan();return}
  if(t.dataset.hd!==undefined){const d=+t.dataset.hd;if(d!==hDay){trk(unlocked(selW,d)?'day_select':'locked_tap',{w:selW,d,via:'chip'});homeDay(d,d>hDay?1:-1)}return}
  if(t.dataset.setlang){if(t.dataset.setlang!==lang){LANGVIA='settings';$(t.dataset.setlang==='hi'?'lHi':'lEn').click();LANGVIA=null}return}
- if(t.dataset.settheme){const dk=t.dataset.settheme==='dark';if(dk!==document.body.classList.contains('dark'))trk('theme',{to:dk?'dark':'light'});document.body.classList.toggle('dark',dk);store.set('cgl_theme',dk?'dark':'light');$('mset').innerHTML=setHTML();return}
+ if(t.dataset.settheme){const dk=t.dataset.settheme==='dark';if(dk!==document.body.classList.contains('dark'))trk('theme',{to:dk?'dark':'light'});document.body.classList.toggle('dark',dk);store.set('cgl_theme',dk?'dark':'light');hdrUI();$('mset').innerHTML=setHTML();return}
  if(t.dataset.qall!==undefined){qAll=!qAll;trk('practice_see_all',{on:qAll,s:CUR&&CUR.s,i:CUR&&CUR.i,tab:ltab});practiceView(true);return}
  if(t.dataset.qstep){const k=qKey();if(!k)return;trk('practice_step',{dir:+t.dataset.qstep,pos:(qPos[k]||0)+ +t.dataset.qstep,s:CUR.s,i:CUR.i,tab:ltab});qPos[k]=(qPos[k]||0)+ +t.dataset.qstep;practiceView(true);const c=document.querySelector('#panel .qnav');if(c){const mb=c.closest('.mbox');mb.scrollTo({top:c.offsetTop-mb.querySelector('.mhead').offsetHeight-60,behavior:smooth()})}}});
 const qPos={};let qAll=false;
 const qKey=()=>CUR&&(ltab==='practice'||ltab==='pyq')?CUR.s+'-'+CUR.i+'-'+ltab:null;
-const practiceView=force=>{const P=$('panel');if(!P||EX&&EX.inPanel)return;const k=qKey(),cards=[...P.querySelectorAll('.qcard')];if(!k||cards.length<2)return;const box=cards[0].parentNode;if(box._q&&!force)return;box._q=1;
+const practiceView=force=>{const P=$('panel');if(!P||EX&&EX.inPanel||P.querySelector('.flow'))return;const k=qKey(),cards=[...P.querySelectorAll('.qcard')];if(!k||cards.length<2)return;const box=cards[0].parentNode;if(box._q&&!force)return;box._q=1;
  const n=cards.length;let i=Math.min(n-1,Math.max(0,qPos[k]||0));qPos[k]=i;
  P.querySelectorAll('.qnav,.qpg').forEach(x=>x.remove());
  cards[0].insertAdjacentHTML('beforebegin',`<div class="qnav"><div class="qbar"><b style="width:${qAll?100:(i+1)/n*100}%"></b></div><span class="qof">${qAll?n+' Q':L('qOf').replace('{i}',i+1).replace('{n}',n)}</span><button type="button" class="btn ghost sm" data-qall>${qAll?L('oneByOne'):L('seeAll')}</button></div>`);
@@ -1750,7 +1852,7 @@ addEventListener('resize',()=>{document.querySelectorAll('.hs,.vs').forEach(fade
 sched();
 
 /* ---------- account, cloud sync + activity tracking (Firebase; localStorage stays the source of truth) ---------- */
-Object.assign(L0,{gTitle:['SSC CGL Roadmap','SSC CGL रोडमैप'],gSub:['Your free 6-month SSC CGL study plan: video classes, notes, practice and full mock tests.','आपकी मुफ़्त 6 महीने की SSC CGL पढ़ाई योजना: वीडियो क्लास, नोट्स, अभ्यास और पूरे मॉक टेस्ट।'],gBtn:['Continue with Google','Google से जारी रखें'],gWait:['Loading…','लोड हो रहा है…'],gBusy:['Opening Google…','Google खुल रहा है…'],gPriv:['We save your study progress and activity to your account so you can continue on any device and we can improve the course.','हम आपकी पढ़ाई की प्रगति और गतिविधि आपके अकाउंट में सेव करते हैं, ताकि आप किसी भी डिवाइस पर आगे पढ़ सकें और हम कोर्स बेहतर बना सकें।'],gFail:['Could not reach Google sign-in. Check your internet and try again.','Google साइन-इन तक नहीं पहुँच पाए। इंटरनेट जाँचें और फिर कोशिश करें।'],gOff:['Continue offline for now','अभी ऑफ़लाइन जारी रखें'],gInApp:['Google sign-in does not work inside this app. Open the site in Chrome or Safari.','इस ऐप के अंदर Google साइन-इन नहीं चलता। साइट को Chrome या Safari में खोलें।'],gErr:['Sign-in did not finish. Please try again.','साइन-इन पूरा नहीं हुआ। फिर से कोशिश करें।'],account:['Account','अकाउंट'],signOut:['Sign out','साइन आउट'],synced:['Progress saved to your account','प्रगति आपके अकाउंट में सेव है'],offline:['Not signed in: progress stays on this device','साइन इन नहीं: प्रगति इसी डिवाइस पर है']});
+Object.assign(L0,{gTitle:['Namaste SSC','नमस्ते SSC'],gSub:['Your free 6-month SSC CGL study plan: video classes, notes, practice and full mock tests.','आपकी मुफ़्त 6 महीने की SSC CGL पढ़ाई योजना: वीडियो क्लास, नोट्स, अभ्यास और पूरे मॉक टेस्ट।'],gBtn:['Continue with Google','Google से जारी रखें'],gWait:['Loading…','लोड हो रहा है…'],gBusy:['Opening Google…','Google खुल रहा है…'],gPriv:['We save your study progress and activity to your account so you can continue on any device and we can improve the course.','हम आपकी पढ़ाई की प्रगति और गतिविधि आपके अकाउंट में सेव करते हैं, ताकि आप किसी भी डिवाइस पर आगे पढ़ सकें और हम कोर्स बेहतर बना सकें।'],gFail:['Could not reach Google sign-in. Check your internet and try again.','Google साइन-इन तक नहीं पहुँच पाए। इंटरनेट जाँचें और फिर कोशिश करें।'],gOff:['Continue offline for now','अभी ऑफ़लाइन जारी रखें'],gInApp:['Google sign-in does not work inside this app. Open the site in Chrome or Safari.','इस ऐप के अंदर Google साइन-इन नहीं चलता। साइट को Chrome या Safari में खोलें।'],gErr:['Sign-in did not finish. Please try again.','साइन-इन पूरा नहीं हुआ। फिर से कोशिश करें।'],account:['Account','अकाउंट'],signOut:['Sign out','साइन आउट'],synced:['Progress saved to your account','प्रगति आपके अकाउंट में सेव है'],offline:['Not signed in: progress stays on this device','साइन इन नहीं: प्रगति इसी डिवाइस पर है']});
 const SID=Date.now().toString(36)+Math.random().toString(36).slice(2,7),T_START=Date.now();
 const AUTH={user:store.get('cgl_user',null),fb:null,ok:false,offline:false};
 let EVQ=store.get('cgl_evq',[]);if(!Array.isArray(EVQ))EVQ=[];
@@ -1883,7 +1985,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('#gGo,#gOff
 document.addEventListener('click',e=>{const m=$('umenu');if(m&&!m.hidden&&!e.target.closest('#uchip'))m.hidden=true});
 /* user chip (desktop header) + account card (phone settings) */
 const avatar=(u,cls)=>u.photo?`<img class="${cls}" src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="${cls}" aria-hidden="true">${esc((u.name||u.email||'?').trim()[0].toUpperCase())}</span>`;
-const chip=()=>{const c=$('uchip');if(!c)return;const u=AUTH.user;if(!u){c.hidden=true;c.innerHTML='';return}
+const chip=()=>{hdrUI();const c=$('uchip');if(!c)return;const u=AUTH.user;if(!u){c.hidden=true;c.innerHTML='';return}
  c.innerHTML=`<button type="button" aria-haspopup="true" aria-label="${L('account')}: ${esc(u.name||u.email)}">${avatar(u,'uav')}<span>${esc((u.name||u.email).split(' ')[0])}</span></button><div class="umenu" id="umenu" hidden><b>${esc(u.name||'')}</b><span class="soft">${esc(u.email||'')}</span><span class="soft">✓ ${L('synced')}</span><button type="button" class="btn ghost sm" data-signout>${L('signOut')}</button></div>`;c.hidden=false;
  const st=$('mset');if(st){st._k='';sched()}};
 const acctHTML=()=>{const u=AUTH.user;return u?`<section class="setc"><h3>${svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',20)}${L('account')}</h3><div class="acct">${avatar(u,'uav')}<span><b>${esc(u.name||'')}</b><small>${esc(u.email||'')}</small></span></div><p class="soft">✓ ${L('synced')}</p><button type="button" class="btn ghost soutb" data-signout>${L('signOut')}</button></section>`:`<section class="setc"><h3>${L('account')}</h3><p class="soft">${L('offline')}</p></section>`};

@@ -98,7 +98,7 @@ def main():
             continue
         res = probe(url, kind)
         if sid == "pib_rel" and not res["ok"]:
-            res["note"] += " - quiz skips PIB pages and uses PIB items from the daily news instead"
+            res["note"] += " - the quiz cannot open PIB release pages"
         run["sources"].append(dict(id=sid, name=name, **res))
     if quiz_log and os.path.exists(quiz_log):
         lines = [l.strip() for l in open(quiz_log, encoding="utf-8", errors="replace") if l.startswith("sources ")]
