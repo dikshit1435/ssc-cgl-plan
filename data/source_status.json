@@ -1,0 +1,62 @@
+{
+ "updated": "2026-12-10 03:33 IST",
+ "runs": [
+  {
+   "at": "2026-12-10 03:33 IST",
+   "sources": [
+    {
+     "id": "pib_en",
+     "name": "PIB English feed",
+     "ok": false,
+     "code": 403,
+     "items": 0,
+     "note": "Blocked by the site (403)"
+    },
+    {
+     "id": "pib_hi",
+     "name": "PIB Hindi feed",
+     "ok": false,
+     "code": 403,
+     "items": 0,
+     "note": "Blocked by the site (403)"
+    },
+    {
+     "id": "pib_rel",
+     "name": "PIB release list",
+     "ok": false,
+     "code": 403,
+     "items": 0,
+     "note": "Blocked by the site (403)"
+    },
+    {
+     "id": "air",
+     "name": "All India Radio",
+     "ok": true,
+     "code": 200,
+     "items": 20,
+     "note": "Working"
+    },
+    {
+     "id": "dd_india",
+     "name": "DD India",
+     "ok": true,
+     "code": 200,
+     "items": 5,
+     "note": "Working"
+    },
+    {
+     "id": "dd_news",
+     "name": "DD News",
+     "ok": false,
+     "code": 0,
+     "items": 0,
+     "note": "Not reachable: URLError"
+    }
+   ],
+   "quiz": "sources {'pib': 0, 'air': 152, 'dd': 100} (18 requests); new questions 5, new fact cards 39; written: data/ca_auto.json",
+   "news_latest": "2026-12-09",
+   "ca_latest": "2026-12-09",
+   "ca_today": 0
+  }
+ ]
+}
