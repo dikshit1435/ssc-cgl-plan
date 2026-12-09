@@ -1,0 +1,40 @@
+name: Daily current-affairs quiz (rule-based)
+
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 01:00 UTC = 6:30 AM India, after the news job
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ca-quiz
+  cancel-in-progress: false
+
+jobs:
+  quiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch news and make the quiz (standard library only, no AI)
+        run: bash scripts/run_daily.sh
+
+      - name: Commit the quiz and the source status
+        run: |
+          git add data/ca_auto.json data/source_status.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daily CA quiz $(date -u +%Y-%m-%d)"
+          git pull --rebase --autostash
+          git push
