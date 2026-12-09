@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dikshit1435.github.io/ssc-cgl-plan/sitemap.xml

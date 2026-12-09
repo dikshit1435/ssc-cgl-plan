@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CGL Student Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14161b;--soft:#5d6371;--line:#e3e5ea;--acc:#2b78e4;--ok:#2e9d4a;--bad:#d92d20;--warn:#b26a00;--bar:#2b78e4;--chip:#eef4fd;--m:#e4002b;--r:#0072ce;--e:#00a651;--g:#8e44ad;--c:#f28c00;--x:#2b78e4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#1a1d23;--ink:#eceef2;--soft:#a3aab6;--line:#2d323c;--acc:#6aa5ff;--ok:#3fbf62;--bad:#f2675f;--warn:#f0a43a;--bar:#6aa5ff;--chip:#172640;--m:#ff5a73;--r:#4da3ff;--e:#33d17f;--g:#c08bea;--c:#ffa940;--x:#6aa5ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#1a1d23;--ink:#eceef2;--soft:#a3aab6;--line:#2d323c;--acc:#6aa5ff;--ok:#3fbf62;--bad:#f2675f;--warn:#f0a43a;--bar:#6aa5ff;--chip:#172640;--m:#ff5a73;--r:#4da3ff;--e:#33d17f;--g:#c08bea;--c:#ffa940;--x:#6aa5ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+h1{font-size:22px;font-weight:800}h2{font-size:18px;font-weight:800}h3{font-size:15px;font-weight:700}
+p{margin:0}a{color:var(--acc)}
+.soft{color:var(--soft)}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:0 14px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:progress}
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:max(10px,env(safe-area-inset-top,0px)) 16px 0}
+.top .row{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .row h1{margin-right:auto;font-size:18px}
+.tabs{max-width:1200px;margin:8px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{text-decoration:none;color:var(--soft);font-weight:700;font-size:14px;padding:10px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.sec{margin-top:18px}
+.sec>h2{margin-bottom:10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+th{font-size:12.5px;color:var(--soft);font-weight:700;position:sticky;top:0;background:var(--card)}
+th[data-sort]{cursor:pointer;user-select:none}
+th[data-sort]:hover{color:var(--ink)}
+th[aria-sort=ascending]::after{content:' ▲'}th[aria-sort=descending]::after{content:' ▼'}
+tbody tr[data-uid]{cursor:pointer}
+tbody tr[data-uid]:hover td{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.av{width:32px;height:32px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:var(--acc);color:#fff;font-weight:700;font-size:13px;vertical-align:middle;flex:none}
+.av.lg{width:64px;height:64px;font-size:24px}
+.who{display:flex;align-items:center;gap:10px}
+.who span{display:grid;line-height:1.3}.who small{color:var(--soft);font-size:12.5px}
+.pb{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:6px}
+.pb b{display:block;height:100%;background:var(--ok)}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.search input{flex:1;min-width:200px;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card)}
+.search input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:8px}
+.chart i{flex:1;background:var(--bar);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart i.z{background:var(--line)}
+.chart i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:12px;font-style:normal;padding:3px 7px;border-radius:6px;white-space:nowrap;margin-bottom:4px;z-index:2}
+.caxis{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.list{display:grid;gap:6px}
+.li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--bg);text-decoration:none;color:inherit}
+.li:hover{outline:1.5px solid var(--line)}
+.li .v{font-weight:800;font-variant-numeric:tabular-nums}
+.sbar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.sbar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.sbar .t b{display:block;height:100%}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--chip);color:var(--acc)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.tl{display:grid;gap:0}
+.tlday{font-weight:800;font-size:13px;color:var(--soft);margin:14px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.tli{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tli time{color:var(--soft);font-variant-numeric:tabular-nums;font-size:13px}
+.tli.err span{color:var(--bad)}
+.center{min-height:70vh;display:grid;place-items:center;text-align:center}
+.signin{max-width:380px;display:grid;gap:14px;justify-items:center}
+.gbtn{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;font-size:16px}
+.gg{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.err{color:var(--bad);font-weight:600}
+.chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:60vh}
+.msgs{display:grid;gap:12px;align-content:start}
+.msg{padding:12px 14px;border-radius:14px;max-width:min(820px,100%);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.msg.q{background:var(--ink);color:var(--bg);justify-self:end;border-bottom-right-radius:4px}
+.msg.a{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.a.bad{border-color:var(--bad)}
+.msg .meta{display:block;margin-top:8px;font-size:12.5px;color:var(--soft);white-space:normal}
+.msg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:10px 0 max(10px,env(safe-area-inset-bottom,0px))}
+.ask textarea{min-height:52px;max-height:200px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap}
+.sugg button{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.sugg button:hover{border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.loading{padding:40px 0;text-align:center;color:var(--soft)}
+.hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd .grow{flex:1}
+.mutd{font-size:12.5px;color:var(--soft)}
+/* current affairs + news admin */
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
+.form input,.form select,.form textarea{min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:14px;font-weight:500;color:var(--ink)}
+.form textarea{min-height:64px;resize:vertical}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.f4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:800px){.f2,.f4{grid-template-columns:1fr}}
+.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pv{border:1.5px dashed var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
+.pv ol{margin:0;padding-left:22px}.pv li.ok{color:var(--ok);font-weight:700}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.qrow.hid{opacity:.5}
+.qrow p{font-size:14px}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.trkm{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft,#666)}.trkm select{min-height:32px;font:inherit;border-radius:8px;padding:0 6px}
+@media(max-width:640px){main{padding:14px 12px 60px}.tile b{font-size:20px}.sbar{grid-template-columns:100px minmax(0,1fr) 56px}.top .row h1{font-size:16px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <div class="row"><h1>CGL Students</h1><span class="mutd" id="who"></span><button class="btn ghost" id="theme" title="Theme">◐</button><label class="trkm" title="Full = every click is saved. Lean = only test and quiz results are saved (uses far fewer free Firestore writes).">Tracking <select id="trkMode" aria-label="Tracking mode"><option value="full">Full</option><option value="lean">Lean (save quota)</option></select></label><button class="btn ghost" id="reload">↻ Refresh</button><button class="btn ghost" id="out">Sign out</button></div>
+  <nav class="tabs" id="tabs"><a href="#overview">Overview</a><a href="#students">Students</a><a href="#ca">Current affairs</a><a href="#news">News</a><a href="#ask">Ask<span class="hide-s"> about your students</span></a><a href="#export">Export</a></nav>
+</header>
+<main id="main"><p class="loading">Loading…</p></main>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600); };
+const SUBN = {m: 'Maths', r: 'Reasoning', e: 'English', g: 'General Awareness', c: 'Computer', x: 'Mocks / revision'};
+const MOCKN = {t1: 'Tier 1', t2: 'Tier 2', pyq: 'Real paper'};
+const DAYMS = 864e5;
+
+/* theme toggle: auto -> light -> dark */
+const TH = ['auto', 'light', 'dark'];
+let theme = localStorage.getItem('adm_theme') || 'auto';
+const applyTheme = () => { if (theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = theme; $('theme').textContent = theme === 'auto' ? '◐ Auto' : theme === 'light' ? '☀ Light' : '☾ Dark'; };
+$('theme').onclick = () => { theme = TH[(TH.indexOf(theme) + 1) % 3]; try { localStorage.setItem('adm_theme', theme); } catch (e) {} applyTheme(); };
+applyTheme();
+
+/* formatting */
+const n0 = v => (+v || 0).toLocaleString('en-IN');
+const pct = (a, b) => b ? Math.round(a / b * 100) : null;
+const minsOf = s => Math.round((+s || 0) / 60);
+const dur = s => { s = Math.round(+s || 0); if (s < 60) return s + ' s'; const m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+const tm = ms => new Date(ms).toLocaleTimeString('en-IN', {hour: 'numeric', minute: '2-digit', hour12: true}).toLowerCase();
+const dt = ms => ms ? new Date(ms).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) : '—';
+const dtt = ms => ms ? dt(ms) + ', ' + tm(ms) : '—';
+const ago = ms => { if (!ms) return '—'; const d = Date.now() - ms; if (d < 60e3) return 'just now'; if (d < 3600e3) return Math.round(d / 60e3) + ' min ago'; if (d < DAYMS) return Math.round(d / 3600e3) + ' h ago'; if (d < 30 * DAYMS) return Math.round(d / DAYMS) + ' d ago'; return dt(ms); };
+const startOfDay = (ms = Date.now()) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const avatar = (u, lg) => u.photo ? `<img class="av${lg ? ' lg' : ''}" src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : `<span class="av${lg ? ' lg' : ''}" aria-hidden="true">${esc(((u.name || u.email || '?').trim()[0] || '?').toUpperCase())}</span>`;
+const topicLabel = (k, v) => (v && v.n) || (([s, i]) => (SUBN[s] || s) + ' topic ' + (+i + 1))(String(k).split('-'));
+const mockLabel = k => { const [t, n] = String(k || '').split('-'); return (MOCKN[t] || t) + (t === 'pyq' ? ' #' + (+n + 1) : ' #' + n); };
+
+/* sectional / speed summaries: {n, by:{m:{best,score,max,n}}} */
+const bestOf = x => Math.max(-1, ...Object.values((x || {}).by || {}).map(v => v.best ?? -1));
+const sxTxt = x => Object.entries((x || {}).by || {}).map(([k, v]) => `${(SUBN[k] || k).split(' ')[0]} ${v.best}%`).join(' · ');
+/* one row per student, derived from the summary doc */
+const row = u => {
+  const s = u.sum || {};
+  const best = s.best || {};
+  const bestTxt = Object.entries(best).map(([k, v]) => `${MOCKN[k] || k} ${v.score}/${v.max}`).join(' · ');
+  const bestPct = Math.max(-1, ...Object.values(best).map(v => v.max ? v.score / v.max * 100 : -1));
+  return {u, id: u.id, name: u.name || '(no name)', email: u.email || '', week: s.week || 1, day: s.day || 1, pct: s.pct || 0, ticks: s.ticks || 0, days: s.days || 0,
+    lastSeen: u.lastSeen || 0, created: u.createdAt || 0, activeMin: minsOf(s.activeSec), sessions: s.sessions || 0, videos: s.videosPlayed || 0, vidMin: minsOf(s.vidSec),
+    pracAns: (s.pracAns || 0) + (s.pyqAns || 0), acc: pct((s.pracCorrect || 0) + (s.pyqCorrect || 0), (s.pracAns || 0) + (s.pyqAns || 0)), mocks: s.mocks || 0, bestTxt, bestPct,
+    streak: (s.streak || {}).cur || 0, streakBest: (s.streak || {}).best || 0, caAcc: (s.ca || {}).acc ?? null, caN: (s.ca || {}).n || 0, caQuiz: (s.ca || {}).quizzes || 0,
+    sectN: (s.sect || {}).n || 0, speedN: (s.speed || {}).n || 0, sectBest: bestOf(s.sect), speedBest: bestOf(s.speed), sectTxt: sxTxt(s.sect), speedTxt: sxTxt(s.speed), mist: s.mist || 0, bm: s.bm || 0,
+    refs: REFC[String(u.id).slice(0, 8)] || 0,
+    lastActivity: u.lastActivity || '', dtTaken: (s.dt || {}).taken || 0, dtPassed: (s.dt || {}).passed || 0, dtFirst: (s.dt || {}).firstAvg ?? null, dtCur: (s.dt || {}).curTries || 0};
+};
+/* day tests per day from the synced progress (mock-day records are left out) */
+const dayTests = u => Object.entries((u.progress || {}).dtest || {}).filter(([, e]) => e && !e.mock && e.tries).map(([k, e]) => { const [w, d] = k.split('-').map(Number); return {day: w * 7 + d + 1, ...e}; }).sort((a, b) => a.day - b.day);
+const weakTxt = e => Object.entries(e.weak || {}).sort((a, b) => (b[1].c || 0) - (a[1].c || 0)).slice(0, 3).map(([k, v]) => `${topicLabel(k, v)} (${v.c})`).join(' · ');
+
+/* streak, current affairs, sectional / speed, mistakes (features that open step by step) */
+const FEATN = {streak: '🔥 Streak', bm: '⭐ Bookmarks', mist: '❌ My mistakes', news: '📰 Daily news', ca: '📝 CA quiz', sect: '⏱ Sectional', speed: '⚡ Speed', ssc: '📊 SSC compare'};
+function extraCard(u) {
+  const s = u.sum || {}, p = u.progress || {}, st = s.streak || {}, ca = s.ca || {}, H = ((p.sect || {}).hist || []).slice().sort((a, b) => b.at - a.at), CH = ((p.ca || {}).hist || []).slice().sort((a, b) => b.at - a.at);
+  const mist = Object.values(p.mist || {}).filter(e => e && !e.del), bySub = {}; mist.forEach(e => { bySub[e.s] = (bySub[e.s] || 0) + 1; });
+  const unl = s.unl || Object.keys(p.unl || {});
+  return `<div class="card sec"><h2>Streak, current affairs, sectional and speed tests</h2>
+  <div class="tiles" style="margin-top:10px">${[[st.cur ? '🔥 ' + st.cur : '0', `day streak · best ${st.best || 0} · ${st.days || 0} active days`], [ca.acc == null ? '—' : ca.acc + '%', `CA quiz accuracy · ${ca.n || 0} answers · ${ca.quizzes || 0} quizzes`], [(s.sect || {}).n || 0, 'sectional tests'], [(s.speed || {}).n || 0, 'speed tests'], [s.mist || 0, 'mistakes to revise'], [s.bm || 0, 'saved questions']].map(([b, t]) => `<div class="tile"><b>${b}</b><span>${esc(t)}</span></div>`).join('')}</div>
+  <p class="mutd" style="margin-top:10px">Unlocked: ${unl.length ? unl.map(k => FEATN[k] || k).join(' · ') : 'nothing yet'}${mist.length ? ` · Mistakes by subject: ${Object.entries(bySub).map(([k, n]) => `${k === 'ca' ? 'Current affairs' : SUBN[k] || k} ${n}`).join(', ')}` : ''}</p>
+  ${H.length ? `<div class="tw" style="margin-top:10px"><table><thead><tr><th>When</th><th>Test</th><th>Subject</th><th class="num">Score</th><th class="num">Right / wrong / skipped</th><th class="num">Time</th></tr></thead><tbody>${H.slice(0, 30).map(x => `<tr><td>${dtt(x.at)}</td><td>${x.k === 'speed' ? '⚡ Speed' : '⏱ Sectional'} <span class="mutd">· day ${(x.g ?? 0) + 1}</span></td><td>${SUBN[x.s] || x.s}</td><td class="num"><b>${x.score}</b> / ${x.max}</td><td class="num">${x.c} / ${x.w} / ${x.sk}</td><td class="num">${dur(x.used)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="soft" style="margin-top:8px">No sectional or speed test yet.</p>'}
+  ${CH.length ? `<p class="mutd" style="margin-top:10px">CA quizzes: ${CH.slice(0, 12).map(x => `${x.kind === 'w' ? 'weekly' : x.kind === 'm' ? 'monthly' : 'daily'} ${x.c}/${x.n} (${dt(x.at)})`).join(' · ')}</p>` : ''}</div>`;
+}
+
+/* events -> human sentences */
+const q = v => `'${v}'`;
+const where = e => e.w !== undefined && e.d !== undefined ? ` (week ${e.w + 1}, day ${e.w * 7 + e.d + 1})` : '';
+/* submits carry every answer: [ref, chosen (-1 skipped), correct, seconds] + wrong topics */
+const detail = e => {
+  if (!Array.isArray(e.qs) || !e.qs.length) return '';
+  const done = e.qs.filter(q => q[1] >= 0), sec = done.reduce((t, q) => t + (q[3] || 0), 0);
+  const weak = (e.wrongTopics || []).sort((x, y) => y.n - x.n).slice(0, 3).map(w => `${w.topic || CATN[w.cat] || w.cat}${w.n > 1 ? ' ×' + w.n : ''}`);
+  return ` · ${done.length}/${e.qs.length} answered${done.length ? ` · ~${Math.round(sec / done.length)} s per question` : ''}${weak.length ? ` · weak: ${weak.join(', ')}` : ''}`;
+};
+const say = e => {
+  switch (e.type) {
+    case 'session_start': return `Opened the app · ${e.ua || ''} ${e.view || e.screen || ''}${e.queued ? ` · ${e.queued} offline events queued` : ''}`;
+    case 'session_resume': return 'Came back to the app';
+    case 'session_hide': return `Left the app (in background) · ${dur(e.dur)} so far, ${dur(e.active)} active`;
+    case 'session_end': return `Closed the app · ${dur(e.dur)} total, ${dur(e.active)} active`;
+    case 'auth_restore': return 'Signed in automatically';
+    case 'signin': return `Signed in with Google${e.first ? ' for the first time' : ''}`;
+    case 'signin_click': return 'Tapped "Continue with Google"';
+    case 'signin_error': return `Sign-in failed (${e.code || 'unknown'})`;
+    case 'signout': return 'Signed out';
+    case 'signed_out_elsewhere': return 'Session ended (signed out)';
+    case 'continue_offline': return 'Continued offline without signing in';
+    case 'screen': return `Switched to ${e.to === 'set' ? 'Settings' : 'Home'} tab`;
+    case 'week_select': return `Looked at week ${(e.to ?? e.w) + 1}${e.via ? ' (' + e.via.replace('_', ' ') + ')' : ''}${e.locked ? ' · locked' : ''}`;
+    case 'month_select': return `Opened month ${e.m + 1}`;
+    case 'day_select': return `Opened day ${e.to !== undefined ? 'card ' + (e.to + 1) + ' of the week' : (e.w * 7 + e.d + 1)}${e.via ? ' (' + e.via + ')' : ''}`;
+    case 'locked_tap': return `Tried a locked day${where(e)}`;
+    case 'task_open': return `Opened ${e.kind === 'mock' ? 'test' : 'lesson'} ${q(e.topic)}${where(e)}`;
+    case 'task_close': return `Closed it after ${dur(e.sec)}${e.inMock ? ' (test still running)' : ''}`;
+    case 'lesson_tab': return `${e.tab[0].toUpperCase() + e.tab.slice(1)} tab · ${e.topic}`;
+    case 'lesson_tab_time': return `Spent ${dur(e.sec)} on ${e.tab} tab · ${e.topic}`;
+    case 'video_play': return `Started video ${q(e.title || e.topic)}${e.pos ? ' at ' + dur(e.pos) : ''}`;
+    case 'video_pause': return `Watched ${q(e.title || e.topic)} video ${dur(e.sec)} then paused${e.why === 'hidden' ? ' (left the app)' : ''}`;
+    case 'video_end': return `Watched ${q(e.title || e.topic)} video ${dur(e.sec)} to the end`;
+    case 'video_stop': return `Watched ${q(e.title || e.topic)} video ${dur(e.sec)} then closed it`;
+    case 'practice_answer': return `Practice · ${e.topic} Q${e.q + 1}: ${e.correct ? '✓ right' : '✗ wrong'} in ${dur((e.ms || 0) / 1000)}`;
+    case 'pyq_answer': return `Real exam Q · ${e.topic} Q${e.q + 1}: ${e.correct ? '✓ right' : '✗ wrong'} in ${dur((e.ms || 0) / 1000)}`;
+    case 'practice_done': return `Finished ${e.tab === 'pyq' ? 'real exam Qs' : 'practice'} · ${e.topic}: ${e.got}/${e.n} (best ${e.best})`;
+    case 'practice_retry': return `Retried practice · ${e.topic}`;
+    case 'practice_see_all': return e.on ? 'Switched practice to "see all"' : 'Switched practice to one-by-one';
+    case 'practice_step': return `Moved to practice Q${(e.pos || 0) + 1}`;
+    case 'mock_start': return `Started ${e.name} (${e.qs} Q, ${e.mins} min)`;
+    case 'mock_section': return `Mock: switched section ${SUBN[e.from] || e.from} → ${SUBN[e.to] || e.to}`;
+    case 'mock_answer': return `Mock: answered ${SUBN[e.sec] || e.sec} Q${e.q + 1} ${e.correct ? '✓' : '✗'}${e.change ? ' (changed)' : ''}`;
+    case 'mock_mark': return `Mock: ${e.on ? 'marked' : 'unmarked'} Q${e.q + 1} for review (${e.marked} marked)`;
+    case 'mock_clear': return `Mock: cleared answer Q${e.q + 1}`;
+    case 'mock_submit_ask': return `Mock: pressed Submit (${e.answered} answered)`;
+    case 'mock_submit_cancel': return 'Mock: kept going instead of submitting';
+    case 'mock_submit': return `Submitted ${e.name}: ${e.score}/${e.max} · ${e.c} right, ${e.wr} wrong, ${e.sk} skipped · ${e.acc}% accuracy · ${dur(e.used)}${e.timeUp ? ' (time ran out)' : ''}`;
+    case 'mock_review_filter': return `Reviewed mock answers: ${e.f === 'bad' ? 'wrong only' : e.f === 'skip' ? 'skipped only' : 'all'}`;
+    case 'mock_reset': return `Reset ${mockLabel(e.key)}${e.had != null ? ' (had ' + e.had + ')' : ''}${e.again ? ' to retake' : ''}`;
+    case 'tick': return `${e.on ? 'Ticked' : 'Unticked'} ${q(e.topic || e.id)}${where(e)}`;
+    case 'week_tick': return `${e.on ? 'Marked' : 'Unmarked'} week ${e.w + 1} done`;
+    case 'topic_tick': return `${e.on ? 'Marked' : 'Unmarked'} a topic done`;
+    case 'day_complete': return `Completed day ${e.day}`;
+    case 'day_unlock': return `Unlocked day ${e.day}`;
+    case 'daytest_start': return `Started the day test for day ${e.w * 7 + e.d + 1} (try ${e.attempt}, ${e.real ?? '?'} real exam Qs)`;
+    case 'daytest_answer': return `Day test: ${e.topic} (${e.src === 'real' ? 'real exam Q' : 'practice Q'}) ${e.correct ? '✓' : '✗'}${e.change ? ' (changed)' : ''}`;
+    case 'daytest_submit': return `Day test day ${e.w * 7 + e.d + 1}: ${e.score}/${e.max} (${e.pct}%) · ${e.passed ? 'passed ✓' : 'not passed'} · try ${e.attempt} · ${dur(e.secs)}${e.timeUp ? ' (time ran out)' : ''}`;
+    case 'daytest_retry': return `Retried the day test for day ${e.w * 7 + e.d + 1} with a new set`;
+    case 'next_day_click': return 'Tapped "Next day"';
+    case 'feature_unlocked': return `New feature opened: ${FEATN[e.f] || e.f}`;
+    case 'streak': return `Streak now ${e.cur} day${e.cur === 1 ? '' : 's'} (best ${e.best})`;
+    case 'bookmark_add': return `Saved a question (${e.n} saved)`;
+    case 'bookmark_remove': return `Removed a saved question (${e.n} saved)`;
+    case 'mistake_add': return `New mistake collected (${SUBN[e.s] || (e.s === 'ca' ? 'current affairs' : e.s)})`;
+    case 'mistake_cleared': return 'Cleared a mistake (right twice)';
+    case 'revise_open': return `Opened Revise: ${e.src === 'bm' ? 'saved' : 'mistakes'} (${e.n})`;
+    case 'revise_filter': return `Revise filter: ${e.src === 'bm' ? 'saved' : 'mistakes'} · ${e.s === 'all' ? 'all subjects' : SUBN[e.s] || e.s}`;
+    case 'revise_answer': return `Revise: ${e.correct ? '✓ right' : '✗ wrong'}${e.cleared ? ' · cleared from mistakes' : ''}`;
+    case 'news_open': return `Read the news of ${e.date} (${e.n} items)`;
+    case 'news_day': return `News: switched to ${e.date}`;
+    case 'news_link': return 'Opened a full news release';
+    case 'ca_start': return `Started the ${e.kind === 'w' ? 'weekly' : e.kind === 'm' ? 'monthly' : 'daily'} current-affairs quiz (${e.n} Q)`;
+    case 'ca_answer': return `Current affairs Q: ${e.correct ? '✓' : '✗'}`;
+    case 'ca_done': case 'ca_submit': return `Finished the ${e.kind === 'w' ? 'weekly' : e.kind === 'm' ? 'monthly' : 'daily'} current-affairs quiz: ${e.c}/${e.n}${detail(e)}`;
+    case 'ca_again': return 'Retook the current-affairs quiz';
+    case 'sect_start': case 'speed_start': return `Started a ${e.type[0] === 's' && e.type[1] === 'e' ? 'sectional' : 'speed'} test · ${SUBN[e.s] || e.s} (${e.qs} Q, ${e.real} real)`;
+    case 'sect_answer': case 'speed_answer': return `${e.type.startsWith('sect') ? 'Sectional' : 'Speed'} test: ${e.topic} ${e.correct ? '✓' : '✗'}`;
+    case 'sect_submit': case 'speed_submit': return `${e.type.startsWith('sect') ? 'Sectional' : 'Speed'} test · ${SUBN[e.s] || e.s}: ${e.score}/${e.max} · ${e.acc}% accuracy · ${dur(e.used)}${e.timeUp ? ' (time ran out)' : ''}`;
+    case 'ssc_compare_view': return `Saw "You vs real SSC exam": ${e.score} vs ${e.year} cut-off (${e.cat}) ${e.diff >= 0 ? '+' : ''}${e.diff}`;
+    case 'ssc_compare_cat': return `SSC compare: category ${e.cat}`;
+    case 'ssc_compare_year': return `SSC compare: year ${e.year}`;
+    case 'lang': return `Changed language to ${e.to === 'hi' ? 'Hindi' : 'English'}`;
+    case 'theme': return `Changed theme to ${e.to}`;
+    case 'update_click': return e.avail ? 'Installed the app update' : 'Tapped Refresh';
+    case 'account_menu': return 'Opened the account menu';
+    case 'route': return `Went to ${e.to || 'home'}`;
+    case 'error': return `Error: ${e.msg}${e.src ? ' (' + e.src + ':' + e.line + ')' : ''}`;
+    case 'fb_load_error': return `Could not load sign-in (${e.msg})`;
+    default: return e.type.replace(/_/g, ' ');
+  }
+};
+
+/* ---------------- app state ---------------- */
+let FB = null, ME = null, USERS = [], REFC = {}, ROWS = [], SORT = {k: 'lastSeen', dir: -1}, QUERY = '';
+const DETAIL = {};               // uid -> {events:[], cursor, more}
+const CHAT = [];                 // {q, a, err, meta, ctx}
+
+const main = $('main');
+const go = h => { if (location.hash !== h) location.hash = h; else render(); };
+
+async function boot() {
+  try {
+    const mod = await import('./fb.js?t=' + Date.now());
+    FB = await mod.connect();
+    if (FB.mock && FB.seed) FB.seed();
+    window.__adm = {FB};
+    FB.onUser(u => onUser(u, mod.ADMIN_EMAIL));
+  } catch (e) {
+    main.innerHTML = `<div class="center"><div class="signin"><h1>Could not load Firebase</h1><p class="err">${esc(e.message || e)}</p><button class="btn" onclick="location.reload()">Try again</button></div></div>`;
+  }
+}
+
+function signInView(msg) {
+  $('top').hidden = true;
+  main.innerHTML = `<div class="center"><div class="signin card"><h1>Student admin</h1><p class="soft">SSC CGL Roadmap · sign in with the admin Google account.</p>
+  <button class="btn gbtn" id="gsign"><span class="gg"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>Sign in with Google</button>
+  ${msg ? `<p class="err" role="alert">${msg}</p>` : ''}</div></div>`;
+  $('gsign').onclick = async e => { e.target.disabled = true; try { await FB.signIn(); } catch (x) { signInView(/popup-closed|cancelled/.test(x.code || '') ? '' : esc('Sign-in failed: ' + (x.code || x.message))); } };
+}
+
+async function onUser(u, adminEmail) {
+  if (!u) { ME = null; signInView(''); return; }
+  if ((u.email || '').toLowerCase() !== adminEmail || !u.verified) {
+    try { await FB.signOut(); } catch (e) {}
+    signInView(`Not authorised. ${esc(u.email)} is not the admin account, so you have been signed out.`);
+    return;
+  }
+  ME = u; $('top').hidden = false; $('who').innerHTML = esc(u.email);
+  const tm = $('trkMode'); tm.value = await FB.loadTrackMode();
+  tm.onchange = async () => { const m = tm.value; tm.disabled = true; try { await FB.setTrackMode(m); toast(m === 'lean' ? 'Lean tracking: only test and quiz results are saved now' : 'Full tracking: every event is saved now'); } catch (e) { toast('Could not change: ' + (e.code || e.message)); tm.value = m === 'lean' ? 'full' : 'lean'; } tm.disabled = false; };
+  await loadUsers();
+}
+
+async function loadUsers() {
+  main.innerHTML = '<p class="loading">Loading students…</p>';
+  try { USERS = await FB.listUsers(); }
+  catch (e) { main.innerHTML = `<div class="card"><p class="err">Could not read students: ${esc(e.code || e.message)}</p><p class="soft" style="margin-top:6px">Check the Firestore rules allow the admin email to read users/.</p></div>`; return; }
+  REFC = {}; USERS.forEach(x => { if (x.refBy) REFC[x.refBy] = (REFC[x.refBy] || 0) + 1; });
+  ROWS = USERS.map(row);
+  render();
+}
+
+$('out').onclick = async () => { await FB.signOut(); };
+$('reload').onclick = () => { Object.keys(DETAIL).forEach(k => delete DETAIL[k]); loadUsers(); };
+addEventListener('hashchange', render);
+
+function render() {
+  if (!ME) return;
+  const h = location.hash.slice(1) || 'overview';
+  const tab = h.startsWith('s=') ? 'students' : h;
+  document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + tab ? 'page' : 'false'));
+  if (h.startsWith('s=')) return viewStudent(decodeURIComponent(h.slice(2)));
+  if (h === 'students') return viewStudents();
+  if (h === 'ask') return viewAsk();
+  if (h === 'export') return viewExport();
+  if (h === 'ca') return viewCa();
+  if (h === 'news') return viewNews();
+  return viewOverview();
+}
+
+/* ---------------- overview ---------------- */
+function viewOverview() {
+  const now = Date.now(), today = startOfDay(), wk = now - 7 * DAYMS;
+  const N = ROWS.length, act1 = ROWS.filter(r => r.lastSeen >= today).length, act7 = ROWS.filter(r => r.lastSeen >= wk).length;
+  const avg = N ? Math.round(ROWS.reduce((a, r) => a + r.pct, 0) / N * 10) / 10 : 0;
+  const mocks = ROWS.reduce((a, r) => a + r.mocks, 0), hrs = Math.round(ROWS.reduce((a, r) => a + r.activeMin, 0) / 6) / 10, vids = ROWS.reduce((a, r) => a + r.videos, 0);
+  const rank = [...ROWS].sort((a, b) => b.pct - a.pct || b.activeMin - a.activeMin);
+  const days = 30, buckets = Array.from({length: days}, (_, i) => ({d: today - (days - 1 - i) * DAYMS, n: 0}));
+  ROWS.forEach(r => { const i = Math.floor((startOfDay(r.created) - buckets[0].d) / DAYMS); if (i >= 0 && i < days) buckets[i].n++; });
+  const mx = Math.max(1, ...buckets.map(b => b.n));
+  const weak = {};
+  USERS.forEach(u => Object.entries((u.sum || {}).tp || {}).forEach(([k, v]) => { const w = weak[k] || (weak[k] = {n: topicLabel(k, v), a: 0, c: 0, who: 0}); w.a += (v.a || 0) + (v.pa || 0); w.c += (v.c || 0) + (v.pc || 0); w.who++; }));
+  const weakL = Object.values(weak).filter(w => w.a >= 5).sort((a, b) => a.c / a.a - b.c / b.a).slice(0, 6);
+  const li = r => `<a class="li" href="#s=${encodeURIComponent(r.id)}"><span class="who">${avatar(r.u)}<span>${esc(r.name)}<small>Week ${r.week} · day ${r.day} · ${ago(r.lastSeen)}</small></span></span><span class="v">${r.pct}%</span></a>`;
+  main.innerHTML = `<div class="tiles">
+    ${[[N, 'students'], [act1, 'active today'], [act7, 'active in 7 days'], [avg + '%', 'average progress'], [n0(mocks), 'mocks taken'], [hrs + ' h', 'total active time'], [n0(vids), 'videos played']].map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+  <div class="two sec">
+    <div class="card"><h2>Top performers</h2><p class="mutd" style="margin:2px 0 10px">By % of plan done</p><div class="list">${rank.slice(0, 5).map(li).join('') || '<p class="soft">No students yet.</p>'}</div></div>
+    <div class="card"><h2>Need a push</h2><p class="mutd" style="margin:2px 0 10px">Lowest % of plan done</p><div class="list">${rank.slice(Math.max(5, N - 5)).reverse().map(li).join('') || `<p class="soft">${N ? 'Everyone is already in the top list.' : 'No students yet.'}</p>`}</div></div>
+  </div>
+  <div class="two sec">
+    <div class="card"><h2>New sign-ups</h2><p class="mutd" style="margin-top:2px">Last 30 days · ${buckets.reduce((a, b) => a + b.n, 0)} total</p>
+      <div class="chart" role="img" aria-label="Sign-ups per day for the last 30 days">${buckets.map(b => `<i class="${b.n ? '' : 'z'}" style="height:${b.n / mx * 100}%" data-t="${dt(b.d)}: ${b.n}"></i>`).join('')}</div>
+      <div class="caxis"><span>${dt(buckets[0].d)}</span><span>today</span></div></div>
+    <div class="card"><h2>Weakest topics (all students)</h2><p class="mutd" style="margin:2px 0 10px">Practice accuracy, topics with 5+ answers</p><div class="list">${weakL.map(w => `<div class="li"><span>${esc(w.n)} <small class="soft">· ${w.who} student${w.who > 1 ? 's' : ''}, ${w.a} answers</small></span><span class="v">${pct(w.c, w.a)}%</span></div>`).join('') || '<p class="soft">Not enough practice yet.</p>'}</div></div>
+  </div>`;
+}
+
+/* ---------------- students table ---------------- */
+const COLS = [['name', 'Student'], ['week', 'Week / day'], ['pct', '% done', 1], ['lastSeen', 'Last seen'], ['activeMin', 'Active min', 1], ['videos', 'Videos', 1], ['acc', 'Practice acc.', 1], ['dt', 'Day tests', 1], ['mocks', 'Mocks (best)', 1], ['streak', 'Streak', 1], ['caAcc', 'CA quiz', 1], ['sect', 'Sectional / speed', 1], ['mist', 'Mistakes', 1], ['refs', 'Referrals', 1]];
+function viewStudents() {
+  main.innerHTML = `<div class="search"><input id="q" type="search" placeholder="Search name or email…" value="${esc(QUERY)}" aria-label="Search students"><span class="mutd" id="cnt"></span></div><div class="tw"><table id="tbl"></table></div>`;
+  $('q').oninput = e => { QUERY = e.target.value; drawTable(); };
+  drawTable();
+}
+function drawTable() {
+  const qq = QUERY.trim().toLowerCase();
+  const list = ROWS.filter(r => !qq || (r.name + ' ' + r.email).toLowerCase().includes(qq)).sort((a, b) => {
+    const k = SORT.k === 'week' ? 'day' : SORT.k === 'mocks' ? 'bestPct' : SORT.k === 'dt' ? 'dtPassed' : SORT.k === 'sect' ? 'sectBest' : SORT.k; const x = a[k] ?? -1, y = b[k] ?? -1;
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * SORT.dir;
+  });
+  $('cnt').textContent = `${list.length} of ${ROWS.length} students`;
+  $('tbl').innerHTML = `<thead><tr>${COLS.map(([k, t, num]) => `<th data-sort="${k}" class="${num ? 'num' : ''}" aria-sort="${SORT.k === k ? (SORT.dir > 0 ? 'ascending' : 'descending') : 'none'}">${t}</th>`).join('')}</tr></thead>
+  <tbody>${list.map(r => `<tr data-uid="${esc(r.id)}"><td><span class="who">${avatar(r.u)}<span>${esc(r.name)}<small>${esc(r.email)}</small></span></span></td><td>W${r.week} · D${r.day}</td><td class="num"><span class="pb"><b style="width:${Math.min(100, r.pct)}%"></b></span>${r.pct}%</td><td title="${dtt(r.lastSeen)}">${ago(r.lastSeen)}</td><td class="num">${n0(r.activeMin)}</td><td class="num">${r.videos} <span class="mutd">· ${r.vidMin} min</span></td><td class="num">${r.acc == null ? '—' : r.acc + '%'} <span class="mutd">· ${r.pracAns}</span></td><td class="num" title="${r.dtPassed} passed · ${r.dtTaken} taken · first try ${r.dtFirst ?? '—'}% · current day ${r.dtCur} tries">${r.dtPassed} <span class="mutd">· ${r.dtTaken} taken${r.dtFirst != null ? ' · 1st ' + r.dtFirst + '%' : ''}${r.dtCur ? ' · now ' + r.dtCur + '×' : ''}</span></td><td class="num">${r.mocks}${r.bestTxt ? ` <span class="mutd">· ${esc(r.bestTxt)}</span>` : ''}</td><td class="num">${r.streak ? '🔥 ' + r.streak : '—'} <span class="mutd">· best ${r.streakBest}</span></td><td class="num">${r.caAcc == null ? '—' : r.caAcc + '%'} <span class="mutd">· ${r.caN} Q</span></td><td class="num">${r.sectN + r.speedN ? `${r.sectN} / ${r.speedN}` : '—'}${r.sectTxt || r.speedTxt ? ` <span class="mutd">· ${esc([r.sectTxt, r.speedTxt].filter(Boolean).join(' | '))}</span>` : ''}</td><td class="num">${r.mist}${r.bm ? ` <span class="mutd">· ⭐ ${r.bm}</span>` : ''}</td><td class="num">${r.refs || '—'}</td></tr>`).join('') || `<tr><td colspan="13" class="soft">No students match.</td></tr>`}</tbody>`;
+  $('tbl').querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => { const k = th.dataset.sort; SORT = {k, dir: SORT.k === k ? -SORT.dir : (k === 'name' ? 1 : -1)}; drawTable(); });
+  $('tbl').querySelectorAll('tr[data-uid]').forEach(tr => tr.onclick = () => go('#s=' + encodeURIComponent(tr.dataset.uid)));
+}
+
+/* referrals: users/{uid}.refBy holds the first 8 characters of the sharer's uid */
+const refOwner = code => USERS.find(x => String(x.id).slice(0, 8) === code);
+const refByTxt = u => { if (!u.refBy) return '—'; const o = refOwner(u.refBy); return o ? `<a href="#s=${encodeURIComponent(o.id)}">${esc(o.name || o.email || o.id)}</a>` : `<span class="mutd">${esc(u.refBy)} (not found)</span>`; };
+const refsTxt = u => { const code = String(u.id).slice(0, 8), L = USERS.filter(x => x.refBy === code); return L.length ? `${L.length} · ${L.slice(0, 8).map(x => `<a href="#s=${encodeURIComponent(x.id)}">${esc(x.name || x.email || x.id)}</a>`).join(', ')}${L.length > 8 ? ' …' : ''}` : '0'; };
+/* ---------------- one student ---------------- */
+async function viewStudent(uid) {
+  const u = USERS.find(x => x.id === uid);
+  if (!u) { main.innerHTML = '<p class="soft">Student not found. <a href="#students">Back</a></p>'; return; }
+  const r = row(u), s = u.sum || {}, dv = u.device || {};
+  const subj = Object.entries(s.subj || {});
+  const hist = [...(u.mockHist || [])].sort((a, b) => (b.at || 0) - (a.at || 0));
+  const vids = Object.entries(s.vid || {}).map(([id, v]) => ({id, ...v})).sort((a, b) => (b.s || 0) - (a.s || 0));
+  const tps = Object.entries(s.tp || {}).map(([k, v]) => ({k, n: topicLabel(k, v), a: (v.a || 0) + (v.pa || 0), c: (v.c || 0) + (v.pc || 0)})).filter(t => t.a).sort((a, b) => a.c / a.a - b.c / b.a);
+  const prog = u.progress || {}, dts = dayTests(u), sdt = s.dt || {};
+  main.innerHTML = `<p><a href="#students">← All students</a></p>
+  <div class="card sec hd">${avatar(u, 1)}<div class="grow"><h1>${esc(r.name)}</h1><p class="soft">${esc(r.email)}</p><p class="mutd">${u.lastActivity ? 'Last: ' + esc(u.lastActivity) + ' · ' + ago(u.lastActivityAt) : ''}</p></div></div>
+  <div class="tiles sec">${[[r.pct + '%', `of plan done (${r.ticks}/${s.tasks || '—'} tasks)`], ['W' + r.week + ' · D' + r.day, 'current day (unlocked up to)'], [r.days, 'days completed'], [dur(s.activeSec), `active · ${r.sessions} sessions`], [r.videos, `videos · ${r.vidMin} min watched`], [r.acc == null ? '—' : r.acc + '%', `practice accuracy · ${r.pracAns} answers`], [r.mocks, 'mocks submitted'], [r.dtPassed + ' / ' + (sdt.days ?? dts.length), `day tests passed · ${r.dtTaken} tries`]].map(([b, t]) => `<div class="tile"><b>${b}</b><span>${t}</span></div>`).join('')}</div>
+  <div class="two sec">
+    <div class="card"><h2>Profile and device</h2><dl class="kv" style="margin-top:10px">
+      <dt>Joined</dt><dd>${dtt(u.createdAt)}</dd><dt>Last seen</dt><dd>${dtt(u.lastSeen)} (${ago(u.lastSeen)})</dd>
+      <dt>Device</dt><dd>${esc(dv.ua || '—')} · ${esc(dv.screen || '')}${dv.view ? ' (view ' + esc(dv.view) + ')' : ''}</dd>
+      <dt>Language</dt><dd>${dv.lang === 'hi' ? 'Hindi' : 'English'}${dv.navLang ? ' · browser ' + esc(dv.navLang) : ''}</dd><dt>Theme</dt><dd>${esc(dv.theme || '—')}${dv.app ? ' · ' + esc(dv.app) : ''}</dd>
+      <dt>Referred by</dt><dd>${refByTxt(u)}</dd><dt>Referrals</dt><dd>${refsTxt(u)}</dd>
+      <dt>App version</dt><dd>${esc(u.appVer || '—')}</dd><dt>Topics ticked</dt><dd>${s.topicsDone ?? Object.keys(prog.stat || {}).length}</dd><dt>User id</dt><dd class="mutd">${esc(u.id)}</dd></dl></div>
+    <div class="card"><h2>Progress by subject</h2>${subj.length ? subj.map(([k, v]) => `<div class="sbar"><span>${SUBN[k] || k}</span><span class="t"><b style="width:${pct(v.d, v.n) || 0}%;background:var(--${k})"></b></span><span class="num">${v.d}/${v.n}</span></div>`).join('') : '<p class="soft" style="margin-top:8px">No progress yet.</p>'}</div>
+  </div>
+  <div class="card sec"><h2>Mock history</h2>${hist.length ? `<div class="tw" style="margin-top:10px"><table><thead><tr><th>When</th><th>Mock</th><th class="num">Score</th><th class="num">Accuracy</th><th class="num">Time</th><th>Sections (right / wrong / skipped)</th></tr></thead><tbody>${hist.map(m => `<tr><td>${dtt(m.at)}</td><td>${esc(m.name || mockLabel(m.k + '-' + m.n))}${m.timeUp ? ' <span class="tag bad">time up</span>' : ''}</td><td class="num"><b>${m.score}</b> / ${m.max}</td><td class="num">${m.acc ?? '—'}%</td><td class="num">${dur(m.used)}</td><td>${(m.secs || []).map(x => `<span class="tag" title="${SUBN[x.s]}">${(SUBN[x.s] || x.s).split(' ')[0]} ${x.c}/${x.w}/${x.sk}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="soft" style="margin-top:8px">No mock submitted yet.</p>'}
+    ${Object.keys(prog.mres || {}).length ? `<p class="mutd" style="margin-top:10px">Latest saved scores: ${Object.entries(prog.mres).map(([k, v]) => `${mockLabel(k)} ${v.score}/${v.max}`).join(' · ')}</p>` : ''}</div>
+  <div class="card sec"><h2>Day tests</h2><p class="mutd" style="margin-top:2px">10 questions a day, pass 85% · ${r.dtTaken} tries · first-try average ${r.dtFirst == null ? '—' : r.dtFirst + '%'}${sdt.curDay ? ` · current day ${sdt.curDay}: ${r.dtCur} ${r.dtCur === 1 ? 'try' : 'tries'}` : ''}</p>${dts.length ? `<div class="tw" style="margin-top:10px"><table><thead><tr><th>Day</th><th class="num">Best</th><th class="num">Tries</th><th class="num">First try</th><th>Result</th><th>Weak topics (wrong answers)</th><th>Last try</th></tr></thead><tbody>${dts.map(e => `<tr><td>Day ${e.day} <span class="mutd">· W${Math.floor((e.day - 1) / 7) + 1}</span></td><td class="num"><b>${e.best}</b> / ${e.max || 10}</td><td class="num">${e.tries}</td><td class="num">${e.history && e.history[0] ? e.history[0].score + ' / ' + (e.history[0].max || 10) : '—'}</td><td>${e.passed ? '<span class="tag ok">passed</span>' : '<span class="tag bad">not yet</span>'}</td><td>${esc(weakTxt(e)) || '<span class="mutd">—</span>'}</td><td>${dtt(e.at)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="soft" style="margin-top:8px">No day test taken yet.</p>'}</div>
+  ${extraCard(u)}
+  <div class="two sec">
+    <div class="card"><h2>Videos watched</h2>${vids.length ? `<div class="list" style="margin-top:10px">${vids.map(v => `<div class="li"><span>${esc(v.t || v.id)} <small class="soft">· ${v.n || 0} play${v.n === 1 ? '' : 's'}</small></span><span class="v">${minsOf(v.s)} min</span></div>`).join('')}</div>` : '<p class="soft" style="margin-top:8px">No videos played yet.</p>'}</div>
+    <div class="card"><h2>Practice accuracy by topic</h2><p class="mutd" style="margin:2px 0 10px">Weakest first</p>${tps.length ? `<div class="list">${tps.map(t => { const p = pct(t.c, t.a); return `<div class="li"><span>${esc(t.n)} <small class="soft">· ${t.c}/${t.a}</small></span><span class="tag ${p < 50 ? 'bad' : p >= 75 ? 'ok' : ''}">${p}%</span></div>`; }).join('')}</div>` : '<p class="soft">No practice answers yet.</p>'}</div>
+  </div>
+  <div class="card sec"><div class="hd"><h2 class="grow">Activity timeline</h2><span class="mutd">Newest first</span></div><div id="tl" class="tl"><p class="loading">Loading activity…</p></div><div style="margin-top:12px"><button class="btn ghost" id="more" hidden>Load older activity</button></div></div>`;
+  const D = DETAIL[uid] || (DETAIL[uid] = {events: [], cursor: null, more: true, loaded: false});
+  $('more').onclick = () => loadEvents(uid, true);
+  if (!D.loaded) await loadEvents(uid, false); else drawTimeline(uid);
+}
+async function loadEvents(uid, more) {
+  const D = DETAIL[uid];
+  if (more && $('more')) $('more').disabled = true;
+  try {
+    const r = await FB.listEvents(uid, {n: 10, after: D.cursor});
+    r.docs.forEach(doc => (doc.ev || []).forEach(e => D.events.push({...e, _at: doc.at})));
+    D.cursor = r.next; D.more = !!r.next; D.loaded = true;
+  } catch (e) { if ($('tl')) $('tl').innerHTML = `<p class="err">Could not read activity: ${esc(e.code || e.message)}</p>`; return; }
+  if (location.hash === '#s=' + encodeURIComponent(uid)) drawTimeline(uid);
+}
+function drawTimeline(uid) {
+  const D = DETAIL[uid], tl = $('tl'); if (!tl) return;
+  const evs = [...D.events].sort((a, b) => b.t - a.t);
+  let day = '', html = '';
+  evs.forEach(e => { const d = dt(e.t); if (d !== day) { day = d; html += `<p class="tlday">${startOfDay(e.t) === startOfDay() ? 'Today' : d}</p>`; } html += `<div class="tli${e.type === 'error' ? ' err' : ''}"><time datetime="${new Date(e.t).toISOString()}">${tm(e.t)}</time><span>${esc(say(e))}</span></div>`; });
+  tl.innerHTML = html || '<p class="soft">No activity recorded yet.</p>';
+  const m = $('more'); if (m) { m.hidden = !D.more; m.disabled = false; }
+}
+
+/* ---------------- chatbot ---------------- */
+const SYSTEM = `You are an analytics assistant for the owner of a free SSC CGL study website. You receive JSON data about the students: one summary per student and, for some students, their recent activity lines.
+Rules:
+- Answer ONLY from the data provided. Never invent students, numbers or events.
+- Cite student names and exact numbers (percent done, scores, minutes, dates) when you answer.
+- If the data does not cover the question, say so plainly and say what data would be needed.
+- Times are in the owner's local time zone. "pct" is percent of all plan tasks ticked. "week"/"day" is how far the student has unlocked (day 1-182).
+- Keep answers short and clear, using simple English. Use short bullet lists or a small table when comparing students.`;
+const SUGG = ['Who has been most active this week?', 'Which students have not opened the app in 7 days?', 'Which topics are students weakest at?', 'Summarise mock test results', 'What did the most recent student do today?'];
+const compact = u => { const r = row(u), s = u.sum || {};
+  const tp = Object.entries(s.tp || {}).map(([k, v]) => ({t: topicLabel(k, v), a: (v.a || 0) + (v.pa || 0), c: (v.c || 0) + (v.pc || 0)})).filter(t => t.a);
+  return {name: r.name, email: r.email, joined: dt(u.createdAt), referredBy: u.refBy ? ((refOwner(u.refBy) || {}).name || u.refBy) : undefined, referrals: r.refs || undefined, lastSeen: dtt(u.lastSeen), lastActivity: u.lastActivity || undefined, week: r.week, day: r.day, pct: r.pct, ticks: r.ticks, daysDone: r.days,
+    dayTests: {taken: r.dtTaken, passed: r.dtPassed, firstTryAvgPct: r.dtFirst, currentDayTries: r.dtCur, perDay: dayTests(u).slice(-8).map(e => `day ${e.day}: best ${e.best}/${e.max || 10}, ${e.tries} tries${e.passed ? ', passed' : ''}`)},
+    sessions: r.sessions, activeMin: r.activeMin, videosPlayed: r.videos, videoMin: r.vidMin, practiceAnswers: r.pracAns, practiceAccPct: r.acc, mocks: r.mocks,
+    best: s.best, lastMock: s.last, subjects: Object.fromEntries(Object.entries(s.subj || {}).map(([k, v]) => [SUBN[k] || k, v.d + '/' + v.n])),
+    weakTopics: tp.filter(t => t.a >= 3).sort((a, b) => a.c / a.a - b.c / b.a).slice(0, 4).map(t => `${t.t} ${t.c}/${t.a}`),
+    mockHistory: (u.mockHist || []).slice(-6).map(m => `${dt(m.at)} ${m.name}: ${m.score}/${m.max} acc ${m.acc}%`),
+    device: (u.device || {}).ua};
+};
+async function buildContext(question) {
+  const ql = question.toLowerCase();
+  const named = USERS.filter(u => { const toks = [(u.name || '').toLowerCase(), ...(u.name || '').toLowerCase().split(/\s+/), (u.email || '').toLowerCase().split('@')[0]].filter(t => t.length >= 3); return toks.some(t => ql.includes(t)); });
+  const recentAsk = /today|yesterday|recent|latest|last|activity|timeline|did|watch|video|doing|now|session/.test(ql);
+  const pickEv = named.length ? named.slice(0, 6) : recentAsk ? [...USERS].sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0)).slice(0, 4) : [];
+  const recent = {};
+  for (const u of pickEv) {
+    try {
+      const D = DETAIL[u.id] || (DETAIL[u.id] = {events: [], cursor: null, more: true, loaded: false});
+      if (!D.loaded) { const r = await FB.listEvents(u.id, {n: 5}); r.docs.forEach(doc => (doc.ev || []).forEach(e => D.events.push({...e, _at: doc.at}))); D.cursor = r.next; D.more = !!r.next; D.loaded = true; }
+      recent[u.name || u.email] = [...D.events].sort((a, b) => b.t - a.t).filter(e => !/^(mock_answer|practice_step|route)$/.test(e.type)).slice(0, 150).map(e => `${dtt(e.t)} · ${say(e)}`);
+    } catch (e) {}
+  }
+  const data = {today: dtt(Date.now()), totalStudents: USERS.length, students: USERS.map(compact), recentActivity: recent};
+  let json = JSON.stringify(data);
+  const LIMIT = 150000;
+  if (json.length > LIMIT) { Object.keys(recent).forEach(k => { recent[k] = recent[k].slice(0, 40); }); json = JSON.stringify(data); }
+  if (json.length > LIMIT) { data.students = data.students.map(s => ({name: s.name, email: s.email, lastSeen: s.lastSeen, week: s.week, pct: s.pct, activeMin: s.activeMin, mocks: s.mocks, best: s.best, practiceAccPct: s.practiceAccPct})); json = JSON.stringify(data); }
+  const evCount = Object.values(recent).reduce((a, l) => a + l.length, 0);
+  const meta = `Included: ${USERS.length} student summaries${evCount ? `, plus ${evCount} recent activity lines for ${Object.keys(recent).join(', ')}` : ''} · ${Math.round(json.length / 1000)}k characters.`;
+  return {json, meta};
+}
+const aiError = e => {
+  const m = String(e && (e.message || e) || ''), c = String(e && e.code || '');
+  if (/app ?check/i.test(m)) return 'AI is blocked by App Check. The request had no valid App Check token, so Firebase rejected it (401). Finish the App Check setup (reCAPTCHA secret registered for this web app), or turn App Check enforcement off for Firebase AI Logic, then try again.';
+  if (/api-not-enabled|has not been used|is disabled|SERVICE_DISABLED|PERMISSION_DENIED|\b403\b/i.test(m + c)) return 'AI not enabled yet. Turn on Firebase AI Logic (Gemini Developer API) for project ssc-cgl-plan in the Firebase console, then try again.';
+  if (/429|quota|RESOURCE_EXHAUSTED/i.test(m)) return 'AI daily limit reached (free tier quota). Try again later.';
+  if (/timeout|timed out|deadline/i.test(m)) return 'The AI took too long to answer (over 2½ minutes). Try a shorter question, or try again.';
+  if (/network|Failed to fetch|offline/i.test(m)) return 'Could not reach the AI service. Check the internet connection.';
+  return 'The AI request failed.';
+};
+function viewAsk() {
+  main.innerHTML = `<div class="chat"><div><h2>Ask about your students</h2><p class="soft" style="margin-top:4px">Answers come only from your student data (summaries of all students, plus recent activity of anyone you name). Powered by Gemini through Firebase AI Logic.</p><div class="sugg" style="margin-top:10px">${SUGG.map(s => `<button type="button">${esc(s)}</button>`).join('')}</div></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form class="ask" id="askf"><textarea id="askq" placeholder="e.g. How is Priya doing in maths? Who skipped mocks this week?" aria-label="Your question" required></textarea><button class="btn" id="askb">Ask</button></form></div>`;
+  main.querySelectorAll('.sugg button').forEach(b => b.onclick = () => { $('askq').value = b.textContent; $('askq').focus(); });
+  $('askq').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('askf').requestSubmit(); } };
+  $('askf').onsubmit = async e => {
+    e.preventDefault(); const qv = $('askq').value.trim(); if (!qv) return;
+    const item = {q: qv, a: null}; CHAT.push(item); $('askq').value = ''; $('askb').disabled = true; drawChat();
+    try {
+      const ctx = await buildContext(qv); item.ctx = ctx; item.meta = ctx.meta;
+      const hist = CHAT.slice(-6, -1).filter(c => c.a).map(c => `Owner asked: ${c.q}\nYou answered: ${c.a}`).join('\n\n');
+      const prompt = `STUDENT DATA (JSON):\n${ctx.json}\n\n${hist ? 'EARLIER IN THIS CHAT:\n' + hist + '\n\n' : ''}QUESTION: ${qv}`;
+      const r = await FB.ask(SYSTEM, prompt); item.a = r.text || '(empty answer)'; item.meta += ` · model ${r.model}`;
+    } catch (x) { item.err = aiError(x); item.raw = String(x && (x.message || x)); }
+    $('askb').disabled = false; drawChat();
+  };
+  drawChat();
+}
+function drawChat() {
+  const box = $('msgs'); if (!box) return;
+  box.innerHTML = CHAT.map((c, i) => `<div class="msg q">${esc(c.q)}</div>` + (c.err ? `<div class="msg a bad"><b>${esc(c.err)}</b><span class="meta">${esc(c.raw || '')}</span>${c.meta ? `<span class="meta">${esc(c.meta)}</span>` : ''}<div class="acts"><button class="btn ghost" data-copy="${i}">Copy data as JSON</button><span class="mutd" style="align-self:center">Paste it with your question into any AI chat.</span></div></div>`
+    : c.a ? `<div class="msg a">${esc(c.a)}<span class="meta">${esc(c.meta || '')}</span><div class="acts"><button class="btn ghost" data-copy="${i}">Copy data as JSON</button></div></div>` : `<div class="msg a"><span class="soft">Reading student data and thinking… this can take up to a minute.</span></div>`)).join('')
+    || '<p class="soft">Ask anything: progress, activity, mock scores, weak topics, who needs help.</p>';
+  box.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { const c = CHAT[+b.dataset.copy]; const ctx = c.ctx || await buildContext(c.q); await copy(`Question: ${c.q}\n\nStudent data (JSON):\n${ctx.json}`); });
+  box.lastElementChild && box.lastElementChild.scrollIntoView({block: 'nearest'});
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast('Copied ' + Math.round(text.length / 1000) + 'k characters'); }
+  catch (e) { download('student-data.json', text, 'application/json'); toast('Clipboard blocked: downloaded as a file instead'); }
+}
+
+/* ---------------- export ---------------- */
+const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+function viewExport() {
+  main.innerHTML = `<div class="card"><h2>Export all</h2><p class="soft" style="margin-top:6px">Download every student's data. The CSV has one row per student (the table). The JSON has the full student documents.</p>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="withEv"> Include every activity event in the JSON (reads every event batch: about one Firestore read per 300 events)</label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="xjson">Export JSON</button><button class="btn ghost" id="xcsv">Export CSV</button></div><p class="mutd" id="xst" style="margin-top:10px"></p></div>`;
+  const stamp = new Date().toISOString().slice(0, 10);
+  $('xcsv').onclick = () => {
+    const H = ['name', 'email', 'joined', 'last_seen', 'week', 'day', 'pct_done', 'tasks_ticked', 'days_completed', 'sessions', 'active_min', 'videos_played', 'video_min', 'practice_answers', 'practice_acc_pct', 'day_tests_passed', 'day_tests_taken', 'day_test_first_try_pct', 'mocks', 'best_scores', 'last_activity', 'device'];
+    const cell = v => { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    const lines = [H.join(',')].concat(ROWS.map(r => [r.name, r.email, dt(r.created), dtt(r.lastSeen), r.week, r.day, r.pct, r.ticks, r.days, r.sessions, r.activeMin, r.videos, r.vidMin, r.pracAns, r.acc, r.dtPassed, r.dtTaken, r.dtFirst, r.mocks, r.bestTxt, r.lastActivity, (r.u.device || {}).ua].map(cell).join(',')));
+    download(`cgl-students-${stamp}.csv`, '﻿' + lines.join('\n'), 'text/csv'); toast('CSV downloaded');
+  };
+  $('xjson').onclick = async () => {
+    const withEv = $('withEv').checked, out = []; $('xjson').disabled = true;
+    for (const [i, u] of USERS.entries()) {
+      const item = {...u};
+      if (withEv) { $('xst').textContent = `Reading activity ${i + 1} / ${USERS.length}…`; item.events = []; let after = null;
+        try { do { const r = await FB.listEvents(u.id, {n: 50, after}); r.docs.forEach(d => item.events.push(...(d.ev || []))); after = r.next; } while (after); } catch (e) { item.eventsError = e.code || e.message; } }
+      out.push(item);
+    }
+    download(`cgl-students-${stamp}.json`, JSON.stringify({exported: new Date().toISOString(), students: out}, null, 1), 'application/json');
+    $('xst').textContent = `Exported ${out.length} students${withEv ? ' with activity' : ''}.`; $('xjson').disabled = false;
+  };
+}
+
+/* ---------------- current affairs: add / edit / delete admin questions, hide file questions ---------------- */
+const CATS = ['awards', 'appointments', 'schemes', 'defence', 'sports', 'space', 'reports', 'summits', 'days', 'books', 'economy', 'polity', 'international', 'science', 'environment', 'other'];
+/* same id rule as the student app: c{date}-{hash of the English question} */
+const hstr = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+const caNorm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim();
+const caId = x => 'c' + (x.date || '') + '-' + hstr(caNorm(x.q && x.q.en && x.q.en.q || x.fact_en || ''));
+const fresh = u => fetch(u + '?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+let CAD = null, EDIT = null, CAQ2 = '';
+async function loadCaData() {
+  const [ca, hid, f1, f2] = await Promise.all([FB.listCa(200), FB.listIds('ca_hidden'), fresh('data/ca.json'), fresh('data/ca_auto.json')]);
+  const files = []; [[f1, 'ca.json'], [f2, 'ca_auto.json']].forEach(([j, name]) => ((j && j.months) || []).forEach(m => (m.items || []).forEach(x => { if (x && x.date && x.q) files.push({...x, file: name, id: caId(x)}); })));
+  files.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  CAD = {ca, hidden: Object.fromEntries(hid.map(x => [x.id, x])), files};
+}
+const formVal = () => {
+  const v = id => ($(id) ? $(id).value.trim() : '');
+  const en = {q: v('fEnQ'), o: [0, 1, 2, 3].map(i => v('fEnO' + i)), x: v('fEnX')}, hi = {q: v('fHiQ'), o: [0, 1, 2, 3].map(i => v('fHiO' + i)), x: v('fHiX')};
+  return {date: v('fDate'), cat: v('fCat'), en, hi, a: +v('fA'), src: v('fSrc')};
+};
+const formErr = d => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return 'Pick a date.';
+  if (!d.en.q) return 'Write the English question.';
+  if (d.en.o.some(o => !o)) return 'Fill all 4 English options.';
+  if (![0, 1, 2, 3].includes(d.a)) return 'Pick the correct answer.';
+  if ((d.hi.q || d.hi.o.some(Boolean)) && (!d.hi.q || d.hi.o.some(o => !o))) return 'Hindi is optional, but if you add it, fill the Hindi question and all 4 Hindi options.';
+  if (d.src && !/^https?:\/\//.test(d.src)) return 'Source must be a web link (https://…).';
+  return '';
+};
+const pvHTML = d => ['en', 'hi'].filter(l => d[l].q).map(l => `<div class="pv"><span class="tag">${l === 'en' ? 'English' : 'Hindi'}</span><b>${esc(d[l].q)}</b><ol type="A">${d[l].o.map((o, k) => `<li class="${k === d.a ? 'ok' : ''}">${esc(o)}${k === d.a ? ' ✓' : ''}</li>`).join('')}</ol>${d[l].x ? `<p class="soft">${esc(d[l].x)}</p>` : ''}</div>`).join('') + (d.src ? `<p class="mutd">Source: <a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(d.src)}</a></p>` : '');
+async function viewCa() {
+  main.innerHTML = '<p class="loading">Loading current-affairs questions…</p>';
+  try { await loadCaData(); } catch (e) { main.innerHTML = `<div class="card"><p class="err">Could not read current affairs: ${esc(e.code || e.message)}</p><p class="soft" style="margin-top:6px">Publish the new Firestore rules (ca, ca_hidden, news_hidden) first.</p></div>`; return; }
+  drawCa();
+}
+function drawCa() {
+  const e = EDIT ? CAD.ca.find(x => x.id === EDIT) : null, d = e || {date: new Date().toISOString().slice(0, 10), cat: 'awards', en: {q: '', o: ['', '', '', ''], x: ''}, hi: {q: '', o: ['', '', '', ''], x: ''}, a: 0, src: ''};
+  const hi = d.hi || {q: '', o: ['', '', '', ''], x: ''};
+  const qq = CAQ2.trim().toLowerCase(), files = CAD.files.filter(x => !qq || (x.date + ' ' + x.q.en.q + ' ' + (x.cat || '')).toLowerCase().includes(qq)).slice(0, 80);
+  main.innerHTML = `<div class="card"><h2>${e ? 'Edit question' : 'Add current-affairs question'}</h2><p class="soft" style="margin:4px 0 12px">Students see the latest 200 admin questions in their daily, weekly and monthly quiz, mixed with the question bank.</p>
+  <form class="form" id="caf"><div class="f2"><label>Date<input type="date" id="fDate" value="${esc(d.date)}" required></label><label>Category<select id="fCat">${CATS.map(c => `<option${c === d.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></label></div>
+  <label>English question (required)<textarea id="fEnQ" required>${esc(d.en.q)}</textarea></label>
+  <div class="f4">${[0, 1, 2, 3].map(i => `<label>Option ${'ABCD'[i]}<input id="fEnO${i}" value="${esc(d.en.o[i] || '')}" required></label>`).join('')}</div>
+  <div class="f2"><label>Correct answer<select id="fA">${[0, 1, 2, 3].map(i => `<option value="${i}"${i === +d.a ? ' selected' : ''}>${'ABCD'[i]}</option>`).join('')}</select></label><label>Source link<input id="fSrc" type="url" placeholder="https://…" value="${esc(d.src || '')}"></label></div>
+  <label>Explanation (English)<textarea id="fEnX">${esc(d.en.x || '')}</textarea></label>
+  <details${hi.q ? ' open' : ''}><summary style="cursor:pointer;font-weight:700">Hindi (optional)</summary><div class="form" style="margin-top:10px"><label>Hindi question<textarea id="fHiQ">${esc(hi.q || '')}</textarea></label>
+  <div class="f4">${[0, 1, 2, 3].map(i => `<label>विकल्प ${'ABCD'[i]}<input id="fHiO${i}" value="${esc((hi.o || [])[i] || '')}"></label>`).join('')}</div><label>Hindi explanation<textarea id="fHiX">${esc(hi.x || '')}</textarea></label></div></details>
+  <p class="err" id="fErr" role="alert"></p><div id="fPv"></div>
+  <div class="fl"><button type="button" class="btn ghost" id="fPrev">Preview</button><button class="btn" id="fSave">${e ? 'Save changes' : 'Add question'}</button>${e ? '<button type="button" class="btn ghost" id="fCancel">Cancel edit</button>' : ''}</div></form></div>
+  <div class="card sec"><h2>Your questions (${CAD.ca.length})</h2>${CAD.ca.length ? CAD.ca.map(x => `<div class="qrow"><div><p><span class="tag">${esc(x.date)}</span> <span class="tag">${esc(x.cat || '')}</span> ${esc(x.en && x.en.q || '')}</p><p class="mutd">Answer ${'ABCD'[x.a] || '?'}: ${esc(x.en && x.en.o ? x.en.o[x.a] : '')}${x.hi && x.hi.q ? ' · Hindi ✓' : ''}${x.by ? ' · by ' + esc(x.by) : ''}</p></div><div class="fl"><button class="btn ghost sm" data-caedit="${esc(x.id)}">Edit</button><button class="btn ghost sm" data-cadel="${esc(x.id)}">Delete</button></div></div>`).join('') : '<p class="soft" style="margin-top:8px">No admin questions yet.</p>'}</div>
+  <div class="card sec"><h2>Question bank (files)</h2><p class="soft" style="margin:4px 0 10px">${CAD.files.length} questions from ca.json and ca_auto.json. Hide a wrong or outdated one: students stop seeing it.</p><div class="search"><input id="caq" type="search" placeholder="Search date, words or category…" value="${esc(CAQ2)}"></div>
+  ${files.map(x => { const h = !!CAD.hidden[x.id]; return `<div class="qrow${h ? ' hid' : ''}"><div><p><span class="tag">${esc(x.date)}</span> <span class="tag">${esc(x.cat || '')}</span>${x.auto ? ' <span class="tag">auto</span>' : ''} ${esc(x.q.en.q)}</p><p class="mutd">Answer ${'ABCD'[x.q.a]}: ${esc(x.q.en.o[x.q.a])} · ${esc(x.file)}${h ? ' · hidden' : ''}</p></div><button class="btn ${h ? '' : 'ghost '}sm" data-cahide="${esc(x.id)}">${h ? 'Unhide' : 'Hide'}</button></div>`; }).join('')}
+  ${CAD.files.length > files.length ? `<p class="mutd" style="margin-top:8px">Showing ${files.length}. Search to find others.</p>` : ''}</div>`;
+  const show = () => { const v = formVal(), er = formErr(v); $('fErr').textContent = er; $('fPv').innerHTML = er ? '' : pvHTML(v); return er ? null : v; };
+  $('fPrev').onclick = show;
+  if ($('fCancel')) $('fCancel').onclick = () => { EDIT = null; drawCa(); };
+  $('caf').onsubmit = async ev => { ev.preventDefault(); const v = show(); if (!v) return; $('fSave').disabled = true;
+    const doc = {date: v.date, cat: v.cat, en: v.en, hi: v.hi.q ? v.hi : {q: '', o: [], x: ''}, a: v.a, src: v.src, by: ME.email};
+    try { if (EDIT) await FB.updateCa(EDIT, doc); else await FB.addCa(doc); toast(EDIT ? 'Question saved' : 'Question added'); EDIT = null; await loadCaData(); drawCa(); }
+    catch (x) { $('fErr').textContent = 'Could not save: ' + (x.code || x.message); $('fSave').disabled = false; } };
+  $('caq').oninput = ev => { CAQ2 = ev.target.value; const pos = ev.target.selectionStart; drawCa(); const q = $('caq'); q.focus(); q.setSelectionRange(pos, pos); };
+  main.querySelectorAll('[data-caedit]').forEach(b => b.onclick = () => { EDIT = b.dataset.caedit; drawCa(); scrollTo(0, 0); });
+  main.querySelectorAll('[data-cadel]').forEach(b => b.onclick = async () => { const x = CAD.ca.find(y => y.id === b.dataset.cadel); if (!confirm('Delete this question?\n\n' + (x && x.en ? x.en.q : ''))) return; b.disabled = true; try { await FB.deleteCa(b.dataset.cadel); toast('Deleted'); if (EDIT === b.dataset.cadel) EDIT = null; await loadCaData(); drawCa(); } catch (e) { toast('Could not delete: ' + (e.code || e.message)); b.disabled = false; } });
+  main.querySelectorAll('[data-cahide]').forEach(b => b.onclick = async () => { const id = b.dataset.cahide, x = CAD.files.find(y => y.id === id); b.disabled = true;
+    try { if (CAD.hidden[id]) { await FB.unhide('ca_hidden', id); delete CAD.hidden[id]; toast('Visible again'); } else { await FB.hide('ca_hidden', id, {q: x ? x.q.en.q.slice(0, 200) : '', date: x ? x.date : '', by: ME.email}); CAD.hidden[id] = {}; toast('Hidden from students'); } drawCa(); }
+    catch (e) { toast('Could not change: ' + (e.code || e.message)); b.disabled = false; } });
+}
+
+/* ---------------- news: hide an item from students ---------------- */
+let NWS = null;
+async function viewNews() {
+  main.innerHTML = '<p class="loading">Loading news…</p>';
+  try { const [n, hid] = await Promise.all([fresh('data/news.json'), FB.listIds('news_hidden')]); NWS = {n, hidden: Object.fromEntries(hid.map(x => [x.id, x]))}; }
+  catch (e) { main.innerHTML = `<div class="card"><p class="err">Could not read the hide list: ${esc(e.code || e.message)}</p><p class="soft" style="margin-top:6px">Publish the new Firestore rules first.</p></div>`; return; }
+  drawNews();
+}
+function drawNews() {
+  const days = (NWS.n && NWS.n.days) || [];
+  main.innerHTML = `<div class="card"><h2>News</h2><p class="soft" style="margin-top:4px">Written every morning by the GitHub job from PIB (fallback: DD News / All India Radio). ${NWS.n && NWS.n.updated ? 'Last update ' + esc(NWS.n.updated) + '.' : 'No news file yet.'} Hide an item and students stop seeing it.</p></div>
+  ${days.map(d => `<div class="card sec"><h2>${esc(d.date)} <span class="mutd">· ${(d.items || []).length} items</span></h2>${(d.items || []).map(x => { const h = !!NWS.hidden[x.id]; return `<div class="qrow${h ? ' hid' : ''}"><div><p><span class="tag">${esc(x.cat || '')}</span> <b>${esc(x.title_en || x.title_hi || '')}</b></p>${x.title_hi && x.title_en ? `<p class="mutd">${esc(x.title_hi)}</p>` : ''}<p class="mutd">${esc(x.ministry || '')}${x.source ? ' · ' + esc(x.source) : ''}${x.url_en || x.url_hi ? ` · <a href="${esc(x.url_en || x.url_hi)}" target="_blank" rel="noopener">open</a>` : ''}${h ? ' · hidden' : ''}</p></div><button class="btn ${h ? '' : 'ghost '}sm" data-nhide="${esc(x.id)}">${h ? 'Unhide' : 'Hide'}</button></div>`; }).join('')}</div>`).join('') || '<p class="soft sec">No news items.</p>'}`;
+  main.querySelectorAll('[data-nhide]').forEach(b => b.onclick = async () => { const id = b.dataset.nhide; let it = null; days.forEach(d => (d.items || []).forEach(x => { if (x.id === id) it = x; })); b.disabled = true;
+    try { if (NWS.hidden[id]) { await FB.unhide('news_hidden', id); delete NWS.hidden[id]; toast('Visible again'); } else { await FB.hide('news_hidden', id, {title: it ? (it.title_en || it.title_hi || '').slice(0, 200) : '', by: ME.email}); NWS.hidden[id] = {}; toast('Hidden from students'); } drawNews(); }
+    catch (e) { toast('Could not change: ' + (e.code || e.message)); b.disabled = false; } });
+}
+
+boot();
+</script>
+</body>
+</html>
