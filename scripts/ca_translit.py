@@ -5,6 +5,7 @@ Both scripts are reduced to a "consonant skeleton" (vowels dropped, similar soun
 A name is found only when ALL its words match consecutive Hindi words, in order, and the match is unique.
 The Hindi spelling shown to students is then copied from the official Hindi text, never generated.
 """
+import functools
 import re
 
 DEV = {
@@ -27,6 +28,7 @@ def collapse(s):
     return re.sub(r"(.)\1+", r"\1", s)
 
 
+@functools.lru_cache(maxsize=50000)
 def skel_latin(w):
     w = re.sub(r"[^a-z]", "", w.lower())
     out, i = [], 0
@@ -46,6 +48,7 @@ def skel_latin(w):
     return collapse("".join(out))
 
 
+@functools.lru_cache(maxsize=200000)
 def skel_dev(w):
     out = []
     for i, ch in enumerate(w):
@@ -71,6 +74,7 @@ def _dist(a, b):
     return prev[-1]
 
 
+@functools.lru_cache(maxsize=500000)
 def _tok_match(lat, dev):
     if re.fullmatch(r"[A-Z]\.?", lat):
         return dev.strip(".") == LETTER_HI[lat[0]]
@@ -93,7 +97,10 @@ def hindi_name(name, hindi_text):
     words = list(re.finditer(r"[ऀ-ॿ]+", hindi_text))
     found = set()
     n = len(toks)
+    first = toks[0]
     for i in range(len(words) - n + 1):
+        if not _tok_match(first, words[i].group(0)):
+            continue
         win = words[i:i + n]
         gap_ok = all(re.fullmatch(r"[\s.\-]*", hindi_text[win[k].end():win[k + 1].start()]) for k in range(n - 1))
         if gap_ok and all(_tok_match(t, w.group(0)) for t, w in zip(toks, win)):

@@ -240,7 +240,9 @@ Sarvepalli Radhakrishnan|Lal Bahadur Shastri|Morarji Desai|Charan Singh|Chandra 
 Dadabhai Naoroji|Bal Gangadhar Tilak|Gopal Krishna Gokhale|Lala Lajpat Rai|Raja Ram Mohan Roy|Ishwar Chandra Vidyasagar|
 Premchand|Munshi Premchand|Kalidasa|Tulsidas|Kabir|Surdas|Mirabai|Akbar|Ashoka|Chandragupta Maurya|Shivaji|
 Neelam Sanjiva Reddy|Fakhruddin Ali Ahmed|Giani Zail Singh|Shankar Dayal Sharma|K. R. Narayanan|Pratibha Patil|
-Ram Nath Kovind|Droupadi Murmu|Narendra Modi|Amit Shah|Rajnath Singh|Nirmala Sitharaman|S. Jaishankar""".replace("\n", "").split("|"))
+Ram Nath Kovind|Droupadi Murmu|Narendra Modi|Amit Shah|Rajnath Singh|Nirmala Sitharaman|S. Jaishankar|K R Narayanan|
+K.R. Narayanan|Ustad Bismillah Khan|Bismillah Khan|Pandit Ravi Shankar|Ravi Shankar|Lata Mangeshkar|M S Subbulakshmi|
+Satyajit Ray|C V Raman|Homi Bhabha|Vikram Sarabhai|Mother Teresa|Amartya Sen|Har Gobind Khorana|Venkatraman Ramakrishnan""".replace("\n", "").split("|"))
 
 # Organisations that publish indices/reports (English -> Hindi), for "which organisation released ..." questions.
 REPORT_ORGS = {
@@ -355,3 +357,78 @@ FIXED_DAYS = [
     ("National Consumer Day", [], "राष्ट्रीय उपभोक्ता दिवस", 24, 12), ("Good Governance Day", ["Sushasan Diwas"], "सुशासन दिवस", 25, 12),
     ("Veer Baal Diwas", ["Veer Bal Diwas"], "वीर बाल दिवस", 26, 12),
 ]
+
+
+# Well-known people by field (English -> Hindi), used only as WRONG options of the same kind
+# (a Chief Minister question gets other politicians, a Nobel Physics question other scientists ...).
+PEOPLE_BY_FIELD = {
+    "pol": {"Yogi Adityanath": "योगी आदित्यनाथ", "Mamata Banerjee": "ममता बनर्जी", "M K Stalin": "एम. के. स्टालिन",
+            "Pinarayi Vijayan": "पिनराई विजयन", "Revanth Reddy": "रेवंत रेड्डी", "N Chandrababu Naidu": "एन. चंद्रबाबू नायडू",
+            "Himanta Biswa Sarma": "हिमंत बिस्वा सरमा", "Bhupendra Patel": "भूपेंद्र पटेल", "Devendra Fadnavis": "देवेंद्र फडणवीस",
+            "Mohan Yadav": "मोहन यादव", "Bhajan Lal Sharma": "भजनलाल शर्मा", "Pushkar Singh Dhami": "पुष्कर सिंह धामी",
+            "Mohan Charan Majhi": "मोहन चरण माझी", "Nayab Singh Saini": "नायब सिंह सैनी", "Bhagwant Mann": "भगवंत मान",
+            "Omar Abdullah": "उमर अब्दुल्ला", "Hemant Soren": "हेमंत सोरेन", "Vishnu Deo Sai": "विष्णु देव साय",
+            "Pema Khandu": "पेमा खांडू", "Conrad Sangma": "कॉनराड संगमा", "Manik Saha": "माणिक साहा", "Rekha Gupta": "रेखा गुप्ता",
+            "Om Birla": "ओम बिरला", "Arif Mohammed Khan": "आरिफ मोहम्मद खान", "Anandiben Patel": "आनंदीबेन पटेल",
+            "Thaawarchand Gehlot": "थावरचंद गहलोत", "Manoj Sinha": "मनोज सिन्हा", "Haribhau Bagde": "हरिभाऊ बागडे",
+            "Gulab Chand Kataria": "गुलाब चंद कटारिया", "Harivansh Narayan Singh": "हरिवंश नारायण सिंह"},
+    "judge": {"Surya Kant": "सूर्यकांत", "B R Gavai": "बी. आर. गवई", "Sanjiv Khanna": "संजीव खन्ना", "D Y Chandrachud": "डी. वाई. चंद्रचूड़",
+              "Vikram Nath": "विक्रम नाथ", "B V Nagarathna": "बी. वी. नागरत्ना", "J B Pardiwala": "जे. बी. पारदीवाला",
+              "P S Narasimha": "पी. एस. नरसिम्हा", "Sanjay Karol": "संजय करोल", "Manoj Misra": "मनोज मिश्रा",
+              "Ujjal Bhuyan": "उज्ज्वल भुइयां", "K V Viswanathan": "के. वी. विश्वनाथन", "Dipankar Datta": "दीपांकर दत्ता",
+              "Pankaj Mithal": "पंकज मिथल", "Ahsanuddin Amanullah": "अहसानुद्दीन अमानुल्लाह", "Sandeep Mehta": "संदीप मेहता",
+              "Prashant Kumar Mishra": "प्रशांत कुमार मिश्रा", "Augustine George Masih": "ऑगस्टीन जॉर्ज मसीह",
+              "Satish Chandra Sharma": "सतीश चंद्र शर्मा", "Aravind Kumar": "अरविंद कुमार"},
+    "mil": {"Upendra Dwivedi": "उपेंद्र द्विवेदी", "Dinesh K Tripathi": "दिनेश के. त्रिपाठी", "Amar Preet Singh": "अमर प्रीत सिंह",
+            "Anil Chauhan": "अनिल चौहान", "Manoj Pande": "मनोज पांडे", "R Hari Kumar": "आर. हरि कुमार", "V R Chaudhari": "वी. आर. चौधरी",
+            "N S Raja Subramani": "एन. एस. राजा सुब्रमणि", "Pratik Sharma": "प्रतीक शर्मा", "Manoj Katiyar": "मनोज कटियार",
+            "Krishna Swaminathan": "कृष्णा स्वामीनाथन", "Paramesh Sivamani": "परमेश शिवमणि", "Rakesh Pal": "राकेश पाल",
+            "Dhiraj Seth": "धीरज सेठ"},
+    "diplo": {"Vinay Mohan Kwatra": "विनय मोहन क्वात्रा", "Vikram Misri": "विक्रम मिस्री", "Taranjit Singh Sandhu": "तरनजीत सिंह संधू",
+              "Pradeep Kumar Rawat": "प्रदीप कुमार रावत", "Vikram Doraiswami": "विक्रम दोरईस्वामी", "Harish Parvathaneni": "हरीश पर्वतनेनी",
+              "Ruchira Kamboj": "रुचिरा कंबोज", "Naveen Srivastava": "नवीन श्रीवास्तव", "Pranay Verma": "प्रणय वर्मा",
+              "Sibi George": "सिबी जॉर्ज", "Sanjay Kumar Verma": "संजय कुमार वर्मा", "Deepak Mittal": "दीपक मित्तल"},
+    "police": {"Tapan Kumar Deka": "तपन कुमार डेका", "Praveen Sood": "प्रवीण सूद", "Sadanand Date": "सदानंद दाते",
+               "Daljit Singh Chawdhary": "दलजीत सिंह चौधरी", "Rahul Rasgotra": "राहुल रसगोत्रा", "Anish Dayal Singh": "अनीश दयाल सिंह",
+               "Sanjay Arora": "संजय अरोड़ा", "Nina Singh": "नीना सिंह", "Gyanendra Pratap Singh": "ज्ञानेंद्र प्रताप सिंह",
+               "Rajeev Krishna": "राजीव कृष्ण"},
+    "corp": {"Sanjay Malhotra": "संजय मल्होत्रा", "Tuhin Kanta Pandey": "तुहिन कांत पांडेय", "C S Setty": "सी. एस. शेट्टी",
+             "Sashidhar Jagdishan": "शशिधर जगदीशन", "Sandeep Bakhshi": "संदीप बख्शी", "Ashok Vaswani": "अशोक वासवानी",
+             "Siddhartha Mohanty": "सिद्धार्थ मोहंती", "Ashish Kumar Chauhan": "आशीष कुमार चौहान",
+             "Sundararaman Ramamurthy": "सुंदररमन राममूर्ति", "N Chandrasekaran": "एन. चंद्रशेखरन", "Mukesh Ambani": "मुकेश अंबानी",
+             "Shaktikanta Das": "शक्तिकांत दास", "Debasish Panda": "देबाशीष पांडा", "Shaji K V": "शाजी के. वी."},
+    "sci": {"V Narayanan": "वी. नारायणन", "S Somanath": "एस. सोमनाथ", "K Sivan": "के. सिवन", "Samir V Kamat": "समीर वी. कामत",
+            "Ajay Kumar Sood": "अजय कुमार सूद", "N Kalaiselvi": "एन. कलैसेल्वी", "Rajiv Bahl": "राजीव बहल", "M L Jat": "एम. एल. जाट",
+            "Ajit Kumar Mohanty": "अजीत कुमार मोहंती", "M Ravichandran": "एम. रविचंद्रन", "Mrutyunjay Mohapatra": "मृत्युंजय महापात्र"},
+    "admin": {"T V Somanathan": "टी. वी. सोमनाथन", "Govind Mohan": "गोविंद मोहन", "Ajay Seth": "अजय सेठ", "Gyanesh Kumar": "ज्ञानेश कुमार",
+              "Vivek Joshi": "विवेक जोशी", "Sukhbir Singh Sandhu": "सुखबीर सिंह संधू", "K Sanjay Murthy": "के. संजय मूर्ति",
+              "B V R Subrahmanyam": "बी. वी. आर. सुब्रह्मण्यम", "Rajiv Gauba": "राजीव गौबा", "Pramod Kumar Mishra": "प्रमोद कुमार मिश्रा",
+              "V Anantha Nageswaran": "वी. अनंत नागेश्वरन", "Arvind Panagariya": "अरविंद पनगढ़िया", "Suman Bery": "सुमन बेरी",
+              "Shaktikanta Das": "शक्तिकांत दास", "Ajay Bhalla": "अजय भल्ला", "Arun Goel": "अरुण गोयल"},
+    "intl": {"Antonio Guterres": "एंतोनियो गुटेरेस", "Kristalina Georgieva": "क्रिस्टालिना जॉर्जीवा", "Ajay Banga": "अजय बंगा",
+             "Ngozi Okonjo-Iweala": "न्गोज़ी ओकोंजो-इवेला", "Tedros Adhanom Ghebreyesus": "टेड्रोस एडहानॉम घेब्रेयेसस",
+             "Rafael Grossi": "राफेल ग्रॉसी", "Mark Rutte": "मार्क रुटे", "Ursula von der Leyen": "उर्सुला वॉन डेर लेयेन",
+             "Gita Gopinath": "गीता गोपीनाथ", "Kaja Kallas": "काजा कल्लास", "Keir Starmer": "कीर स्टार्मर",
+             "Friedrich Merz": "फ्रेडरिक मर्ज़", "Emmanuel Macron": "इमैनुएल मैक्रों", "Mark Carney": "मार्क कार्नी",
+             "Anthony Albanese": "एंथनी अल्बनीज़", "Cyril Ramaphosa": "सिरिल रामाफोसा", "Prabowo Subianto": "प्रबोवो सुबियांतो",
+             "Lawrence Wong": "लॉरेंस वोंग", "Anwar Ibrahim": "अनवर इब्राहिम", "Christopher Luxon": "क्रिस्टोफर लक्सन"},
+    "lit": {"Banu Mushtaq": "बानू मुश्ताक", "Han Kang": "हान कांग", "Salman Rushdie": "सलमान रुश्दी", "Amitav Ghosh": "अमिताव घोष",
+            "Vinod Kumar Shukla": "विनोद कुमार शुक्ल", "Damodar Mauzo": "दामोदर मौउज़ो", "Arundhati Roy": "अरुंधति रॉय",
+            "Geetanjali Shree": "गीतांजलि श्री", "Kiran Desai": "किरण देसाई", "Samantha Harvey": "सामंथा हार्वे",
+            "Paul Lynch": "पॉल लिंच", "Laszlo Krasznahorkai": "लास्लो क्रास्नाहोरकाई", "Jon Fosse": "जॉन फॉसे",
+            "Ruskin Bond": "रस्किन बॉन्ड", "Chetan Bhagat": "चेतन भगत"},
+    "arts": {"Mithun Chakraborty": "मिथुन चक्रवर्ती", "Waheeda Rehman": "वहीदा रहमान", "Asha Parekh": "आशा पारेख",
+             "Amitabh Bachchan": "अमिताभ बच्चन", "Shah Rukh Khan": "शाहरुख़ ख़ान", "A R Rahman": "ए. आर. रहमान",
+             "Zakir Hussain": "ज़ाकिर हुसैन", "Ricky Kej": "रिकी केज", "Payal Kapadia": "पायल कपाड़िया", "Anupam Kher": "अनुपम खेर",
+             "Rani Mukerji": "रानी मुखर्जी", "Vikrant Massey": "विक्रांत मैसी", "Karan Johar": "करण जौहर", "Sonu Nigam": "सोनू निगम"},
+    "sci_award": {"Geoffrey Hinton": "जेफ्री हिंटन", "John Hopfield": "जॉन हॉपफील्ड", "Demis Hassabis": "डेमिस हसाबिस",
+                  "David Baker": "डेविड बेकर", "Victor Ambros": "विक्टर एम्ब्रोस", "Gary Ruvkun": "गैरी रुवकुन",
+                  "John Clarke": "जॉन क्लार्क", "Omar Yaghi": "उमर याघी", "Susumu Kitagawa": "सुसुमु कितागावा",
+                  "Shimon Sakaguchi": "शिमोन साकागुची", "Mary Brunkow": "मैरी ब्रंकॉ"},
+    "econ": {"Daron Acemoglu": "डारोन एसेमोग्लू", "Simon Johnson": "साइमन जॉनसन", "James Robinson": "जेम्स रॉबिन्सन",
+             "Joel Mokyr": "जोएल मोकिर", "Philippe Aghion": "फिलिप एघियन", "Peter Howitt": "पीटर हॉविट",
+             "Abhijit Banerjee": "अभिजीत बनर्जी", "Esther Duflo": "एस्थर डुफ्लो", "Claudia Goldin": "क्लॉडिया गोल्डिन"},
+    "peace": {"Maria Corina Machado": "मारिया कोरीना मचाडो", "Narges Mohammadi": "नरगिस मोहम्मदी", "Malala Yousafzai": "मलाला यूसुफ़ज़ई",
+              "Kailash Satyarthi": "कैलाश सत्यार्थी", "Ales Bialiatski": "एलेस बियालियात्स्की", "Maria Ressa": "मारिया रेसा",
+              "Dmitry Muratov": "दिमित्री मुराटोव", "Denis Mukwege": "डेनिस मुकवेगे"},
+}

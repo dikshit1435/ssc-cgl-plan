@@ -30,7 +30,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ca_lexicon import (COUNTRIES, COUNTRY_ALIASES, DEMONYMS, EXERCISE_PARTNERS, FIXED_DAYS, FOREIGN_CITIES,  # noqa: E402
+from ca_lexicon import (PEOPLE_BY_FIELD, COUNTRIES, COUNTRY_ALIASES, DEMONYMS, EXERCISE_PARTNERS, FIXED_DAYS, FOREIGN_CITIES,  # noqa: E402
                         HISTORIC_PERSONS, INDIAN_CITIES, MINISTRIES, MONTHS_EN, MONTHS_HI, PROFESSIONS, REPORT_ORG_ALIASES,
                         REPORT_ORGS, SPORT_WORDS, SPORTS_PEOPLE, STATE_ALIASES, STATES, UTS)
 import ca_sources as S  # noqa: E402
@@ -108,9 +108,9 @@ TITLES = (r"(?:Lt\.? Gen(?:eral)?\.?|Lieutenant General|Maj(?:or)?\.? Gen(?:eral
           r"Colonel|Col\.?|Captain|Capt\.?|Commodore|Cdr\.?|Commander)")
 HONORIFIC = (r"(?:Shri|Smt\.?|Sushri|Mr\.?|Mrs\.?|Ms\.?|Kumari|Sir|Dame|H\.\s?E\.?|HE|His Excellency|Her Excellency|Sheikh|"
              r"Senior IAS officer|IAS officer|IPS officer|IAS|IPS|IRS|IFS|Retired|Retd\.?|\(Retd\.?\)|Former|former)")
-NTOK = r"(?:[A-Z][a-z’'`]+(?:-[A-Z][a-z]+)?|[A-Z]\.(?:\s?[A-Z]\.)*|[A-Z](?=\s[A-Z][a-z])|Mc[A-Z][a-z]+)"
+NTOK = r"(?:(?:el|al|bin|ul|ud)-[A-Z][a-z]+|[A-Z][a-z’'`]+(?:-[A-Z][a-z]+)?|[A-Z]\.(?:\s?[A-Z]\.)*|[A-Z](?=\s[A-Z][a-z])|Mc[A-Z][a-z]+)"
 DESC = (r"(?:India|Indian|Nation|World|Asian|Former|Veteran|Senior|Young|Teenage|Teenager|Ace|Star|Legendary|Noted|Renowned|"
-        r"Eminent|Artist|Journalist|Author|Writer|Poet|Shooter|Archer|Boxer|Wrestler|Athlete|Player|Paddler|Shuttler|Lifter|"
+        r"Eminent|Paralympian|Olympian|Artist|Journalist|Author|Writer|Poet|Shooter|Archer|Boxer|Wrestler|Athlete|Player|Paddler|Shuttler|Lifter|"
         r"Weightlifter|Swimmer|Sprinter|Grandmaster|GM|IM|Para|Cricketer|Footballer|Skater|Cyclist|Rower|Golfer|Jurist|"
         r"Scientist|Economist|Diplomat|Officer|Lecturer|Teacher|Filmmaker|Actor|Actress|Singer|Musician|Professor|Dancer|"
         r"Indian-origin|Indian-American|[A-Z][a-z]+-born|British|American|Canadian|Australian|French|German|Japanese|"
@@ -118,7 +118,7 @@ DESC = (r"(?:India|Indian|Nation|World|Asian|Former|Veteran|Senior|Young|Teenage
         r"grandmaster|cricketer|footballer|skater|cyclist|golfer|jurist|scientist|economist|diplomat|officer|author|"
         r"writer|poet|journalist|artist|actor|actress|singer|filmmaker|professor|teenager|star|ace|veteran|former|senior|"
         r"young|noted|renowned|eminent|legendary|para)(?:’s|'s)?")
-NAME = rf"(?:(?:{HONORIFIC})\s+)?(?:{TITLES}\s+)?{NTOK}(?:\s+(?:{NTOK}|de|da|van|von|bin|bint|Al|al)){{1,5}}"
+NAME = rf"(?<![\w.’'&-])(?:(?:{HONORIFIC})\s+)?(?:{TITLES}\s+)?{NTOK}(?:\s+(?:{NTOK}|(?:de|da|van|von|bin|bint|Al|al)\b)){{1,5}}"
 NOT_PERSON = set("""Ministry Minister Government Govt India Indian Union Department National International Board Bank
 Commission Council Authority Corporation Limited Ltd University Institute State States President Prime Secretary
 Chief Committee Mission Scheme Yojana Programme Day Week Award Awards Prize Cup Trophy Championship Championships
@@ -161,7 +161,7 @@ def display_person(p):
 
 def best_person(raw):
     """Longest tail of a captured name that is a clean person name ('Retired Air Marshal X Y' -> 'Air Marshal X Y')."""
-    p = strip_honorific(raw)
+    p = re.sub(r"(?:’s|'s)$", "", strip_honorific(raw))
     p = re.sub(r"(?:\s+(?:de|da|van|von|bin|Hold|Holds|Held|Bilateral|Talks|Meets|Met|Calls|Visits|Arrives|Departs|To|In|On|At))+$", "", p)
     toks = p.split()
     for k in range(0, min(4, len(toks) - 1)):
@@ -179,6 +179,10 @@ def is_person(p):
     if any(t.strip(".,’'") in NOT_PERSON for t in toks):
         return False
     if canon_place(p)[0] or canon_place(toks[0])[0] == "country":
+        return False
+    if any(canon_place(t)[0] in ("icity", "state", "ut", "fcity") for t in toks if len(t) > 3):
+        return False   # 'M Jammu' from 'CSIR-IIIM Jammu'
+    if any(re.search(r"’s$|'s$", t) for t in toks):
         return False
     if not all(re.match(r"^(?:[A-Z][a-z’'`-]+|[A-Z]\.(?:[A-Z]\.)*|[A-Z]|de|da|van|von|bin|bint|Al|al|Mc[A-Z][a-z]+)$", t) for t in toks):
         return False
@@ -249,7 +253,59 @@ def countries_in(t):
 # Entity bank (wrong options). Built every run from the verified bank, real papers, our own past output
 # and the typed lists in ca_lexicon.py. Every person may carry its Hindi spelling.
 # ------------------------------------------------------------------------------------------------
-ROLES = ("mil", "judge", "sport", "official", "intl", "award", "author", "gen")
+# Kinds of people. Wrong options always come from the same kind (CM question -> other politicians).
+ROLES = ("sport", "pol", "judge", "mil", "diplo", "police", "corp", "sci", "admin", "intl",
+         "lit", "arts", "sci_award", "econ", "peace", "award", "gen")
+FALLBACK = {"admin": ("admin", "sci", "corp", "police"), "corp": ("corp", "admin"), "police": ("police", "admin"),
+            "sci": ("sci", "admin"), "award": ("award", "arts", "lit"), "gen": ("gen", "admin", "award")}
+
+
+def post_field(post, sent=""):
+    """Kind of person who holds this post."""
+    p = post or ""
+    if re.search(r"\b(?:Justice|Court|Judge|Lokpal|Tribunal|Solicitor|Attorney)\b", p):
+        return "judge"
+    if re.search(r"\b(?:Army|Navy|Naval|Air Staff|Air Force|IAF|Coast Guard|Command|Defence Staff|CDS|Military|Marshal|Admiral|"
+                 r"Integrated Defence|Chiefs of Staff|Corps|Fleet)\b", p):
+        return "mil"
+    if foreign_countries(p) and not re.search(r"\bIndia", p) or re.search(r"\b(?:White House|UN|United Nations|IMF|World Bank|WHO|"
+                                                                          r"UNESCO|NATO|ECOWAS|European|ASEAN|FATF|International|Interpol)\b", p):
+        return "intl"
+    if re.search(r"\b(?:Ambassador|High Commissioner|Envoy|Consul|Permanent Representative)\b", p):
+        return "diplo"
+    if re.search(r"\b(?:Chief Minister|CM|Speaker|Governor|Leader of (?:the )?Opposition|Minister|Mayor|Legislative|Assembly|"
+                 r"Rajya Sabha|Lok Sabha|Vice[- ]President|President of India)\b", p) and not re.search(r"\b(?:RBI|Reserve Bank)\b", p):
+        return "pol"
+    if re.search(r"\b(?:Police|DGP|CBI|NIA|BSF|CRPF|CISF|ITBP|NSG|SSB|Intelligence|Narcotics|Enforcement Directorate|ED)\b", p):
+        return "police"
+    if re.search(r"\b(?:Bank|CEO|Managing Director|CMD|Limited|Ltd|Corporation|Insurance|LIC|SEBI|RBI|Exchange|Company|"
+                 r"Industries|Airlines|Oil|Petroleum|Power|NTPC|ONGC|GAIL|BHEL|SAIL|Coal)\b", p):
+        return "corp"
+    if re.search(r"\b(?:ISRO|DRDO|Scientific|Science|Sciences|CSIR|ICMR|ICAR|Space|Atomic|Research|Survey|Meteorolog\w*|IMD)\b", p):
+        return "sci"
+    return "admin"
+
+
+def award_field(award, text=""):
+    a, t = award or "", text or ""
+    if re.search(r"Arjuna|Khel Ratna|Dronacharya|Dhyan Chand|Sports|Laureus|Ballon|Player of the|FIFA|Olympic", a):
+        return "sport"
+    if re.search(r"Physics|Chemistry|Medicine|Physiology|Bhatnagar|Abel|Fields Medal|Turing|Science|Vigyan|Lasker|Wolf", a):
+        return "sci_award"
+    if re.search(r"Econom", a):
+        return "econ"
+    if re.search(r"Peace|Gandhi|Human Rights|Magsaysay", a):
+        return "peace"
+    if re.search(r"Literature|Booker|Sahitya|Jnanpith|Pulitzer|Saraswati|Vyas|Kabir|Crossword|JCB|Poetry|Book", a):
+        return "lit"
+    if re.search(r"Film|Phalke|Music|Sangeet|Art|Grammy|Oscar|Academy Award|Cannes|Festival|Dance|Theatre|Kalidas|Lata|"
+                 r"Director|Actor|Actress|Golden|Emmy|BAFTA|Platform|Bear|Lion|Palme", a):
+        return "arts"
+    if re.search(r"\b(?:film|actor|actress|filmmaker|singer|musician|dancer|artist|painter|director)\b", t[:300], re.I):
+        return "arts"
+    if re.search(r"\b(?:author|writer|poet|novelist|novel)\b", t[:300], re.I):
+        return "lit"
+    return "award"
 
 
 def sport_of(t):
@@ -271,27 +327,30 @@ def gender_of(t):
 
 class Bank:
     def __init__(self):
-        self.persons = {r: {} for r in ROLES}       # role -> name -> {"sport":..., "gender":...}
+        self.persons = {r: {} for r in ROLES}       # kind -> name -> {"sport":..., "gender":...}
         self.hi = {}                                 # display name -> Hindi spelling (official text or verified bank)
         self.themes = set()
         self.ministries = dict(MINISTRIES)
         for sp, people in SPORTS_PEOPLE.items():
             for en, hi, g in people:
                 self.add_person(en, "sport", hi, sp, g)
+        for field, people in PEOPLE_BY_FIELD.items():
+            for en, hi in people.items():
+                self.add_person(en, field, hi)
 
     @staticmethod
     def role_of(name):
         if re.match(r"^(?:Lt\.? Gen|Lieutenant General|Gen\.?|General|Air (?:Chief )?Marshal|Air Vice Marshal|"
                     r"(?:Vice |Rear )?Admiral|Maj(?:or)? Gen)\b", name):
             return "mil"
-        if name.startswith("Justice"):
+        if re.match(r"^(?:Justice|Chief Justice)\b", name):
             return "judge"
         return None
 
     def add_person(self, name, role="gen", hi=None, sport=None, gender=None):
         raw = strip_honorific(name)
         disp = display_person(raw)
-        if not is_person(raw) or len(disp) > 40 or disp in HISTORIC_PERSONS:
+        if not is_person(raw) or len(disp) > 40 or disp in HISTORIC_PERSONS or role not in self.persons:
             return
         role = self.role_of(raw) or role
         info = self.persons[role].setdefault(disp, {})
@@ -315,10 +374,12 @@ class Bank:
                 if len(opts_hi) != len(opts):
                     opts_hi = [None] * len(opts)
                 cat = it.get("cat")
-                role = {"sports": "sport", "books": "author", "awards": "award", "appointments": "official",
-                        "summits": "intl"}.get(cat, "gen")
-                if role == "official" and (countries_in(stem) or INTL_ORG.search(stem)):
-                    role = "intl"
+                fact = it.get("fact_en", "")
+                role = {"sports": "sport", "books": "lit", "summits": "intl"}.get(cat, "gen")
+                if cat == "appointments":
+                    role = post_field(stem)
+                elif cat == "awards":
+                    role = award_field(stem, fact)
                 if it.get("auto") and it.get("ans_type") == "person":
                     self.add_person(it.get("ans", ""), it.get("ans_role") or "gen", it.get("ans_hi"), it.get("sport"),
                                     it.get("gender"))
@@ -346,9 +407,9 @@ class Bank:
                 if not (re.match(r"^(Who|Whom)\b", stem) and topic.startswith(("Current", "Sports", "Static GK: books"))):
                     continue
                 role = "sport" if topic == "Sports" else (
-                    "author" if re.search(r"\b(book|author|written)\b", stem, re.I) else
-                    "official" if re.search(r"\b(appointed|chairman|chief|governor|secretary)\b", stem, re.I) else
-                    "award" if re.search(r"\b(award|prize|conferred|honoured)\b", stem, re.I) else "gen")
+                    "lit" if re.search(r"\b(book|author|written)\b", stem, re.I) else
+                    post_field(stem) if re.search(r"\b(appointed|chairman|chief|governor|secretary)\b", stem, re.I) else
+                    award_field(stem) if re.search(r"\b(award|prize|conferred|honoured)\b", stem, re.I) else "gen")
                 opts, opts_hi = en.get("o") or [], hi.get("o") or []
                 if len(opts_hi) != len(opts):
                     opts_hi = [None] * len(opts)
@@ -405,27 +466,20 @@ def pick(pool, answer, seed, text, n=3, avoid=(), prefer=None):
 
 
 def person_distractors(bank, answer, role, seed, text, sport=None, gender=None, need_hi=False):
-    """Three people of the same kind (same sport and gender for sports), Hindi-known ones first when needed."""
+    """Three people of the same kind (same sport and gender for sports), Hindi-known ones first when needed.
+    None when the bank has too few people of that kind: then no question is made (a fact card is shown)."""
     tiers = []
     if role == "sport":
         allsp = bank.persons["sport"]
         same = {n for n, i in allsp.items() if sport and i.get("sport") == sport}
         if gender:
             tiers.append({n for n in same if allsp[n].get("gender") == gender})
-        tiers.append(same)
-        if not sport:
-            tiers.append({n for n, i in allsp.items() if gender and i.get("gender") == gender})
-    elif role in ("mil", "judge"):
-        tiers.append(set(bank.persons[role]))
-    elif role == "intl":
-        tiers.append(set(bank.persons["intl"]))
-        tiers.append(set(bank.persons["intl"]) | set(bank.persons["official"]))
-    elif role in ("award", "author"):
-        tiers.append(set(bank.persons[role]))
-        tiers.append(set(bank.persons["award"]) | set(bank.persons["author"]))
+        if not gender or not sport:
+            tiers.append(same)
     else:
-        tiers.append(set(bank.persons["official"]))
-        tiers.append(set(bank.persons["official"]) | set(bank.persons["intl"]) | set(bank.persons["mil"]))
+        kinds = FALLBACK.get(role, (role,))
+        for k in range(1, len(kinds) + 1):
+            tiers.append(set().union(*[set(bank.persons.get(x, {})) for x in kinds[:k]]))
     for pool in tiers:
         pool = {p for p in pool if p not in HISTORIC_PERSONS}
         if len(pool) < 3:
@@ -496,12 +550,19 @@ def amount_distractors(raw, seed):
 # ------------------------------------------------------------------------------------------------
 # Sentences of an item and small text guards
 # ------------------------------------------------------------------------------------------------
+# Sentences that recall older events ("Earlier this year, X was appointed ...") are never used for questions.
+RETRO = re.compile(r"\b(?:[Ee]arlier this (?:year|month)|[Ll]ast (?:year|month)|[Pp]reviously|[Ii]n the past|had (?:been|won|received|served)|"
+                   r"[Ii]n (?:the )?(?:19|20)\d\d,|[Ss]ince (?:19|20)\d\d|[Ww]as earlier)\b")
+
+
 def sents(it, body=4):
     """Title first, then the lead sentences, then a few body sentences: one fact per sentence."""
     if "_sents" not in it:
         title = clean(it.get("title_en", ""))
         lead = split_sents(it.get("lead_en", ""))
         rest = split_sents(it.get("body_en", ""))
+        keep = lambda x: not RETRO.search(x)
+        lead, rest = [x for x in lead if keep(x)], [x for x in rest if keep(x)]
         it["_sents"] = ([title] if title else []) + lead + rest
         it["_nlead"] = 1 + len(lead)
     return it["_sents"][:it["_nlead"] + body]
@@ -710,7 +771,9 @@ def r_appointment(it, bank):
                 if not no_list_around(s, m.start("p"), m.end("p")):
                     continue
                 v = m.group("v").lower()
-                role = bank.role_of(person) or ("intl" if (INTL_ORG.search(pst) or countries_in(pst)) else "official")
+                role = bank.role_of(person) or post_field(pst)
+                if role in ("admin", "pol", "corp") and foreign_countries(s) and not re.search(r"\bIndia", pst):
+                    role = "intl"       # a post abroad: wrong options must be foreign people too
                 the = "" if re.search(r"’s|'s", pst.split()[0]) or re.match(r"\d", pst) else "the "
                 mo, mh = month_en(it["date"]), month_hi(it["date"])
                 if re.match(r"take|took|assume|has (?:assumed|taken)", v):
@@ -735,6 +798,11 @@ GENERIC_AWARD = set("the national state award awards prize gold silver bronze fi
                     "lifetime achievement".split())
 AMBIGUOUS_AWARD = re.compile(r"^(?:\d{4}\s+)?(?:Nobel Prize|Nobel Prizes?|Padma Awards?|National Awards?|Sahitya Akademi Award|"
                              r"Arjuna Awards?|Gallantry Awards?|Film Awards?|Lifetime Achievement Award)(?:\s+\d{4})?$", re.I)
+# Given to many people at once: "who received the Padma Shri" has many right answers.
+MULTI_AWARD = re.compile(r"Padma|Arjuna|Dronacharya|Dhyan Chand|Kirti Chakra|Shaurya Chakra|Vir Chakra|Sena Medal|Vayu Sena|Nao Sena|"
+                         r"Police Medal|Jeevan Raksha|Sangeet Natak Akademi Award|Sahitya Akademi|Yuva Puraskar|Bal Puraskar|"
+                         r"National Film Award|National Award|Teachers?(?:’|')? Award|Nari Shakti|Best |Fellowship|Excellence Award|"
+                         r"Lalit Kala|Tenzing Norgay|National Sports Award|Gallantry|Vishisht Seva|Shramev|Vigyan Yuva", re.I)
 
 
 @rule
@@ -753,13 +821,13 @@ def r_award_winner(it, bank):
                 aw = re.sub(r"^the\s+", "", m.group("aw").strip(" ,.")).strip()
                 aw = re.sub(r"\bNoble (Prize|Peace)", r"Nobel \1", aw)
                 aw = re.sub(r"\bin ([a-z])", lambda x: "in " + x.group(1).upper(), aw)
-                if not is_person(person) or AMBIGUOUS_AWARD.match(aw):
+                if not is_person(person) or AMBIGUOUS_AWARD.match(aw) or MULTI_AWARD.search(aw):
                     continue
                 if not [w for w in re.findall(r"[A-Za-z]+", aw) if w.lower() not in GENERIC_AWARD]:
                     continue
                 if not no_list_around(s, m.start("p"), m.end("p")):
                     continue
-                role = "sport" if re.search(r"Arjuna|Khel Ratna|Dronacharya|Dhyan Chand", aw) else "award"
+                role = award_field(aw, whole(it, 2))
                 return [dict(rule="award_winner", shape="award", type="person", key=aw, fact=fact_for(it, s, person.split()[-1]),
                              stem_en=f"Who among the following received the {aw} in {month_en(it['date'])}?",
                              stem_hi=f"{month_hi(it['date'])} में निम्नलिखित में से किसे {aw} प्रदान किया गया?",
@@ -997,6 +1065,13 @@ def scheme_name(s, m_end):
     return name
 
 
+# National campaigns: every ministry issues "X launches <campaign> in its offices" releases; only the owner counts.
+CAMPAIGN_OWNER = [(r"Swachh Bharat|Swachhata Hi Seva|Swachh|Swachhata", ("Ministry of Jal Shakti", "Ministry of Housing & Urban Affairs")),
+                  (r"Nasha Mukt", ("Ministry of Social Justice & Empowerment",)), (r"Fit India|Khelo India", ("Ministry of Youth Affairs and Sports",)),
+                  (r"Poshan", ("Ministry of Women and Child Development",)), (r"Har Ghar Tiranga", ("Ministry of Culture",)),
+                  (r"Yoga|Ayurveda", ("Ministry of AYUSH",)), (r"Special Campaign|Vigilance|Hindi|Rajbhasha|Ekta|Seva Pakhwada|Hi Seva", ())]
+
+
 @rule
 def r_scheme_ministry(it, bank):
     """PIB only: the issuing ministry is a structured field, so the answer is exact."""
@@ -1013,6 +1088,9 @@ def r_scheme_ministry(it, bank):
     name = scheme_name(title, m.end())
     if not name or (name.lower() not in lead.lower() and len(name.split()) < 3):
         return []
+    for rx, owners in CAMPAIGN_OWNER:
+        if re.search(rx, name, re.I) and mini not in owners:
+            return []
     mins = {x.lower() for x in re.findall(r"Ministry of [A-Z][\w,&]*(?:\s+(?:and|&|of|[A-Z][\w,&]*))*", lead)}
     key = re.sub(r"^ministry of ", "", mini.lower()).split()[0].strip(",&")
     if any(key not in x for x in mins) or re.search(r"\b(?:State Government|Government of [A-Z]|[A-Z][a-z]+ Government|"
@@ -1076,7 +1154,10 @@ def r_scheme_state(it, bank):
 
 EVENT = (r"(?P<ev>(?:[A-Z0-9][\w’'&.-]*\s+|of\s+|on\s+|for\s+|and\s+|the\s+|in\s+){0,8}?(?:Summit|Conference|Conclave|"
          r"Congress|Forum|Expo|Dialogue|Session|Plenary|Assembly|Meeting|Biennale|Festival|Mela|Olympiad|Fair|Games))")
-EVENT_GENERIC = {"committee", "senior", "officials", "official", "meeting", "council", "ministers", "minister", "working", "group",
+EVENT_GENERIC = {"sub", "defence", "policy", "dialogue", "working", "ministers", "ministers’", "ministers'", "joint", "commission",
+                 "review", "consultations", "bilateral", "strategic", "security", "trade", "economic", "foreign", "office",
+                 "consultative", "mechanism", "steering", "expert", "experts", "level", "plenary", "inter", "governmental",
+                 "committee", "senior", "officials", "official", "meeting", "council", "ministers", "minister", "working", "group",
                  "conference", "summit", "forum", "of", "the", "and", "edition", "annual", "joint", "session", "level", "high",
                  "national", "international", "regional", "for", "on", "in", "st", "nd", "rd", "th", "global", "world"}
 
@@ -1128,10 +1209,15 @@ def r_sports_medal(it, bank):
         person = best_person(m.group("p")) or ""
         if not is_person(person) or not no_list_around(s, m.start("p"), m.end("p")):
             continue
-        if re.search(r"\b(?:team|pair|duo|trio|doubles|relay|mixed)\b", m.group("ev"), re.I):
+        if re.search(r"\b(?:team|pair|duo|trio|doubles|relay|mixed|squad|fours?|quadruple)\b", m.group("ev"), re.I):
             continue  # several winners: more than one right answer
         ch = re.sub(r"^the\s+", "", m.group("ch")).strip()
         ev = m.group("ev").strip()
+        # the event must be one exact event ('women's 53kg', 'men's long jump'), not just a sport:
+        # 'silver in weightlifting at CWG' has several right answers.
+        ev_core = re.sub(rf"\b(?:men(?:’s|'s)?|women(?:’s|'s)?|boys(?:’)?|girls(?:’)?|event|category|final|competition|{SPORTS})\b", "", ev, flags=re.I)
+        if not (re.search(r"\d", ev) or len(ev_core.split()) >= 1 and re.search(r"[a-z]{4,}", ev_core, re.I)):
+            continue
         w2 = whole(it, 2)
         sp = re.search(SPORTS, w2, re.I)
         when = "" if re.search(r"\d{4}", ch) else f" ({month_en(it['date'])})"
@@ -1141,7 +1227,8 @@ def r_sports_medal(it, bank):
                      fact=fact_for(it, s, person.split()[-1]),
                      stem_en=f"Who won the {med} medal in {ev}{sport} at the {ch}{when}?",
                      stem_hi=f"{ch}{when.replace(month_en(it['date']), month_hi(it['date']))} में {ev}{sport} स्पर्धा में {SPORTS_HI[med]} पदक किसने जीता?",
-                     ans_en=person, person=dict(role="sport", sport=sport_of(w2), gender=gender_of(ev) or gender_of(s), text=whole(it, 8)))]
+                     ans_en=person, person=dict(role="sport", sport=sport_of(w2), gender=gender_of(ev) or gender_of(whole(it, 8)),
+                                                text=whole(it, 8)))]
     return []
 
 
@@ -1179,19 +1266,24 @@ def r_sports_title(it, bank):
 
 @rule
 def r_sports_venue(it, bank):
-    """'... at the World Shooting Championships in Doha, Qatar' -> the championship was held in which country/city."""
-    if not re.search(r"\b(?:gold|silver|bronze|medal|title|champion\w*|final|wins|won)\b", clean(it.get("title_en", "")), re.I):
+    """'... at the World Shooting Championships in Doha, Qatar' -> the championship was held in which country."""
+    title = clean(it.get("title_en", ""))
+    if not re.search(r"\b(?:gold|silver|bronze|medals?|title|wins?|won|clinch\w*|bags?|bagged|podium)\b", title, re.I):
         return []
     for s in sents(it, 2):
+        if re.search(r"\b(?:qualif\w*|next year|will|upcoming|scheduled|to be held|ahead of|selected|preparation|bid)\b", s, re.I):
+            continue
         m = re.search(rf"\bat\s+{CHAMP}\s+(?:\d{{4}}\s+)?(?:held\s+)?in\s+(?P<city>[A-Z][\w-]+(?:\s+[A-Z][\w-]+)?)(?:,\s*(?P<c>[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?))?", s)
         if not m:
             continue
         ch = re.sub(r"^the\s+", "", m.group("ch")).strip()
-        if len(ch.split()) < 2 or re.fullmatch(r"(?:\d{4}\s+)?(?:World|Asian|National)\s+(?:Championships?|Cup|Games)", ch) is None and \
-                not re.search(r"\b(?:World|Asian|Commonwealth|Olympic|Youth|Junior|Para|Grand Prix|Open|Masters|Cup|Championships?)\b", ch):
+        if len(ch.split()) < 2 or not re.search(r"\b(?:World|Asian|Commonwealth|Olympic|Youth|Junior|Para|Grand Prix|Open|Masters|Cup|Championships?|Games)\b", ch):
             continue
+        core = [w for w in re.findall(r"[A-Za-z]{3,}", ch) if w.lower() not in ("the", "championship", "championships", "cup", "games", "open", "world")]
+        if core and not all(w.lower() in title.lower() for w in core[:2]):
+            continue      # the headline must be about this championship
         kc, city, city_hi = canon_place(m.group("city"))
-        country = None
+        country = c_hi = None
         if m.group("c"):
             k2, country, c_hi = canon_place(m.group("c"))
             if k2 != "country":
@@ -1200,13 +1292,15 @@ def r_sports_venue(it, bank):
             country, c_hi = city, city_hi
         if not country or country == "India":
             continue
+        sp = re.search(SPORTS, title + " " + s, re.I)
+        sport = f" ({sp.group(0).lower()})" if sp and sp.group(0).lower() not in ch.lower() else ""
         y = "" if re.search(r"\d{4}", ch) else f" ({month_en(it['date'])})"
         d = geo_distractors("country", country, it["sid"] + "sv", whole(it, 4))
         if not d:
             return []
         return [dict(rule="sports_venue", shape="sports", type="country", key="venue " + ch, fact=fact_for(it, s, ch.split()[-1]),
-                     stem_en=f"The {ch}{y} was held in which country?",
-                     stem_hi=f"{ch}{y.replace(month_en(it['date']), month_hi(it['date']))} किस देश में आयोजित हुई?",
+                     stem_en=f"The {ch}{sport}{y} was held in which country?",
+                     stem_hi=f"{ch}{sport}{y.replace(month_en(it['date']), month_hi(it['date']))} किस देश में आयोजित हुई?",
                      ans_en=country, ans_hi=COUNTRIES.get(country), opts_en=d, opts_hi=[COUNTRIES.get(x) for x in d])]
     return []
 
@@ -1230,7 +1324,7 @@ def r_book_author(it, bank):
             return [dict(rule="book_author", shape="book", type="person", key=b, fact=fact_for(it, s, b[:15]),
                          stem_en=f"Who is the author of the book '{b}', released in {month_en(it['date'])}?",
                          stem_hi=f"{month_hi(it['date'])} में विमोचित पुस्तक '{b}' के लेखक कौन हैं?",
-                         ans_en=person, person=dict(role="author", text=whole(it, 8)))]
+                         ans_en=person, person=dict(role="lit", text=whole(it, 8)))]
     return []
 
 
@@ -1546,6 +1640,9 @@ def r_cabinet_outlay(it, bank):
             continue
         if len(name) < 8 or len(name) > 120 or re.search(r"\b(?:and|&)\b.*\b(?:and|&)\b", name):
             continue
+        if re.match(r"(?:Cabinet|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Several|Multiple|\d+)\b", name, re.I) or \
+                re.search(r"\bprojects\b", name, re.I):
+            continue    # 'Four railway multitracking projects': no single named decision
         raw, unit = m.group("v"), m.group("u")
         d = amount_distractors(raw, it["sid"] + "co")
         if not d:
@@ -1581,7 +1678,7 @@ def r_leader_country(it, bank):
                 if d:
                     disp, role = display_person(person), m.group("role")
                     v = "was sworn in as" if "sworn" in m.group("v") or "oath" in m.group("v") else "was elected"
-                    return [dict(rule="leader_elected", shape="leader", type="country", key=disp,
+                    return [dict(rule="leader_elected", shape="leader", type="country", key=f"{role} of {country} {it['date'][:7]}",
                                  fact=fact_for(it, s, person.split()[-1]),
                                  stem_en=f"{disp} {v} {role} of which country in {month_en(it['date'])}?",
                                  stem_hi=(f"{month_hi(it['date'])} में {{hi:{disp}}} ने किस देश के {ROLE_HI[role]} के रूप में शपथ ली?"
@@ -1597,7 +1694,10 @@ def r_leader_country(it, bank):
             continue
         cname = m.group("c1") or m.group("c2")
         country = COUNTRY_NAMES.get((cname or "").lower())
-        person = best_person(m.group("p") or m.group("p2")) or ""
+        raw = re.sub(r"(?:’s|'s)$", "", strip_honorific(m.group("p") or m.group("p2")))
+        person = best_person(raw) or ""
+        if person != raw:
+            continue    # 'the King of Bhutan, Prime Minister Tshering Tobgay': the name belongs to another title
         role = m.group("role") or m.group("role2")
         if not country or country == "India" or not is_person(person) or country.lower() in person.lower():
             continue
@@ -1608,9 +1708,9 @@ def r_leader_country(it, bank):
         if not d:
             return []
         disp = display_person(person)
-        return [dict(rule="leader_country", shape="leader", type="country", key=disp, fact=fact_for(it, s, person.split()[-1]),
-                     stem_en=f"{disp}, who held talks with India in {month_en(it['date'])}, is the {role} of which country?",
-                     stem_hi=f"{month_hi(it['date'])} में भारत से वार्ता करने वाले {{hi:{disp}}} किस देश के {ROLE_HI[role]} हैं?",
+        return [dict(rule="leader_country", shape="leader", type="country", key=f"{role} of {country}", fact=fact_for(it, s, person.split()[-1]),
+                     stem_en=f"{disp}, who was in the news in {month_en(it['date'])}, is the {role} of which country?",
+                     stem_hi=f"{month_hi(it['date'])} में समाचारों में रहे {{hi:{disp}}} किस देश के {ROLE_HI[role]} हैं?",
                      ans_en=country, ans_hi=COUNTRIES.get(country), opts_en=d, opts_hi=[COUNTRIES[x] for x in d])]
     return []
 
@@ -1661,6 +1761,10 @@ def build_q(it, spec, bank):
         return None
     if any(len(k) > 3 and (" " + k + " ") in (" " + norm(stem_en) + " ") for k in keys):
         return None
+    if spec["type"] in ("country", "state", "ut", "icity", "fcity"):
+        low = norm(stem_en)
+        if any(len(w) > 3 and w in low for w in norm(spec["ans_en"]).split()) or spec["ans_en"] in foreign_countries(stem_en):
+            return None   # 'L70 guns for Lankan Air Force' gives away Sri Lanka
     if len(stem_en) > 260 or len(stem_hi) > 300:
         return None
     r = rng(it["sid"] + spec["rule"] + "order")
@@ -1849,14 +1953,23 @@ def cluster(items):
 # ------------------------------------------------------------------------------------------------
 # De-duplication keys (the same fact is asked once, whatever the spelling)
 # ------------------------------------------------------------------------------------------------
+KEY_STOP = {"the", "of", "and", "in", "for", "to", "at", "new", "next", "india", "indian", "india’s", "s", "union", "government"}
+
+
 def q_keys(shape, ans, key, rule_id, date):
     key = re.sub(r"\([^)]*\)|['‘’“”\"]", " ", key or "")
-    k = norm(key)
+    k = " ".join(w for w in norm(key).split() if w not in KEY_STOP and not re.fullmatch(r"\d+(?:st|nd|rd|th)|20\d\d", w))
     ks = [("k", rule_id, norm(ans), k[:40])]
     if rule_id in ("day_theme", "day_date"):
         ks.append(("d", rule_id, day_key(key), date[:4]))
     if rule_id == "day_theme":
         ks.append(("t", norm(ans)[:40]))
+    if rule_id == "cabinet_outlay":
+        ks.append(("o", norm(ans), date[:7]))
+    if rule_id in ("site_state", "gi_tag_state"):
+        ks.append(("g", rule_id, norm(ans), date[:7]))
+    if rule_id in ("sports_medal", "sports_title"):
+        ks.append(("m", (norm(ans).split() or [""])[-1], " ".join(k.split()[:3])))
     if rule_id in ("exercise_partner", "event_host", "rank_index", "report_org", "cabinet_outlay", "gi_tag_state", "site_state",
                    "sports_venue", "repo_rate", "cpi_inflation", "gdp_growth"):
         ks.append(("e", rule_id, k[:30], date[:7] if rule_id in ("exercise_partner", "event_host") else ""))
@@ -1961,19 +2074,25 @@ TITLE_NAME = re.compile(r"\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,}){1,2}\b")
 
 
 def pair_air_hindi(air_en, air_hi):
+    from ca_translit import skel_dev, skel_latin
     by_day = {}
     for h in air_hi:
-        by_day.setdefault(h["date"], []).append((S.anchors(h["title_hi"] + " " + h["lead_hi"]), h))
+        ht = h["title_hi"] + " " + h["lead_hi"]
+        sk = {skel_dev(w) for w in re.findall(r"[ऀ-ॿ]+", ht)}
+        by_day.setdefault(h["date"], []).append((S.anchors(ht), sk, ht, h))
     for e in air_en:
         ae = S.anchors(e["title_en"] + " " + e["lead_en"])
         names = [n for n in TITLE_NAME.findall(e["title_en"]) if not canon_place(n)[0]][:3]
+        nsk = [[skel_latin(w) for w in n.split()] for n in names]
         best, score = None, 0
         for dd in (e["date"], (dt.date.fromisoformat(e["date"]) + dt.timedelta(days=1)).isoformat()):
-            for ah, h in by_day.get(dd, []):
-                ht = h["title_hi"] + " " + h["lead_hi"]
-                s = len(ae & ah) + sum(2 for n in names if hindi_name(n, ht))
-                if s > score:
-                    best, score = h, s
+            for ah, sk, ht, h in by_day.get(dd, []):
+                sc = len(ae & ah)
+                for n, ks in zip(names, nsk):
+                    if any(len(k) >= 3 and k in sk for k in ks) and hindi_name(n, ht):
+                        sc += 2
+                if sc > score:
+                    best, score = h, sc
         if best and score >= 2 and (not ae or score / (len(ae) + 2 * len(names)) >= 0.5):
             e["fact_hi"] = first_sentence(best["lead_hi"] or best["title_hi"])
             e["title_hi"] = best["title_hi"]
