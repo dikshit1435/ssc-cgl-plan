@@ -136,7 +136,10 @@ Battalion Regiment Division Squad Corps Command Begins Commences Concludes Start
 Launches Launched Signs Signed Wins Won Visit Visits Meets Holds Hosts Calls Says Opens New Next Interim Acting
 Medal Gold Silver Bronze Medals Territory Sangh Samiti Sabha Nigam Mandal Parishad Vibhag Abhiyan Survey
 Men Women Mens Womens Junior Youth Boys Girls Under Edition Phase Session Meeting Forum Mission Party Bureau
-Directorate Laboratory Laboratories Embassy Consulate Secretariat Cabinet Delegation Media Studio Studios Films""".split())
+Directorate Laboratory Laboratories Embassy Consulate Secretariat Cabinet Delegation Media Studio Studios Films
+Adviser Advisor Security Deputy Commissioner Director Chairman Chairperson Governor Ambassador Speaker Judge Officer Envoy
+Mayor Leader Coach Skipper Captain Spokesperson Commander Chancellor Registrar Controller Auditor Inspector Superintendent
+Diplomat Seasoned Veteran Senior Then Late Outgoing Incumbent Designate Elect Community Tribe Caste Recently""".split())
 
 
 def strip_honorific(p):
@@ -309,10 +312,23 @@ def award_field(award, text=""):
     return "award"
 
 
-def sport_of(t):
-    for sp, rx in SPORT_WORDS.items():
-        if re.search(rf"\b(?:{rx})", t or "", re.I):
-            return sp
+OTHER_SPORTS = re.compile(r"\b(Skating|Fencing|Judo|Cycling|Rowing|Swimming|Gymnastics|Kabaddi|Hockey|Taekwondo|Karate|Wushu|"
+                          r"Sailing|Yogasana|Kurash|Canoe|Kayak|Equestrian|Triathlon|Bridge|Sepaktakraw|Kho[- ]Kho)\b", re.I)
+
+
+def sport_of(*texts):
+    """The sport named first in the first text that names one (the medal sentence before the whole story)."""
+    for t in texts:
+        hits = []
+        m = OTHER_SPORTS.search(t or "")
+        if m:
+            hits.append((m.start(), m.group(1).lower()))   # a sport without a people list: no question rather than wrong-sport options
+        for sp, rx in SPORT_WORDS.items():
+            m = re.search(rf"\b(?:{rx})", t or "", re.I)
+            if m:
+                hits.append((m.start(), sp))
+        if hits:
+            return min(hits)[1]
     return None
 
 
@@ -354,6 +370,8 @@ class Bank:
         if not is_person(raw) or len(disp) > 40 or disp in HISTORIC_PERSONS or role not in self.persons:
             return
         role = self.role_of(raw) or role
+        if any(disp in self.persons[r] for r in self.persons if r != role):
+            return     # first (curated / verified) kind wins: Magnus Carlsen stays a chess player
         info = self.persons[role].setdefault(disp, {})
         if sport and not info.get("sport"):
             info["sport"] = sport
@@ -552,7 +570,7 @@ def amount_distractors(raw, seed):
 # Sentences of an item and small text guards
 # ------------------------------------------------------------------------------------------------
 # Sentences that recall older events ("Earlier this year, X was appointed ...") are never used for questions.
-RETRO = re.compile(r"\b(?:[Ee]arlier this (?:year|month)|[Ll]ast (?:year|month)|[Pp]reviously|[Ii]n the past|had (?:been|won|received|served)|"
+RETRO = re.compile(r"\b(?:then (?:[A-Z][a-z]+ )?(?:Prime Minister|President|Chief|Minister|Governor)|[Ee]arlier this (?:year|month)|[Ll]ast (?:year|month)|[Pp]reviously|[Ii]n the past|had (?:been|won|received|served)|"
                    r"[Ii]n (?:the )?(?:19|20)\d\d,|[Ss]ince (?:19|20)\d\d|[Ww]as earlier)\b")
 
 
@@ -562,7 +580,20 @@ def sents(it, body=4):
         title = clean(it.get("title_en", ""))
         lead = split_sents(it.get("lead_en", ""))
         rest = split_sents(it.get("body_en", ""))
-        keep = lambda x: not RETRO.search(x)
+        y0 = int(it.get("date", "2000")[:4])
+        m0 = int(it.get("date", "2000-01")[5:7]) - 1
+        mon = "|".join(MONTHS_EN) + "|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec"
+
+        def other_month(x):
+            """A sentence dated in another month ('held in New Delhi on January 27') is about older news."""
+            for mm in re.finditer(rf"\b(?:on|in|from|during|since)\s+(?:\d{{1,2}}(?:st|nd|rd|th)?\s+)?({mon})\.?(?:\s+\d{{1,2}}(?:st|nd|rd|th)?)?(?:,?\s+(20\d\d))?\b", x):
+                k = next(i for i, n in enumerate(MONTHS_EN) if n.lower().startswith(mm.group(1).lower()[:3]))
+                yr = int(mm.group(2)) if mm.group(2) else y0
+                if (yr - y0) * 12 + (k - m0) < -1:
+                    return True
+            return False
+        keep = lambda x: not RETRO.search(x) and not other_month(x) and \
+            not any(int(y) < y0 for y in re.findall(rf"\b[Ii]n (?:early |late |mid-)?(?:(?:{mon})\.?\s+)?((?:19|20)\d\d)\b", x))
         lead, rest = [x for x in lead if keep(x)], [x for x in rest if keep(x)]
         it["_sents"] = ([title] if title else []) + lead + rest
         it["_nlead"] = 1 + len(lead)
@@ -606,6 +637,8 @@ def quoted(s, start):
         if close in "’'" and j + 1 < len(s) and s[j + 1].isalpha():
             i = j + 1
             continue
+        if re.match(r"\s*-?\s*(?:based|led|backed|enabled|powered|driven|linked|style)\b", s[j + 1:j + 12]):
+            return None     # "the 'White Rabbit Technology'-based network": the quote is only part of the name
         return s[m.end():j].strip()
 
 
@@ -733,7 +766,7 @@ PLURAL_POSTS = re.compile(r"\b(?:Governors|Judges|Chief Justices|Ambassadors|Sec
 @rule
 def r_appointment(it, bank):
     verbs = (r"(?:has\s+been\s+|was\s+|is\s+|have\s+been\s+|were\s+|been\s+)(?P<v>appointed|named|designated|sworn in|elected|"
-             r"re-?appointed|re-?elected|nominated|selected)(?:\s+unopposed)?(?:\s+as|\s+to the post of|\s+to)?")
+             r"re-?appointed|re-?elected|nominated|selected)(?:\s+unopposed)?(?:\s+(?:on\s+\w+day|today|yesterday))?(?:\s+as|\s+to the post of|\s+to)?")
     title_verbs = r"(?P<v>[Aa]ppointed|[Nn]amed|[Ss]worn [Ii]n|[Ee]lected|[Rr]e-?appointed|[Rr]e-?elected)(?:\s+[Aa]s|\s+[Tt]o)?"
     charge = (r"(?P<v>takes|took|assumes|assumed|has assumed|has taken|took over|takes over|assumes office|assumed office|"
               r"takes oath|took oath|has taken oath)(?: over)?(?: the)?(?: charge| office| appointment)? (?:as|of)")
@@ -749,7 +782,7 @@ def r_appointment(it, bank):
                 rf"\b(?:has|have|had)\s+(?:today\s+)?(?P<v>appointed|named|elected)\s+(?:(?:senior\s+|retired\s+)?(?:{DESC}|IAS|IPS|IFS|\d{{4}}-[Bb]atch)\s+)*(?:officer\s+)?(?P<p>{NAME}){medals}(?:,[^,;]{{3,90}}?)?,?\s+as\s+{post}",
                 rf"\b(?P<v>[Aa]ppoints|[Nn]ames|[Ee]lects)\s+(?:(?:[Ss]enior\s+|[Rr]etired\s+)?(?:{DESC}|IAS|IPS|IFS|\d{{4}}-[Bb]atch|[Ee]conomist)\s+)*(?:[Oo]fficer\s+)?(?P<p>{NAME}){medals},?\s+as\s+{post}"]
         if is_title:
-            pats.append(rf"^(?P<p>{NAME})\s+{title_verbs}\s+{post}")
+            pats.append(rf"^(?:(?:[A-Z]{{2,6}}|Deputy|Senior|Veteran|Former|{DESC})\s+)*(?P<p>{NAME})\s+{title_verbs}\s+{post}")
         for p in pats:
             for m in re.finditer(p, s):
                 person = best_person(m.group("p")) or ""
@@ -1025,14 +1058,15 @@ def r_report_org(it, bank):
                 continue
             if re.search(ORG_RX, rp):
                 continue          # org name inside the report name gives the answer away
+            rp_core = re.sub(r"\s+20\d\d(?:-\d\d)?$", "", rp)
             intl = org not in ("NITI Aayog", "Reserve Bank of India")
             pool = [o for o in REPORT_ORGS if (o not in ("NITI Aayog", "Reserve Bank of India")) == intl]
             d = pick(pool, org, it["sid"] + "ro", whole(it, 3))
             if not d:
                 return []
             return [dict(rule="report_org", shape="report", type="org", key=rp, fact=fact_for(it, s, rp.split()[0]),
-                         stem_en=f"Which organisation released the '{rp}' ({month_en(it['date'])})?",
-                         stem_hi=f"'{rp}' ({month_hi(it['date'])}) किस संगठन ने जारी की?",
+                         stem_en=f"Which organisation releases the '{rp_core}'?",
+                         stem_hi=f"'{rp_core}' किस संगठन द्वारा जारी की जाती है?",
                          ans_en=org, ans_hi=REPORT_ORGS[org], opts_en=d, opts_hi=[REPORT_ORGS[x] for x in d])]
     return []
 
@@ -1100,6 +1134,10 @@ def r_scheme_ministry(it, bank):
     if any(key not in x for x in mins) or re.search(r"\b(?:State Government|Government of [A-Z]|[A-Z][a-z]+ Government|"
                                                      r"[A-Z][a-z]+ government)\b", lead):
         return []
+    lm = re.search(r"\b[Ll]aunch(?:es|ed)?\b|\b[Uu]nveil(?:s|ed)\b|\b[Ii]naugurat(?:es|ed)\b|\b[Rr]oll(?:s|ed) out\b", lead)
+    before = lead[max(0, lm.start() - 260):lm.start()] if lm else ""
+    if not lm or not (re.search(rf"\b{re.escape(key)}", before, re.I) and re.search(r"\b(?:Ministry|Minister|Department|Secretary)\b", before)):
+        return []      # launched by an attached body (TRAI, NHAI, NCB ...) or not said who launched it
     for x in re.findall(r"Minister (?:of|for) (?:State (?:\(Independent Charge\) )?(?:of|for) )?([A-Z][\w&,]*)", lead):
         if x.lower().strip(",&") not in mini.lower():
             return []  # another Union Minister present: joint launch
@@ -1231,7 +1269,7 @@ def r_sports_medal(it, bank):
                      fact=fact_for(it, s, person.split()[-1]),
                      stem_en=f"Who won the {med} medal in {ev}{sport} at the {ch}{when}?",
                      stem_hi=f"{ch}{when.replace(month_en(it['date']), month_hi(it['date']))} में {ev}{sport} स्पर्धा में {SPORTS_HI[med]} पदक किसने जीता?",
-                     ans_en=person, person=dict(role="sport", sport=sport_of(w2), gender=gender_of(ev) or gender_of(whole(it, 8)),
+                     ans_en=person, person=dict(role="sport", sport=sport_of(s, w2), gender=gender_of(ev) or gender_of(whole(it, 8)),
                                                 text=whole(it, 8)))]
     return []
 
@@ -1381,6 +1419,8 @@ def r_mou_country(it, bank):
         kind, country, c_hi = canon_place(m.group("c"))
         if kind != "country" or country == "India" or [x for x in countries_in(s) if x != country]:
             continue
+        if re.match(r"[^,]{3,60},\s*[\w\s]{3,40}\band\b", m.group("a")):
+            continue    # 'projects in education, health and agriculture': cutting at the comma would misstate it
         area = re.split(r"\s+(?:between|during|in the presence|at|with|which|that|under|signed|and other|among others)\b|,", m.group("a"))[0].strip()
         area = re.sub(r"^(?:the\s+|cooperation\s+(?:in|on)\s+(?:the\s+)?(?:fields?\s+of\s+)?|(?:the\s+)?fields?\s+of\s+)", "", area)
         if len(area) < 5 or len(area.split()) > 10 or BAD_AREA.match(area) or \
@@ -1691,17 +1731,19 @@ def r_leader_country(it, bank):
     for s in ss[1:]:  # body only: Title Case headlines glue verbs onto names
         if not re.search(r"\b(?:visit|talks|call(?:s|ed)? on|meets|met|arrive[sd]?|summit|bilateral|telephone|conversation)\b", s, re.I):
             continue
-        m = re.search(rf"(?<!Deputy )(?<!Vice )(?<!Former )(?<!former )(?<!Acting )(?<!deputy )(?:(?P<c1>[A-Z][a-z]+(?: [A-Z][a-z]+)?)(?:’s|'s)?\s+{LEADER}\s+(?P<p>{NAME})|{LEADER.replace('role', 'role2')}\s+of\s+(?:the\s+)?(?P<c2>[A-Z][a-z]+(?: [A-Z][a-z]+)?),?\s+(?P<p2>{NAME}))", s)
+        m = re.search(rf"(?<!Deputy )(?<!Vice )(?<!Former )(?<!former )(?<!Acting )(?<!deputy )(?<!then )(?<!Then )(?<!late )(?<!ex-)(?:(?P<c1>[A-Z][a-z]+(?: [A-Z][a-z]+)?)(?:’s|'s)?\s+{LEADER}\s+(?P<p>{NAME})|{LEADER.replace('role', 'role2')}\s+of\s+(?:the\s+)?(?P<c2>[A-Z][a-z]+(?: [A-Z][a-z]+)?),?\s+(?P<p2>{NAME}))", s)
         if not m:
             continue
-        if re.search(r"\b(?:Deputy|Vice|Former|former|Acting|ex-|First)\s*(?:[A-Z][a-z]+\s+){0,3}$", s[:m.start("role") if m.group("role") else m.start("role2")]):
+        if re.search(r"\b(?:Deputy|Vice|Former|former|Acting|ex-|First|then|Then|late|Late|outgoing|Outgoing|erstwhile)\s*(?:[A-Z][a-z]+\s+){0,3}$", s[:m.start("role") if m.group("role") else m.start("role2")]):
             continue
         cname = m.group("c1") or m.group("c2")
         country = COUNTRY_NAMES.get((cname or "").lower())
         raw = re.sub(r"(?:’s|'s)$", "", strip_honorific(m.group("p") or m.group("p2")))
         person = best_person(raw) or ""
-        if person != raw:
+        if person != raw or display_person(person) in HISTORIC_PERSONS:
             continue    # 'the King of Bhutan, Prime Minister Tshering Tobgay': the name belongs to another title
+        if m.group("c1") and re.search(r"\b(?:to|in|from|with|and|of|for|at|on)\s*$", s[:m.start("c1")]):
+            continue    # 'Visit to Canada Prime Minister Narendra Modi': a headline glued to the next sentence
         role = m.group("role") or m.group("role2")
         if not country or country == "India" or not is_person(person) or country.lower() in person.lower():
             continue
