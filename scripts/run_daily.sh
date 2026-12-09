@@ -7,4 +7,7 @@ cd "$(dirname "$0")/.."
 
 python3 scripts/fetch_news.py data/news.json || echo "fetch_news failed; the quiz continues without news.json"
 
-python3 scripts/make_ca_quiz.py --news data/news.json --out data/ca_auto.json --content content --days 3
+python3 scripts/make_ca_quiz.py --news data/news.json --out data/ca_auto.json --content content --days 3 2>&1 | tee /tmp/ca_quiz.log
+
+# Source health for the admin panel (which sources worked today, which were blocked).
+python3 scripts/source_health.py --quiz-log /tmp/ca_quiz.log --out data/source_status.json || echo "source check failed"

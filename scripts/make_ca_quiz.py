@@ -275,7 +275,7 @@ def post_field(post, sent=""):
     if foreign_countries(p) and not re.search(r"\bIndia", p) or re.search(r"\b(?:White House|UN|United Nations|IMF|World Bank|WHO|"
                                                                           r"UNESCO|NATO|ECOWAS|European|ASEAN|FATF|International|Interpol)\b", p):
         return "intl"
-    if re.search(r"\b(?:Ambassador|High Commissioner|Envoy|Consul|Permanent Representative)\b", p):
+    if re.search(r"\b(?:Ambassador|High Commissioner|Envoy|Consul|Permanent Representative|Foreign Secretary)\b", p):
         return "diplo"
     if re.search(r"\b(?:Chief Minister|CM|Speaker|Governor|Leader of (?:the )?Opposition|Minister|Mayor|Legislative|Assembly|"
                  r"Rajya Sabha|Lok Sabha|Vice[- ]President|President of India)\b", p) and not re.search(r"\b(?:RBI|Reserve Bank)\b", p):
@@ -322,7 +322,7 @@ def sport_of(*texts):
         hits = []
         m = OTHER_SPORTS.search(t or "")
         if m:
-            hits.append((m.start(), m.group(1).lower()))   # a sport without a people list: no question rather than wrong-sport options
+            return m.group(1).lower()    # a sport without a people list ('sprint at the World Skating Games'): no question
         for sp, rx in SPORT_WORDS.items():
             m = re.search(rf"\b(?:{rx})", t or "", re.I)
             if m:
@@ -747,7 +747,7 @@ def r_exercise_partner(it, bank):
     return []
 
 
-POST_WORDS = (r"(?:Commander-in-Chief|Chief Secretary|Chief|Chairman|Chairperson|Chair|Director|Governor|Secretary|Judge|Justice|Commissioner|President|"
+POST_WORDS = (r"(?:Commander-in-Chief|Secretary[- ]General|Chief Secretary|Chief|Chairman|Chairperson|Chair|Director|Governor|Secretary|Judge|Justice|Commissioner|President|"
               r"Vice[- ]President|Ambassador|High Commissioner|Head|CEO|Managing Director|Member|Controller|Auditor|"
               r"Advis[eo]r|Deputy|Comptroller|Solicitor|Attorney|Registrar|Ombudsman|Lokpal|Executive Director|"
               r"Vice[- ]Chancellor|Prime Minister|Speaker|Chancellor|Surveyor|Commandant|Director General|DG|DGP|"
@@ -793,7 +793,7 @@ def r_appointment(it, bank):
                 pst = re.sub(r"^(?:the\s+)?(?:new\s+|next\s+)?", "", pst, flags=re.I)
                 pst = re.sub(r"\s+(?:of|for|in|at|and|the|&)$", "", pst)
                 pst = re.sub(r"\s+\([A-Z]{2,}\)$", "", pst)
-                pst = re.split(r"\s+(?:amid|after|following|ahead|despite|replacing|succeeding|with|from|for a|till|until|in place of|at|w\.e\.f)\b", pst, flags=re.I)[0]
+                pst = re.split(r"\s+(?:amid|after|following|ahead|despite|replacing|succeeding|with|from|for a|for (?:the )?(?:second|third|fourth|another|\w+ consecutive|\w+-year)|till|until|in place of|at|w\.e\.f)\b", pst, flags=re.I)[0]
                 if not is_person(person) or len(pst) < 5 or len(pst) > 110:
                     continue
                 if re.search(r"\b(?:Department|Ministry|Division|Wing|Cell)$", pst) or \
@@ -817,6 +817,10 @@ def r_appointment(it, bank):
                     st_en, st_hi = f"Who took charge as {the}{pst} in {mo}?", f"{mh} में किसने {pst} का पदभार ग्रहण किया?"
                 elif "sworn" in v:
                     st_en, st_hi = f"Who was sworn in as {the}{pst} in {mo}?", f"{mh} में {pst} के रूप में किसने शपथ ली?"
+                elif re.match(r"re-?elect", v):
+                    st_en, st_hi = f"Who was re-elected as {the}{pst} in {mo}?", f"{mh} में किसे पुनः {pst} चुना गया?"
+                elif re.match(r"re-?appoint", v):
+                    st_en, st_hi = f"Who was re-appointed as {the}{pst} in {mo}?", f"{mh} में किसे पुनः {pst} नियुक्त किया गया?"
                 elif "elect" in v:
                     st_en, st_hi = f"Who was elected as {the}{pst} in {mo}?", f"{mh} में किसे {pst} चुना गया?"
                 else:
@@ -855,7 +859,7 @@ def r_award_winner(it, bank):
         for p in pats:
             for m in re.finditer(p, s):
                 person = best_person(m.group("p")) or ""
-                aw = re.sub(r"^the\s+", "", m.group("aw").strip(" ,.")).strip()
+                aw = re.sub(r"^the\s+", "", m.group("aw").strip(" ,."), flags=re.I).strip()
                 aw = re.sub(r"\bNoble (Prize|Peace)", r"Nobel \1", aw)
                 aw = re.sub(r"\bin ([a-z])", lambda x: "in " + x.group(1).upper(), aw)
                 if not is_person(person) or AMBIGUOUS_AWARD.match(aw) or MULTI_AWARD.search(aw):
@@ -864,6 +868,10 @@ def r_award_winner(it, bank):
                     continue
                 if not no_list_around(s, m.start("p"), m.end("p")):
                     continue
+                if re.search(r"\b(?:directed|produced|written|authored|made)\s+by\b[^.]{0,40}$", s[:m.start("p")]) or \
+                        re.match(r"\s*\([A-Z]", s[m.end("p"):]) or \
+                        re.search(r"\b(?:film|movie|documentary|book|novel|album|series|play)\s*[‘'\"“]?$", s[:m.start("p")], re.I):
+                    continue    # the prize went to a film or book ('Angh, directed by Theja Rio, has won'): its maker is not the winner
                 role = award_field(aw, whole(it, 2))
                 return [dict(rule="award_winner", shape="award", type="person", key=aw, fact=fact_for(it, s, person.split()[-1]),
                              stem_en=f"Who among the following received the {aw} in {month_en(it['date'])}?",
