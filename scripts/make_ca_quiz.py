@@ -713,13 +713,13 @@ def r_exercise_partner(it, bank):
     return []
 
 
-POST_WORDS = (r"(?:Chief|Chairman|Chairperson|Chair|Director|Governor|Secretary|Judge|Justice|Commissioner|President|"
+POST_WORDS = (r"(?:Commander-in-Chief|Chief Secretary|Chief|Chairman|Chairperson|Chair|Director|Governor|Secretary|Judge|Justice|Commissioner|President|"
               r"Vice[- ]President|Ambassador|High Commissioner|Head|CEO|Managing Director|Member|Controller|Auditor|"
               r"Advis[eo]r|Deputy|Comptroller|Solicitor|Attorney|Registrar|Ombudsman|Lokpal|Executive Director|"
               r"Vice[- ]Chancellor|Prime Minister|Speaker|Chancellor|Surveyor|Commandant|Director General|DG|DGP|"
               r"Chief Minister|Lt\.? Governor|Lieutenant Governor|Secretary[- ]General|Envoy|Consul General|Editor|"
               r"Leader of (?:the )?Opposition|Inspector General|Vice Chief|Chief of (?:the )?[A-Z][a-z]+ Staff|Principal Scientific Adviser|"
-              r"Chief Economic Adviser|Chief Election Commissioner|Election Commissioner|Chief Justice|Chief Economist)\b")
+              r"Chief Economic Adviser|Chief Election Commissioner|Election Commissioner|Chief Justice|Chief Economist|Minister)\b")
 GENERIC_POST = set("""new next first interim acting additional deputy vice general principal special senior executive the of
 for and in to at a an chief chairman chairperson chair director governor secretary judge justice commissioner president
 ambassador high head ceo managing member controller auditor adviser advisor comptroller solicitor attorney registrar
@@ -734,10 +734,10 @@ def r_appointment(it, bank):
     verbs = (r"(?:has\s+been\s+|was\s+|is\s+|have\s+been\s+|were\s+|been\s+)(?P<v>appointed|named|designated|sworn in|elected|"
              r"re-?appointed|re-?elected|nominated|selected)(?:\s+unopposed)?(?:\s+as|\s+to the post of|\s+to)?")
     title_verbs = r"(?P<v>[Aa]ppointed|[Nn]amed|[Ss]worn [Ii]n|[Ee]lected|[Rr]e-?appointed|[Rr]e-?elected)(?:\s+[Aa]s|\s+[Tt]o)?"
-    charge = (r"(?P<v>takes|took|assumes|assumed|has assumed|has taken|took over|takes over|assumes office|assumed office)"
-              r"(?: over)?(?: the)?(?: charge| office)? (?:as|of)")
+    charge = (r"(?P<v>takes|took|assumes|assumed|has assumed|has taken|took over|takes over|assumes office|assumed office|"
+              r"takes oath|took oath|has taken oath)(?: over)?(?: the)?(?: charge| office| appointment)? (?:as|of)")
     post = (r"(?P<post>(?:the\s+)?(?:new\s+|next\s+|first\s+|\d{1,3}(?:st|nd|rd|th)\s+)?(?:[A-Z][\w&’'()-]*\s+|of\s+|for\s+|the\s+|and\s+|in\s+){0,7}?"
-            + POST_WORDS + r"(?:\s+(?:of|for|to|in|at|and|the|&)?\s*(?:the\s+)?[A-Z][\w&’'()-]*){0,8}"
+            + POST_WORDS + r"(?:\s+(?:of|for|to|in|on|and|the|&)?\s*(?:the\s+)?[A-Z][\w&’'()-]*){0,8}"
             r"(?:,\s+(?:the\s+)?[A-Z][\w&’'()-]*(?:\s+(?:of|for|and|&|the)?\s*[A-Z(][\w&’'()-]*){0,7})?)")
     if PLURAL_POSTS.search(clean(it.get("title_en", ""))) or is_future(it):
         return []
@@ -745,7 +745,8 @@ def r_appointment(it, bank):
         is_title = idx == 0
         medals = r"(?:,?\s+(?:[A-Z]{2,5}(?:\*{1,2})?(?:\s*&\s*Bar)?,?\s*){1,6})?"
         pats = [rf"(?P<p>{NAME}){medals},?\s+(?:\([^)]*\),?\s+)?{verbs}\s+{post}", rf"(?P<p>{NAME}){medals},?\s+{charge}\s+{post}",
-                rf"\b(?:has|have|had)\s+(?:today\s+)?(?P<v>appointed|named|elected)\s+(?P<p>{NAME}){medals}(?:,[^,;]{{3,90}}?)?,?\s+as\s+{post}"]
+                rf"\b(?:has|have|had)\s+(?:today\s+)?(?P<v>appointed|named|elected)\s+(?:(?:senior\s+|retired\s+)?(?:{DESC}|IAS|IPS|IFS|\d{{4}}-[Bb]atch)\s+)*(?:officer\s+)?(?P<p>{NAME}){medals}(?:,[^,;]{{3,90}}?)?,?\s+as\s+{post}",
+                rf"\b(?P<v>[Aa]ppoints|[Nn]ames|[Ee]lects)\s+(?:(?:[Ss]enior\s+|[Rr]etired\s+)?(?:{DESC}|IAS|IPS|IFS|\d{{4}}-[Bb]atch|[Ee]conomist)\s+)*(?:[Oo]fficer\s+)?(?P<p>{NAME}){medals},?\s+as\s+{post}"]
         if is_title:
             pats.append(rf"^(?P<p>{NAME})\s+{title_verbs}\s+{post}")
         for p in pats:
@@ -758,7 +759,7 @@ def r_appointment(it, bank):
                 pst = re.sub(r"^(?:the\s+)?(?:new\s+|next\s+)?", "", pst, flags=re.I)
                 pst = re.sub(r"\s+(?:of|for|in|at|and|the|&)$", "", pst)
                 pst = re.sub(r"\s+\([A-Z]{2,}\)$", "", pst)
-                pst = re.split(r"\s+(?:Amid|After|Following|Ahead|Despite|Replacing|Succeeding|With|From|On|For a|Till|Until)\b", pst)[0]
+                pst = re.split(r"\s+(?:amid|after|following|ahead|despite|replacing|succeeding|with|from|on|for a|till|until|in place of|w\.e\.f)\b", pst, flags=re.I)[0]
                 if not is_person(person) or len(pst) < 5 or len(pst) > 110:
                     continue
                 if re.search(r"\b(?:Department|Ministry|Division|Wing|Cell)$", pst) or \
@@ -770,13 +771,15 @@ def r_appointment(it, bank):
                     continue  # a post without its organisation ("Chairman", "Vice Captain") is too vague
                 if not no_list_around(s, m.start("p"), m.end("p")):
                     continue
-                v = m.group("v").lower()
+                v = m.group("v").lower().replace("appoints", "appointed").replace("names", "named").replace("elects", "elected")
                 role = bank.role_of(person) or post_field(pst)
                 if role in ("admin", "pol", "corp") and foreign_countries(s) and not re.search(r"\bIndia", pst):
                     role = "intl"       # a post abroad: wrong options must be foreign people too
                 the = "" if re.search(r"’s|'s", pst.split()[0]) or re.match(r"\d", pst) else "the "
                 mo, mh = month_en(it["date"]), month_hi(it["date"])
-                if re.match(r"take|took|assume|has (?:assumed|taken)", v):
+                if "oath" in v:
+                    st_en, st_hi = f"Who took oath as {the}{pst} in {mo}?", f"{mh} में {pst} के रूप में किसने शपथ ली?"
+                elif re.match(r"take|took|assume|has (?:assumed|taken)", v):
                     st_en, st_hi = f"Who took charge as {the}{pst} in {mo}?", f"{mh} में किसने {pst} का पदभार ग्रहण किया?"
                 elif "sworn" in v:
                     st_en, st_hi = f"Who was sworn in as {the}{pst} in {mo}?", f"{mh} में {pst} के रूप में किसने शपथ ली?"
@@ -1864,11 +1867,35 @@ KEEP_ANYWAY = re.compile(r"\b(?:appointed|sworn in|takes charge|elected|passe[sd
                          r"commissioned|approves|ramsar|gi tag|heritage|theme)\b", re.I)
 
 
+SPORT_STRONG = re.compile(r"\b(?:gold|silver|bronze)(?: medal)?\b.*\b(?:wins?|won|clinch\w*|bags?|bagged|secures?|claims?)\b|"
+                          r"\b(?:wins?|won|clinch\w*|bags?|bagged|secures?|claims?|lifts?|retains?)\b.*\b(?:gold|silver|bronze|medals?|title|trophy|"
+                          r"crown|championship|cup)\b|\bmedal (?:tally|table)\b|\b(?:tops?|haul|tally)\b.*\bmedals?\b|\bmedals?\b.*\b(?:tops?|haul|tally)\b|"
+                          r"\bof the Year\b|\bPlayer of\b|\bgrandmaster\b|\bworld record\b|\bnational record\b|\bchampions?\b", re.I)
+SPORT_NOISE = re.compile(r"\b(?:semi-?finals?|quarter-?finals?|pre-quarter|enters?|reach(?:es)?|advances?|moves? into|draw|drawn|warm-up|preview|"
+                         r"squad|jerseys?|to face|to play|vs\.?|v/s|abandoned|rain|wickets?|innings|bowl(?:s|ed)? out|series lead|"
+                         r"prices?|smuggl\w*|bullion|jewell?ery|hallmark\w*)\b", re.I)
+INDIA_CTX = re.compile(r"\b(?:India|Indian|Indians|Bharat|PM Modi|" + STATES_RX + r")\b")
+WORLD_STRONG = re.compile(r"\b(?:elected|sworn|appointed|summit|award|prize|index|report|ranking|passes away|passed away|dies|died|"
+                          r"launch\w*|first|record|treaty|agreement|accord|declaration|chair|presidency|joins|member|Nobel|Booker|"
+                          r"Olympics?|World Cup|champion\w*|title)\b", re.I)
+
+
 def exam_category(it):
     """ca.json category for an exam-worthy item, else None."""
     title = clean(it.get("title_en", ""))
     if not title:
         return None
+    cat = _exam_category(it, title)
+    if cat == "sports" and (not SPORT_STRONG.search(title) or SPORT_NOISE.search(title) or
+                            not (INDIA_CTX.search(title) or re.search(r"\b(?:Olympics?|World Cup|World Championships?|Grand Slam|"
+                                                                      r"Wimbledon|Open)\b", title) and re.search(r"\b(?:wins?|won|title|champion\w*)\b", title, re.I))):
+        return None
+    if cat and not INDIA_CTX.search(title + " " + clean(it.get("lead_en", ""))[:200]) and not WORLD_STRONG.search(title):
+        return None        # foreign news without an exam angle
+    return cat
+
+
+def _exam_category(it, title):
     if SKIP_TITLE.search(title) and not KEEP_ANYWAY.search(title):
         return None
     if re.search(r"\b(?:Lok Sabha|Rajya Sabha)\b", title) and re.search(r"\b(?:reply|question|informs|informed)\b", title, re.I):

@@ -2,7 +2,7 @@
    Every Firebase call goes through here, so the pages never touch the SDK directly.
    ?mock=1 on localhost swaps in a fake user + in-memory Firestore (kept in localStorage) for testing. */
 const SDK = 'https://www.gstatic.com/firebasejs/13.4.0/';
-const CONFIG = {apiKey:"AIzaSyDwMxRElptoxg4WQev_G9EI8yH1trJBf-k",authDomain:(location.hostname==="dikshit1435.github.io"?"dikshit1435.github.io":"ssc-cgl-plan.firebaseapp.com"),projectId:"ssc-cgl-plan",storageBucket:"ssc-cgl-plan.firebasestorage.app",messagingSenderId:"289624383365",appId:"1:289624383365:web:be02fef14c8810f6202eec"};
+const CONFIG = {apiKey:"AIzaSyDwMxRElptoxg4WQev_G9EI8yH1trJBf-k",authDomain:"ssc-cgl-plan.firebaseapp.com",projectId:"ssc-cgl-plan",storageBucket:"ssc-cgl-plan.firebasestorage.app",messagingSenderId:"289624383365",appId:"1:289624383365:web:be02fef14c8810f6202eec"};
 const RECAPTCHA_KEY = '6LfcUUMuAAAAAILavBulyR9SyioOjfNhzae3QuMQ';
 export const ADMIN_EMAIL = 'dikshit.d.k.2002@gmail.com';
 /* First model answered in tests; the others are tried only if a model name is not found. */
