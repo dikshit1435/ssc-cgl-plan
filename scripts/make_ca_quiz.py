@@ -28,6 +28,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ca_lexicon import (PEOPLE_BY_FIELD, COUNTRIES, COUNTRY_ALIASES, DEMONYMS, EXERCISE_PARTNERS, FIXED_DAYS, FOREIGN_CITIES,  # noqa: E402
@@ -37,7 +38,7 @@ import ca_sources as S  # noqa: E402
 from ca_translit import hindi_name  # noqa: E402
 
 KEEP_MONTHS = 12
-MAX_FACTS_PER_DAY = 25
+MAX_FACTS_PER_DAY = 30
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 clean, split_sents, first_sentence = S.text, S.split_sents, S.first_sentence
 
@@ -759,7 +760,7 @@ def r_appointment(it, bank):
                 pst = re.sub(r"^(?:the\s+)?(?:new\s+|next\s+)?", "", pst, flags=re.I)
                 pst = re.sub(r"\s+(?:of|for|in|at|and|the|&)$", "", pst)
                 pst = re.sub(r"\s+\([A-Z]{2,}\)$", "", pst)
-                pst = re.split(r"\s+(?:amid|after|following|ahead|despite|replacing|succeeding|with|from|on|for a|till|until|in place of|w\.e\.f)\b", pst, flags=re.I)[0]
+                pst = re.split(r"\s+(?:amid|after|following|ahead|despite|replacing|succeeding|with|from|for a|till|until|in place of|at|w\.e\.f)\b", pst, flags=re.I)[0]
                 if not is_person(person) or len(pst) < 5 or len(pst) > 110:
                     continue
                 if re.search(r"\b(?:Department|Ministry|Division|Wing|Cell)$", pst) or \
@@ -1832,12 +1833,13 @@ TOPICS = [
     ("summits", r"summit|mou|memorandum of understanding|agreement|bilateral|g20|brics|sco|quad|asean|conference of parties|"
                 r"cop\d*|signed|signs|treaty|pact|state visit|plenary|chairship|presidency|elected to|joins|membership"),
     ("days", r"day 20\d\d|international day|world day|national day|diwas|divas|jayanti|observed|celebrates|"
+             r"(?:world|international|national)\s+[\w’' -]{2,30}\s+(?:week|month)|awareness week|week 20\d\d|saptah|pakhwada|"
              r"(?:world|international|national)\s+[\w’' -]{2,40}\s+day"),
     ("books", r"book|authored|author|released the book|novel|memoir|autobiography"),
     ("economy", r"rbi|reserve bank|gdp|inflation|repo rate|fiscal deficit|gst|budget|exports?|imports?|foreign exchange|forex|"
                 r"monetary policy|growth rate|fta|free trade|cepa|fdi|credit rating|unemployment|pmi|iip|tariff|"
                 r"cabinet approves|ccea|crore"),
-    ("schemes", r"scheme|yojana|yojna|mission|abhiyan|abhiyaan|programme launched|launch(?:es|ed)?|portal|pradhan mantri|"
+    ("schemes", r"bill|amendment|act,? 20\d\d|ordinance|passes|passed|scheme|yojana|yojna|mission|abhiyan|abhiyaan|programme launched|launch(?:es|ed)?|portal|pradhan mantri|"
                 r"initiative|cabinet approves|unveil\w*|policy"),
     ("states", r"ramsar|unesco|world heritage|gi tag|geographical indication|tiger reserve|biosphere|wetland|national park|"
                r"wildlife sanctuary|cyclone|landfall|literate|literacy|statehood|first state|first district|first ut|"
@@ -1864,7 +1866,8 @@ SKIP_TITLE = re.compile(
     r"live updates|highlights:|explained|explainer|opinion|editorial|weekly|roundup|top news|news bulletin)\b", re.I)
 KEEP_ANYWAY = re.compile(r"\b(?:appointed|sworn in|takes charge|elected|passe[sd] away|demise|wins?|won|gold|silver|bronze|"
                          r"award\w*|conferred|launch(?:es|ed)|signs?|signed|mou|exercise|ranked|index|record|first|"
-                         r"commissioned|approves|ramsar|gi tag|heritage|theme)\b", re.I)
+                         r"commissioned|approves|ramsar|gi tag|heritage|theme|achiev\w+|literacy|literate|declared|passes|passed|"
+                         r"bill|crown\w*|title)\b", re.I)
 
 
 SPORT_STRONG = re.compile(r"\b(?:gold|silver|bronze)(?: medal)?\b.*\b(?:wins?|won|clinch\w*|bags?|bagged|secures?|claims?)\b|"
@@ -1875,9 +1878,12 @@ SPORT_NOISE = re.compile(r"\b(?:semi-?finals?|quarter-?finals?|pre-quarter|enter
                          r"squad|jerseys?|to face|to play|vs\.?|v/s|abandoned|rain|wickets?|innings|bowl(?:s|ed)? out|series lead|"
                          r"prices?|smuggl\w*|bullion|jewell?ery|hallmark\w*)\b", re.I)
 INDIA_CTX = re.compile(r"\b(?:India|Indian|Indians|Bharat|PM Modi|" + STATES_RX + r")\b")
+MAJOR_EVENT = re.compile(r"\b(?:Olympics?|Paralympics?|World Cup|World Championships?|Grand Slam|Wimbledon|US Open|French Open|"
+                         r"Australian Open|Davis Cup|Formula One|F1|Grand Prix|Ballon d|FIFA|Asian Games|Commonwealth Games|"
+                         r"Tour de France|Miss Universe|Miss World|Champions League|Euro 20\d\d|Copa)\b")
 WORLD_STRONG = re.compile(r"\b(?:elected|sworn|appointed|summit|award|prize|index|report|ranking|passes away|passed away|dies|died|"
                           r"launch\w*|first|record|treaty|agreement|accord|declaration|chair|presidency|joins|member|Nobel|Booker|"
-                          r"Olympics?|World Cup|champion\w*|title)\b", re.I)
+                          r"Olympics?|World Cup|champion\w*|title|crown|clinch\w*|wins?|won)\b", re.I)
 
 
 def exam_category(it):
@@ -1886,11 +1892,10 @@ def exam_category(it):
     if not title:
         return None
     cat = _exam_category(it, title)
-    if cat == "sports" and (not SPORT_STRONG.search(title) or SPORT_NOISE.search(title) or
-                            not (INDIA_CTX.search(title) or re.search(r"\b(?:Olympics?|World Cup|World Championships?|Grand Slam|"
-                                                                      r"Wimbledon|Open)\b", title) and re.search(r"\b(?:wins?|won|title|champion\w*)\b", title, re.I))):
+    if cat == "sports" and (SPORT_NOISE.search(title) and not SPORT_STRONG.search(title) or
+                            not (INDIA_CTX.search(title) or MAJOR_EVENT.search(title))):
         return None
-    if cat and not INDIA_CTX.search(title + " " + clean(it.get("lead_en", ""))[:200]) and not WORLD_STRONG.search(title):
+    if cat and foreign_countries(title) and not INDIA_CTX.search(title) and not WORLD_STRONG.search(title):
         return None        # foreign news without an exam angle
     return cat
 
@@ -1898,7 +1903,8 @@ def exam_category(it):
 def _exam_category(it, title):
     if SKIP_TITLE.search(title) and not KEEP_ANYWAY.search(title):
         return None
-    if re.search(r"\b(?:Lok Sabha|Rajya Sabha)\b", title) and re.search(r"\b(?:reply|question|informs|informed)\b", title, re.I):
+    if re.search(r"\b(?:Lok Sabha|Rajya Sabha)\b", title) and re.search(r"\b(?:reply|question|informs|informed)\b", title, re.I) and \
+            not re.search(r"\bBill\b", title):
         return None
     lead = clean(it.get("lead_en", ""))[:300]
     hits_t = [c for c, rx in TOPIC_RX if rx.search(title)]
@@ -2034,13 +2040,14 @@ def generate(items, bank, seen_sids, seen_q, recent=None, max_facts=MAX_FACTS_PE
         for it in mem:
             seen_sids.add(it["sid"])
         cats = [it["cat"] for it in mem if it.get("cat")]
-        if not cats:
+        if not cats and all(SKIP_TITLE.search(clean(x.get("title_en", ""))) and not KEEP_ANYWAY.search(clean(x.get("title_en", "")))
+                            for x in mem):
             continue
         hi_all = " ".join(hindi_text(x) for x in mem)
         results = []
         for it in mem:
             it["_hi_all"] = hi_all
-            if it.get("cat") or len(cats) >= 1:
+            if True:   # a rule that fires is itself proof of an exam fact
                 specs = run_rules(it, bank)
                 if specs:
                     results.append((len(specs), it, specs))
@@ -2058,7 +2065,7 @@ def generate(items, bank, seen_sids, seen_q, recent=None, max_facts=MAX_FACTS_PE
                 if q:
                     seen_q.update(ks)
                     used.add(sp["rule"])
-                    q["cat"] = SHAPE_CAT.get(sp["shape"], cats[0])
+                    q["cat"] = SHAPE_CAT.get(sp["shape"], (cats or ["states"])[0])
                     q["also"] = [m["url_en"] for m in mem if m is not it and m.get("url_en")][:3]
                     out.append(q)
                     made += 1
@@ -2069,6 +2076,8 @@ def generate(items, bank, seen_sids, seen_q, recent=None, max_facts=MAX_FACTS_PE
         k = words_of(rep) | c["w"]
         if made or dup:
             recent.append((rep["date"], k))
+            continue
+        if not cats:
             continue
         if is_future(rep) and not re.search(r"\b(?:to host|to be held)\b", rep.get("title_en", ""), re.I):
             continue
@@ -2136,17 +2145,23 @@ def collect_live(news_path, days, seen_sids, use_pib=True, use_air=True, use_dd=
     items, log = [], {}
     span = [today - dt.timedelta(days=k) for k in range(days)]
     if use_pib:
-        ids = {}
+        ids, blocked = {}, False
         for d in span:
             try:
                 for prid, title, mini in S.pib_day_list(http, d):
                     ids.setdefault(prid, (title, mini, d.isoformat()))
+            except urllib.error.HTTPError as e:
+                print("PIB refused the request; PIB is skipped this run:", repr(e), file=sys.stderr)
+                blocked = True    # PIB said no: respect it, do not keep asking
+                break
             except Exception as e:
                 print("PIB list not reachable for", d, repr(e), file=sys.stderr)
         for prid, title, mini, d in S.news_json_ids(news_path):
             ids.setdefault(prid, (title, mini, d))
         n = 0
         for prid, (title, mini, d) in sorted(ids.items()):
+            if blocked:
+                break
             if "pib" + prid in seen_sids or (SKIP_TITLE.search(title) and not KEEP_ANYWAY.search(title)):
                 continue
             try:
@@ -2159,6 +2174,9 @@ def collect_live(news_path, days, seen_sids, use_pib=True, use_air=True, use_dd=
                         pass
                 items.append(it)
                 n += 1
+            except urllib.error.HTTPError as e:
+                print("PIB refused the request; PIB is skipped this run:", repr(e), file=sys.stderr)
+                blocked = True
             except Exception as e:
                 print("PIB page failed", prid, repr(e), file=sys.stderr)
         log["pib"] = n
