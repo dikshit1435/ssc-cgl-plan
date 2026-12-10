@@ -647,6 +647,9 @@ footer{font-size:12.5px;color:var(--soft)}
  .setc h3{display:flex;align-items:center;gap:10px;font-size:17px}
  .setc p{font-size:16px;margin-top:10px;line-height:1.5}
  .setc p.soft{font-size:14px}
+ .setrow{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+ .setrow .chev{margin-left:auto;font-size:24px;line-height:1;color:var(--soft)}
+ .backb{min-height:36px;padding:0 12px;margin-bottom:10px;font-size:14px}
  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;background:var(--pale);border-radius:14px;padding:4px}
  .seg button{all:unset;box-sizing:border-box;min-height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 16px Inter,'Noto Sans Devanagari',sans-serif;color:var(--soft);cursor:pointer;transition:background-color .2s,transform .12s}
  .seg button:active{transform:scale(.97)}
@@ -942,7 +945,7 @@ body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
 
 <script>
 {
-const APP_VER='20261210122849';
+const APP_VER='20261210123148';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1841,9 +1844,11 @@ const fillHome=h=>{const box=h.querySelector('.hcard'),src=document.querySelecto
 const homeDay=(d,dir)=>{if(d<0){if(selW===0)return;selW--;store.set('cgl_selw',selW);hDayW=selW;hDay=6}else if(d>6){if(selW===25)return;selW++;store.set('cgl_selw',selW);hDayW=selW;hDay=0}else hDay=d;hSlide=dir;viewPlan()};
 const utoast=()=>{let t=$('utoast');if(!t){t=document.createElement('button');t.type='button';t.id='utoast';document.body.appendChild(t);t.onclick=()=>{t.classList.remove('on');const og=openUpTo();trk('next_day_click',{g:og});if(og<182){selW=Math.floor(og/7);store.set('cgl_selw',selW);hDayW=selW;hDay=og%7;hSlide=1;if(mtab!=='home')showTab('home');viewPlan()}}}
  t.innerHTML=`${icTick}<span>${esc(UTMSG||L('dayUnl'))}</span><b>${L('nextDay')} ${chev(1)}</b>`;UTMSG=null;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),6000)};
-const setHTML=()=>`<div class="sh"><h1>${L('tSet')}</h1></div>${acctHTML()}${fullHTML()}${UPD?`<section class="setc updc"><h3>${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)}${L('updAvail')}</h3><button type="button" class="btn updb" data-upd>${L('updNow')}</button></section>`:''}<section class="setc"><h3>${svg('<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.6 3-3 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5"/>',20)}${L('langT')}</h3><div class="seg" role="group" aria-label="${L('langT')}"><button type="button" data-setlang="en" aria-pressed="${lang==='en'}" lang="en">English</button><button type="button" data-setlang="hi" aria-pressed="${lang==='hi'}" lang="hi">हिंदी</button></div></section>
+let SETV='main';
+const aboutHTML=()=>`<div class="sh"><button type="button" class="btn ghost backb" data-setback>← ${L('tSet')}</button><h1>${L('aboutApp')}</h1></div><section class="setc"><p><b>🔒 ${L('ruleT')}</b> ${L('ruleB')}</p><p>${L('aboutTxt')}</p><p class="soft">${L('foot')}</p></section>${fullHTML()}<section class="setc"><h3>🔓 ${L('unlT')}</h3>${unlockListHTML()}</section>`;
+const setHTML=()=>SETV==='about'?aboutHTML():`<div class="sh"><h1>${L('tSet')}</h1></div>${acctHTML()}${UPD?`<section class="setc updc"><h3>${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)}${L('updAvail')}</h3><button type="button" class="btn updb" data-upd>${L('updNow')}</button></section>`:''}<section class="setc"><h3>${svg('<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.6 3-3 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5"/>',20)}${L('langT')}</h3><div class="seg" role="group" aria-label="${L('langT')}"><button type="button" data-setlang="en" aria-pressed="${lang==='en'}" lang="en">English</button><button type="button" data-setlang="hi" aria-pressed="${lang==='hi'}" lang="hi">हिंदी</button></div></section>
  <section class="setc"><h3>${svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',20)}${L('themeT')}</h3><div class="seg" role="group" aria-label="${L('themeT')}"><button type="button" data-settheme="light" aria-pressed="${!document.body.classList.contains('dark')}">${svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',18)}${L('light')}</button><button type="button" data-settheme="dark" aria-pressed="${document.body.classList.contains('dark')}">${svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',18)}${L('dark')}</button></div></section>
- <section class="setc"><h3>${svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',20)}${L('aboutApp')}</h3><p><b>🔒 ${L('ruleT')}</b> ${L('ruleB')}</p><p>${L('aboutTxt')}</p><p style="margin-top:14px"><b>🔓 ${L('unlT')}</b></p>${unlockListHTML()}<p class="soft">${L('foot')}</p></section>
+ <button type="button" class="setc setrow" data-about><h3>${svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',20)}${L('aboutApp')}<span class="chev" aria-hidden="true">›</span></h3></button>
  <section class="setc"><h3>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',20)}${L('appVer')}</h3><div class="verrow"><span><b>${APP_VER==='__VER__'?'dev':esc(APP_VER)}</b>${UPD?'':`<small>${L('upToDate')}</small>`}</span><button type="button" class="btn ghost" data-upd>${L('refresh')}</button></div></section>`;
 const markAct=()=>{document.querySelectorAll('#mhome .act').forEach(x=>x.classList.remove('act'));if(!OPEN)return;const[w,d,x]=OPEN.split('-');
  const el=document.querySelector(x==='t'?`#mhome [data-dtest="${w}-${d}"]`:/^\d+$/.test(x)?`#mhome [data-open="${OPEN}"]`:`#mhome [data-xopen="${OPEN}"]`);if(el)(el.closest('.task')||el).classList.add('act')};
@@ -1860,12 +1865,12 @@ const screens=()=>{hdrUI();const want=onPlan()&&!!$('weekSec');const B=document.
  if(!h){h=document.createElement('div');h.id='mhome';h.className='mscr';$('app').after(h)}
  if(!st){st=document.createElement('div');st.id='mset';st.className='mscr';h.after(st)}
  B.classList.add('has-bn');['home','plan','set'].forEach(k=>B.classList.toggle('mt-'+k,k===mtab));
- const og2=openUpTo();if(lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);markAct();paneAuto();const sk=lang+document.body.className+UPD+FULL+(FREQ?FREQ.at:'')+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
+ const og2=openUpTo();if(lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);markAct();paneAuto();const sk=SETV+lang+document.body.className+UPD+FULL+(FREQ?FREQ.at:'')+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
  if(!n){n=document.createElement('nav');n.id='bnav';n.className='bn';document.body.appendChild(n);n.addEventListener('click',e=>{const b=e.target.closest('[data-tab2]');if(b)showTab(b.dataset.tab2)})}
  const nh=[['home',L('tHome')],['set',L('tSet')]].map(([k,t])=>`<button type="button" data-tab2="${k}" aria-current="${k===mtab?'page':'false'}"><span class="ic">${TIC[k]}${k==='set'&&UPD?'<i class="udot" aria-label="'+L('updAvail')+'"></i>':''}</span><span>${t}</span></button>`).join('');
  if(n._h!==nh){n._h=nh;n.innerHTML=nh;n.setAttribute('aria-label',L('tHome')+' / '+L('tSet'))}
  if(!homeShown&&READY){homeShown=true;const cw=curWeek();if(selW!==cw){selW=cw;store.set('cgl_selw',selW);hDayW=null;viewPlan()}}};
-const showTab=k=>{if(k===mtab){scrollTo({top:0,behavior:smooth()});return}trk('screen',{from:mtab,to:k});tabY[mtab]=scrollY;mtab=k;store.set('cgl_mtab',k);screens();
+const showTab=k=>{if(k!=='set')SETV='main';if(k===mtab){if(k==='set'&&SETV!=='main'){SETV='main';screens()}scrollTo({top:0,behavior:smooth()});return}trk('screen',{from:mtab,to:k});tabY[mtab]=scrollY;mtab=k;store.set('cgl_mtab',k);screens();
  scrollTo(0,k==='home'?0:(tabY[k]||0));
  const s=k==='home'?$('mhome'):k==='set'?$('mset'):$('app');if(s&&!RM.matches){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}progress()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-hw],[data-hd],#goNow,[data-setlang],[data-settheme],[data-qstep],[data-qall]');if(!t)return;
@@ -2048,6 +2053,7 @@ const fullHTML=()=>{const ic=svg('<rect x="4" y="10" width="16" height="11" rx="
 const setFull=(on,req)=>{const was=FULL;FULL=!!on;FREQ=req||null;store.set('cgl_full',FULL);store.set('cgl_freq',FREQ);OGM=-1;
  if(was!==FULL){if(FULL){trk('full_access_on',{});toast(L('fullYes'),'')}if(onPlan()&&!(EX&&!EX.done))viewPlan();else screens()}else screens()};
 const loadAccess=async()=>{const B=AUTH.fb,u=AUTH.user;if(!B||!u||!B.getAccess)return;try{const[a,r]=await Promise.all([B.getAccess(u.uid),B.getAccessReq(u.uid)]);if(AUTH.user!==u)return;setFull(a&&a.full,!(a&&a.full)&&r?{at:r.at||Date.now()}:null)}catch(e){}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-about],[data-setback]');if(!t)return;SETV=t.dataset.about!==undefined?'about':'main';if(SETV==='about')trk('about_open',{});screens();scrollTo(0,0)});
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-fullask],[data-fullchk]');if(!t)return;const B=AUTH.fb,u=AUTH.user;
  if(t.dataset.fullchk!==undefined){t.disabled=true;await loadAccess();t.disabled=false;return}
  if(!u||!B){toast(L('fullSignIn'),'');return}t.disabled=true;
