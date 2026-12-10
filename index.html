@@ -945,7 +945,7 @@ body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
 
 <script>
 {
-const APP_VER='20261210130017';
+const APP_VER='20261210145321';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1836,7 +1836,7 @@ let hDay=null,hDayW=null,hSlide=0,lastOg=null;
 const defDay=()=>{const og=openUpTo();return Math.floor(og/7)===selW&&og<182?og%7:0};
 const homeHTML=()=>{const og=openUpTo(),cw=curWeek(),mi=MONTHS.findIndex(M=>M.w.includes(selW));
  if(hDayW!==selW||hDay===null){hDayW=selW;hDay=defDay()}
- const wk=Array.from({length:26},(_,w)=>{const dn=w*7+6<og,cur=w===cw&&og<182,lk=w*7>og;return `<button type="button" class="wkb${dn?' ok':''}${cur?' cur':''}${lk?' lk':''}${w===selW?' on':''}" data-hw="${w}" aria-pressed="${w===selW}" aria-label="${L('week')} ${w+1}${dn?', '+L('stDone'):cur?', '+L('stCur'):lk?', '+L('stLock'):''}">${lk?icLock:`<b>${w+1}</b>`}${dn?`<i class="wbd">${icTick}</i>`:''}</button>`}).join('');
+ const wk=Array.from({length:26},(_,w)=>{const dn=w*7+6<og,cur=w===cw&&og<182,lk=!FULL&&w*7>og;return `<button type="button" class="wkb${dn?' ok':''}${cur?' cur':''}${lk?' lk':''}${w===selW?' on':''}" data-hw="${w}" aria-pressed="${w===selW}" aria-label="${L('week')} ${w+1}${dn?', '+L('stDone'):cur?', '+L('stCur'):lk?', '+L('stLock'):''}">${lk?icLock:`<b>${w+1}</b>`}${dn?`<i class="wbd">${icTick}</i>`:''}</button>`}).join('');
  const ds=[0,1,2,3,4,5,6].map(d=>{const g=selW*7+d,lk=!unlocked(selW,d),dd=!lk&&dayDone(selW,d),td=g===og,mk=!lk&&!!mockSeq[selW+'-'+d];return `<button type="button" role="tab" class="dc${lk?' lk':''}${dd?' ok':''}${td?' td':''}${d===hDay?' on':''}" data-hd="${d}" aria-selected="${d===hDay}" aria-label="${tr(DAYN[d])}, ${L('day')} ${g+1}${lk?', '+L('stLock'):dd?', '+L('stDone'):''}"><span class="dn">${tr(DS[d])}</span><span class="dd">${lk?icLock:dd?icTick:g+1}</span><i class="${mk?'mk':''}"></i></button>`}).join('');
  return `<p class="hlbl">${L('hWeeks')}</p><div class="hwk" role="group" aria-label="${L('hWeeks')}">${wk}</div><p class="hctx">${L('week')} ${selW+1} · ${L('month')} ${mi+1}: ${tr(MONTHS[mi].t)}${stkChip()}</p><p class="hlbl hlbl2">${L('hDays')}</p><div class="dstrip" role="tablist" aria-label="${L('hDays')}">${ds}</div><div class="hcard"></div>`};
 const fillHome=h=>{const box=h.querySelector('.hcard'),src=document.querySelectorAll('#weekSec .days>.day')[hDay];if(!box||!src)return;const c=src.cloneNode(true);c.classList.remove('sel');c.removeAttribute('role');c.removeAttribute('tabindex');c.removeAttribute('aria-expanded');if(c.classList.contains('locked'))c.classList.add('peek');if(hSlide&&!RM.matches)c.classList.add(hSlide>0?'from-r':'from-l');hSlide=0;box.appendChild(c);let x0=null,y0=0;box.addEventListener('touchstart',e=>{if(e.target.closest('input'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});box.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;{const nd=hDay+(dx<0?1:-1);trk('day_select',{from:hDay,to:nd,via:'swipe'})}homeDay(hDay+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
@@ -1875,7 +1875,7 @@ const showTab=k=>{if(k!=='set')SETV='main';if(k===mtab){if(k==='set'&&SETV!=='ma
  const s=k==='home'?$('mhome'):k==='set'?$('mset'):$('app');if(s&&!RM.matches){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}progress()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-hw],[data-hd],#goNow,[data-setlang],[data-settheme],[data-qstep],[data-qall]');if(!t)return;
  if(t.id==='goNow'){hDayW=null;if(mtab!=='home')requestAnimationFrame(()=>showTab('home'));return}
- if(t.dataset.hw!==undefined){const w=+t.dataset.hw;if(w===selW)return;trk('week_select',{to:w,w,via:'chip',locked:w*7>openUpTo()});hSlide=w>selW?1:-1;selW=w;store.set('cgl_selw',selW);hDayW=null;viewPlan();return}
+ if(t.dataset.hw!==undefined){const w=+t.dataset.hw;if(w===selW)return;trk('week_select',{to:w,w,via:'chip',locked:!FULL&&w*7>openUpTo()});hSlide=w>selW?1:-1;selW=w;store.set('cgl_selw',selW);hDayW=null;viewPlan();return}
  if(t.dataset.hd!==undefined){const d=+t.dataset.hd;if(d!==hDay){trk(unlocked(selW,d)?'day_select':'locked_tap',{w:selW,d,via:'chip'});homeDay(d,d>hDay?1:-1)}return}
  if(t.dataset.setlang){if(t.dataset.setlang!==lang){LANGVIA='settings';$(t.dataset.setlang==='hi'?'lHi':'lEn').click();LANGVIA=null}return}
  if(t.dataset.settheme){const dk=t.dataset.settheme==='dark';if(dk!==document.body.classList.contains('dark'))trk('theme',{to:dk?'dark':'light'});document.body.classList.toggle('dark',dk);store.set('cgl_theme',dk?'dark':'light');hdrUI();$('mset').innerHTML=setHTML();return}
