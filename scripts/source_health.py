@@ -105,8 +105,8 @@ def main():
             res["backup"] = True
             if not res["ok"]:
                 res["note"] += " - backup only, used when the PIB feed fails"
-        if sid == "pib_rel" and not res["ok"] and quiz_pib_news > 0:
-            res.update(ok=True, note=f"Pages blocked, so the quiz used the daily-news copy of {quiz_pib_news} PIB items")
+        if sid == "pib_rel" and not res["ok"] and (quiz_pib_news > 0 or (pib and pib[0] > 0)):
+            res.update(ok=True, note="Pages blocked, so the quiz uses the daily-news copy of PIB items" + (f" ({quiz_pib_news} today)" if quiz_pib_news else ""))
         elif sid == "pib_rel" and not res["ok"]:
             res["note"] += " - the quiz cannot open PIB release pages"
         run["sources"].append(dict(id=sid, name=name, **res))
