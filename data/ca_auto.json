@@ -1,10 +1,110 @@
 {
- "updated": "2026-12-09T22:03:46Z",
+ "updated": "2026-12-10T04:38:38Z",
  "source": "Made by fixed rules (no AI) from official releases: PIB, News On AIR, DD India",
  "months": [
   {
    "month": "2026-12",
    "items": [
+    {
+     "id": "b957105cca2b",
+     "date": "2026-12-10",
+     "cat": "summits",
+     "kind": "q",
+     "auto": true,
+     "rule": "leader_country",
+     "shape": "leader",
+     "sid": "dd6122e9d761",
+     "title": "PM Modi departed for the Czech Republic, the first leg of his four-nation visit",
+     "key": "President of Czech Republic",
+     "fact_en": "During the visit, PM Modi is scheduled to meet Czech President Petr Pavel and Prime Minister Babiš to discuss ways to further strengthen bilateral relations.",
+     "fact_hi": "दिसंबर 2026 में समाचारों में रहे Petr Pavel किस देश के राष्ट्रपति हैं — चेक गणराज्य",
+     "src": "https://ddindia.co.in/2026/12/pm-modi-to-undertake-four-nation-visit-to-czech-republic-canada-us-and-belgium-from-december-10-17/",
+     "src_hi": "",
+     "src_name": "DD India",
+     "ans": "Czech Republic",
+     "ans_type": "country",
+     "ans_role": "",
+     "q": {
+      "a": 3,
+      "en": {
+       "q": "Petr Pavel, who was in the news in December 2026, is the President of which country?",
+       "o": [
+        "China",
+        "Ghana",
+        "Mongolia",
+        "Czech Republic"
+       ],
+       "x": "During the visit, PM Modi is scheduled to meet Czech President Petr Pavel and Prime Minister Babiš to discuss ways to further strengthen bilateral relations. (Source: DD India, 2026-12-10)"
+      },
+      "hi": {
+       "q": "दिसंबर 2026 में समाचारों में रहे Petr Pavel किस देश के राष्ट्रपति हैं?",
+       "o": [
+        "चीन",
+        "घाना",
+        "मंगोलिया",
+        "चेक गणराज्य"
+       ],
+       "x": "सही उत्तर: चेक गणराज्य। (स्रोत: डीडी इंडिया, 2026-12-10)"
+      }
+     },
+     "also": [
+      "https://newsonair.gov.in/pm-modi-embarks-on-four-nation-visit-to-czech-republic-canada-us-and-belgium-to-strengthen-strategic-and-economic-ties/"
+     ]
+    },
+    {
+     "id": "ff82cb539c68",
+     "date": "2026-12-10",
+     "cat": "sports",
+     "kind": "fact",
+     "auto": true,
+     "rule": "fact_sports",
+     "shape": "sports",
+     "sid": "air2014395",
+     "title": "India win five gold and two silver medals at Fazza Dubai Para Archery World Series",
+     "key": "India win five gold and two silver medals at Fazza Dubai Par",
+     "fact_en": "At the 9th Fazza Dubai World Archery Para Series, Indian Para Archers delivered an impressive performance at the team finals in Dubai, winning five gold and two silver medals yesterday.",
+     "fact_hi": "",
+     "src": "https://newsonair.gov.in/india-win-five-gold-and-two-silver-medals-at-fazza-dubai-para-archery-world-series/",
+     "src_hi": "",
+     "src_name": "News On AIR",
+     "also": []
+    },
+    {
+     "id": "a7176e7159ae",
+     "date": "2026-12-10",
+     "cat": "schemes",
+     "kind": "fact",
+     "auto": true,
+     "rule": "fact_schemes",
+     "shape": "scheme",
+     "sid": "air2014397",
+     "title": "Chhattisgarh Assembly ratifies Constitution (132nd Amendment) Bill on women’s reservation and delimitation",
+     "key": "Chhattisgarh Assembly ratifies Constitution (132nd Amendment",
+     "fact_en": "The Chhattisgarh Legislative Assembly has ratified the Constitution (132nd Amendment) Bill, 2026, relating to women’s reservation and delimitation.",
+     "fact_hi": "छत्तीसगढ़ विधानसभा ने महिला आरक्षण और परिसीमन से जुड़े संविधान (132वां संशोधन) विधेयक, 2026 के अनुमोदन संबंधी प्रस्ताव को मंजूरी दे दी है।",
+     "src": "https://newsonair.gov.in/chhattisgarh-assembly-ratifies-constitution-132nd-amendment-bill-on-womens-reservation-and-delimitation/",
+     "src_hi": "https://newsonair.gov.in/hi/the-chhattisgarh-legislative-assembly-has-approved-a-resolution-for-the-endorsement-of-the-constitution-132nd-amendment-bill-2026-which-relates-to-womens-reservation-and-delimitation/",
+     "src_name": "News On AIR",
+     "also": []
+    },
+    {
+     "id": "9d05627b1a1a",
+     "date": "2026-12-10",
+     "cat": "schemes",
+     "kind": "fact",
+     "auto": true,
+     "rule": "fact_schemes",
+     "shape": "scheme",
+     "sid": "air2014677",
+     "title": "J&K introduces road safety scheme mandating investigation into all fatal and serious highway accidents",
+     "key": "J&K introduces road safety scheme mandating investigation in",
+     "fact_en": "The Jammu and Kashmir Government has introduced a new road safety scheme titled the J&K Causes and Analysis of Motor Vehicle Accidents and Way Amenities on Highways Scheme, 2026.",
+     "fact_hi": "",
+     "src": "https://newsonair.gov.in/jk-introduces-road-safety-scheme-mandating-investigation-into-all-fatal-and-serious-highway-accidents/",
+     "src_hi": "",
+     "src_name": "News On AIR",
+     "also": []
+    },
     {
      "id": "db0717ec0374",
      "date": "2026-12-09",
@@ -341,6 +441,26 @@
      ]
     },
     {
+     "id": "7f225f414596",
+     "date": "2026-12-09",
+     "cat": "summits",
+     "kind": "fact",
+     "auto": true,
+     "rule": "fact_summits",
+     "shape": "summit",
+     "sid": "pib2347690",
+     "title": "Cabinet approves India-Myanmar Coastal Shipping Agreement to Strengthen Maritime Connectivity & Trade",
+     "key": "Cabinet approves India-Myanmar Coastal Shipping Agreement to",
+     "fact_en": "The Union Cabinet, chaired by Prime Minister Narendra Modi, has approved the signing and ratification of the Agreement on Coastal Shipping between the Government of the Republic of India and the Government of the Republic of the Union of Myanmar to strengthen bilateral maritime cooperation, enhance connectivity and…",
+     "fact_hi": "",
+     "src": "https://pib.gov.in/PressReleasePage.aspx?PRID=2347690",
+     "src_hi": "",
+     "src_name": "PIB",
+     "also": [
+      "https://newsonair.gov.in/cabinet-approves-india-myanmar-coastal-shipping-agreement-to-boost-maritime-connectivity-and-bilateral-trade/"
+     ]
+    },
+    {
      "id": "6b325ee9210c",
      "date": "2026-12-09",
      "cat": "economy",
@@ -419,6 +539,24 @@
      "also": []
     },
     {
+     "id": "5333b7b8302c",
+     "date": "2026-12-09",
+     "cat": "schemes",
+     "kind": "fact",
+     "auto": true,
+     "rule": "fact_schemes",
+     "shape": "scheme",
+     "sid": "pib2347693",
+     "title": "MoSJE Strengthens Safety, Healthcare Protection and Social Security of Sanitation Workers under NAMASTE Scheme",
+     "key": "MoSJE Strengthens Safety, Healthcare Protection and Social S",
+     "fact_en": "In a remarkable step towards ensuring the safety, dignity and socio-economic empowerment of sanitation workers, the Union Ministry of Social Justice and Empowerment (MoSJE) is strengthening occupational safety, healthcare protection and access to welfare entitlements through the National Action for Mechanised…",
+     "fact_hi": "नमस्ते (NAMASTE) योजना के तहत सफाई कर्मचारियों की सुरक्षा, स्वास्थ्य संबंधी संरक्षण और सामाजिक सुरक्षा को मजबूत कर रहा है सामाजिक न्याय और अधिकारिता मंत्रालय",
+     "src": "https://pib.gov.in/PressReleasePage.aspx?PRID=2347693",
+     "src_hi": "https://pib.gov.in/PressReleasePage.aspx?PRID=2347743",
+     "src_name": "PIB",
+     "also": []
+    },
+    {
      "id": "3a1917d76d3d",
      "date": "2026-12-09",
      "cat": "appointments",
@@ -470,6 +608,24 @@
      "src": "https://ddindia.co.in/2026/12/namaste-scheme-validates-over-90000-sanitation-workers-distributes-88222-ppe-kits/",
      "src_hi": "",
      "src_name": "DD India",
+     "also": []
+    },
+    {
+     "id": "1d58c1fa86e6",
+     "date": "2026-12-09",
+     "cat": "economy",
+     "kind": "fact",
+     "auto": true,
+     "rule": "fact_economy",
+     "shape": "economy",
+     "sid": "pib2347580",
+     "title": "Union Cabinet Approves Sagarmala 2.0 with ₹8,872.85 Crore Outlay to Boost Port-led Development & Maritime Infrastructure",
+     "key": "Union Cabinet Approves Sagarmala 2.0 with ₹8,872.85 Crore Ou",
+     "fact_en": "The Union Cabinet, chaired by Prime Minister Narendra Modi , has approved the Sagarmala 2.0 Scheme with a total budgetary outlay of ₹8,872.85 crore for a period of 10 years, from FY 2026-27 to FY 2035-36, to accelerate port-led economic development and strengthen India’s maritime infrastructure.",
+     "fact_hi": "प्रधानमंत्री श्री नरेन्द्र मोदी की अध्यक्षता में केंद्रीय मंत्रिमंडल ने बंदरगाह आधारित आर्थिक विकास को गति देने और भारत के समुद्री अवसंरचना को सुदृढ़ करने के लिए 8,872.85 करोड़ रुपये के कुल बजटीय परिव्यय के साथ सागरमाला 2.0 योजना को मंजूरी दी है।",
+     "src": "https://pib.gov.in/PressReleasePage.aspx?PRID=2347580",
+     "src_hi": "https://pib.gov.in/PressReleasePage.aspx?PRID=2347684",
+     "src_name": "PIB",
      "also": []
     },
     {
@@ -105118,6 +105274,19 @@
   "air2014261": "2026-12-10",
   "air2014264": "2026-12-10",
   "air2014265": "2026-12-10",
+  "air2014394": "2026-12-10",
+  "air2014395": "2026-12-10",
+  "air2014396": "2026-12-10",
+  "air2014397": "2026-12-10",
+  "air2014398": "2026-12-10",
+  "air2014399": "2026-12-10",
+  "air2014672": "2026-12-10",
+  "air2014675": "2026-12-10",
+  "air2014677": "2026-12-10",
+  "air2014678": "2026-12-10",
+  "air2014679": "2026-12-10",
+  "air2014739": "2026-12-10",
+  "air2014740": "2026-12-10",
   "dd026529a3d5": "2026-12-10",
   "dd02be6bb003": "2026-12-10",
   "dd02bf7bf826": "2026-12-10",
@@ -105160,6 +105329,7 @@
   "dd5291589731": "2026-12-10",
   "dd559409317b": "2026-12-10",
   "dd596728acae": "2026-12-10",
+  "dd6122e9d761": "2026-12-10",
   "dd641a270181": "2026-12-10",
   "dd648b01e1d1": "2026-12-10",
   "dd64c7d5cf50": "2026-12-10",
@@ -105171,6 +105341,7 @@
   "dd69a293f757": "2026-12-10",
   "dd6f65277e00": "2026-12-10",
   "dd6ff8bca21f": "2026-12-10",
+  "dd7184265437": "2026-12-10",
   "dd741dde733c": "2026-12-10",
   "dd75d9d21ac1": "2026-12-10",
   "dd796353ad6f": "2026-12-10",
@@ -105178,7 +105349,9 @@
   "dd7bb9404533": "2026-12-10",
   "dd7dbca72e07": "2026-12-10",
   "dd7fac34e43f": "2026-12-10",
+  "dd805a7c6356": "2026-12-10",
   "dd843d08daa8": "2026-12-10",
+  "dd8601649dbf": "2026-12-10",
   "dd871975ae46": "2026-12-10",
   "dd88e3c74548": "2026-12-10",
   "dd8b0e5fc7d3": "2026-12-10",
@@ -105217,6 +105390,11 @@
   "ddf647ad636d": "2026-12-10",
   "ddfa4350bc81": "2026-12-10",
   "ddffb5b3044c": "2026-12-10",
-  "ddffd751c860": "2026-12-10"
+  "ddffd751c860": "2026-12-10",
+  "pib2347580": "2026-12-10",
+  "pib2347608": "2026-12-10",
+  "pib2347681": "2026-12-10",
+  "pib2347690": "2026-12-10",
+  "pib2347693": "2026-12-10"
  }
 }
