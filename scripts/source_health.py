@@ -90,6 +90,10 @@ def main():
         m = re.search(r"PIB feed items: en (\d+), hi (\d+)", open(news_log, encoding="utf-8", errors="replace").read())
         if m:
             pib = (int(m.group(1)), int(m.group(2)))
+    quiz_pib_news = 0
+    if quiz_log and os.path.exists(quiz_log):
+        mq = re.search(r"'pib_from_news_json': (\d+)", open(quiz_log, encoding="utf-8", errors="replace").read())
+        quiz_pib_news = int(mq.group(1)) if mq else 0
     for sid, name, url, kind in sources(now.date()):
         if pib is not None and sid in ("pib_en", "pib_hi"):
             n = pib[0] if sid == "pib_en" else pib[1]
@@ -97,7 +101,13 @@ def main():
                                        note="Working (daily news job)" if n else "Blocked or empty for the daily news job"))
             continue
         res = probe(url, kind)
-        if sid == "pib_rel" and not res["ok"]:
+        if sid == "dd_news":
+            res["backup"] = True
+            if not res["ok"]:
+                res["note"] += " - backup only, used when the PIB feed fails"
+        if sid == "pib_rel" and not res["ok"] and quiz_pib_news > 0:
+            res.update(ok=True, note=f"Pages blocked, so the quiz used the daily-news copy of {quiz_pib_news} PIB items")
+        elif sid == "pib_rel" and not res["ok"]:
             res["note"] += " - the quiz cannot open PIB release pages"
         run["sources"].append(dict(id=sid, name=name, **res))
     if quiz_log and os.path.exists(quiz_log):

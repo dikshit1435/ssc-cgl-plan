@@ -390,12 +390,12 @@ async function srcHealth(id, full) {
   const box = document.getElementById(id); if (!box) return;
   const st = await fetch('data/source_status.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!st || !st.runs || !st.runs.length) { if (full) box.innerHTML = '<div class="card sec"><h2>News sources</h2><p class="soft" style="margin-top:6px">No source check yet. It runs every morning at 6:30 am.</p></div>'; return; }
-  const run = st.runs[0], bad = run.sources.filter(x => !x.ok);
+  const run = st.runs[0], bad = run.sources.filter(x => !x.ok && !x.backup);
   const ageH = (Date.now() - Date.parse(run.at.replace(' IST', '+05:30').replace(' ', 'T'))) / 36e5;
   const stale = !(ageH < 30);
   if (!full && !bad.length && !stale) { box.innerHTML = `<div class="card sec" style="padding:10px 14px"><span class="tag ok">News sources OK</span> <span class="mutd">checked ${esc(run.at)} · ${run.ca_today || 0} new quiz items today</span></div>`; return; }
   const since = s => { let n = 0; for (const r of st.runs) { const x = (r.sources || []).find(y => y.id === s.id); if (x && !x.ok) n++; else break; } return n; };
-  const rows = run.sources.map(x => `<div class="li"><span>${x.ok ? '✅' : '❌'} <b>${esc(x.name)}</b> <small class="soft">· ${esc(x.note)}${x.ok ? '' : ' · failing ' + since(x) + ' run' + (since(x) > 1 ? 's' : '') + ' in a row'}</small></span><span class="v">${x.items} items</span></div>`).join('');
+  const rows = run.sources.map(x => `<div class="li"><span>${x.ok ? '✅' : x.backup ? '⚠️' : '❌'} <b>${esc(x.name)}</b> <small class="soft">· ${esc(x.note)}${x.ok ? '' : ' · failing ' + since(x) + ' run' + (since(x) > 1 ? 's' : '') + ' in a row'}</small></span><span class="v">${x.items} items</span></div>`).join('');
   box.innerHTML = `<div class="card sec" style="${bad.length || stale ? 'border:2px solid #dc2626' : ''}"><h2>News sources ${bad.length ? `<span class="tag bad">${bad.length} not working</span>` : '<span class="tag ok">all working</span>'}${stale ? ' <span class="tag bad">daily job did not run</span>' : ''}</h2>
   <p class="mutd" style="margin:2px 0 10px">Checked ${esc(run.at)} by the daily GitHub job · newest quiz item ${esc(run.ca_latest || '—')} · ${run.ca_today || 0} new today · newest news ${esc(run.news_latest || '—')}</p>
   <div class="list">${rows}</div>${run.quiz ? `<p class="mutd" style="margin-top:8px">Quiz run: ${esc(run.quiz)}</p>` : ''}</div>`;
