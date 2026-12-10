@@ -945,7 +945,7 @@ body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
 
 <script>
 {
-const APP_VER='20261210123148';
+const APP_VER='20261210130017';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1854,10 +1854,10 @@ const markAct=()=>{document.querySelectorAll('#mhome .act').forEach(x=>x.classLi
  const el=document.querySelector(x==='t'?`#mhome [data-dtest="${w}-${d}"]`:/^\d+$/.test(x)?`#mhome [data-open="${OPEN}"]`:`#mhome [data-xopen="${OPEN}"]`);if(el)(el.closest('.task')||el).classList.add('act')};
 /* wide pane: always shows the selected day's next thing (first unticked task -> day test -> last task); a locked day shows only its lock */
 let paneT=null,paneL=null;
-const paneTarget=()=>{const w=selW,d=hDay===null?defDay():hDay;if(!unlocked(w,d))return w+'-'+d+'-lock';const A=tasks(w,d),i=A.findIndex((t,j)=>!done[w+'-'+d+'-'+j]);if(i>=0)return w+'-'+d+'-'+i;if(needTest(w,d))return w+'-'+d+'-t';const m=A.findIndex(t=>t.mock);return w+'-'+d+'-'+(m>=0?m:Math.max(0,A.length-1))};
+const paneTarget=()=>{const w=selW,d=hDay===null?defDay():hDay;if(!unlocked(w,d))return w+'-'+d+'-lock';const A=tasks(w,d),can=t=>t.ti!==undefined||!!t.mock,i=A.findIndex((t,j)=>can(t)&&!done[w+'-'+d+'-'+j]);if(i>=0)return w+'-'+d+'-'+i;if(needTest(w,d)&&ticksDone(w,d))return w+'-'+d+'-t';const m=A.findIndex(t=>t.mock);if(m>=0)return w+'-'+d+'-'+m;const k=A.findIndex(can);return k>=0?w+'-'+d+'-'+k:w+'-'+d+'-rev'};
 const paneAuto=()=>{if(!WIDE.matches||!onPlan()||!$('mhome')||(EX&&EX.inPanel&&!EX.done)||$('shs'))return;if(paneL!==lang){const re=paneL!==null&&OPEN&&!$('modal').hidden;paneL=lang;if(re){if(/-t$/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);openDt(w,d)}else if(/^\d+-\d+-\d+$/.test(OPEN))openModal();else{const[w,d,k]=OPEN.split('-');openX(+w,+d,k)}return}}const t=paneTarget();if(t===paneT&&!$('modal').hidden)return;paneT=t;const[w,d,x]=t.split('-');
  if(x==='lock'){if(OPEN)closeModal();const M=$('modal');OPEN=null;M.hidden=false;M.innerHTML=`<div class="mbox plock" role="region"><div id="panel"><div class="lockpane"><span class="lkic" aria-hidden="true">🔒</span><p>${esc(lockTxt(+w,+d))}</p></div></div></div>`;return}
- if(OPEN===t)return;if(x==='t'){openDt(+w,+d);return}const tk=tasks(+w,+d)[+x];if(!tk)return;OPEN=t;if(tk.ti!==undefined)ltab=+d<6?TABMAP[tk.s][+d]:'video';openModal()};
+ if(OPEN===t)return;if(x==='t'){openDt(+w,+d);return}if(x==='rev'){openX(+w,+d,'rev');return}const tk=tasks(+w,+d)[+x];if(!tk||(tk.ti===undefined&&!tk.mock))return;OPEN=t;if(tk.ti!==undefined)ltab=+d<6?TABMAP[tk.s][+d]:'video';openModal()};
 WIDE.addEventListener('change',()=>{paneT=null;if(!WIDE.matches){if(OPEN&&!(EX&&EX.inPanel&&!EX.done))closeModal();else if(!OPEN){const M=$('modal');M.hidden=true;M.innerHTML=''}}else{if(OPEN&&$('panel'))fillPanel()}sched()});
 const screens=()=>{hdrUI();const want=onPlan()&&!!$('weekSec');const B=document.body;
  let h=$('mhome'),st=$('mset'),n=$('bnav');
