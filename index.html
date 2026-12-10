@@ -745,6 +745,8 @@ footer{font-size:12.5px;color:var(--soft)}
 .ntx:focus-visible{outline:2px solid var(--ink)}
 .xo{font-style:normal;font-size:11px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:20px;padding:0 6px;margin-left:6px}
 .task.xrow .dti{font-size:15px}
+.task.xrow.xlk .opn>span{color:var(--soft)}.task.xrow.xlk .dti{opacity:.7}
+.camon{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}.camon select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .bmrow{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--pale);font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
 .bmrow b{color:var(--x);white-space:nowrap}
 .bmrow:hover{outline:1.5px solid var(--line)}
@@ -940,7 +942,7 @@ body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
 
 <script>
 {
-const APP_VER='20261210035754';
+const APP_VER='20261210100611';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1118,7 +1120,7 @@ const viewPlan=()=>{trackUnlocks();
 const toast=(m,ic='🔒 ')=>{let T2=$('toast');if(!T2){T2=document.createElement('div');T2.id='toast';T2.setAttribute('role','status');document.body.appendChild(T2)}T2.textContent=ic+m;T2.classList.add('on');clearTimeout(T2._t);T2._t=setTimeout(()=>T2.classList.remove('on'),3500)};
 const openModal=()=>{const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};trk('task_open',{id:OPEN,w,d,i,s:t.s,kind:t.ti!==undefined?'lesson':'mock',topic:t.ti!==undefined?T[t.s][t.ti]:mockName(t.mock||['t1',0]),tab:t.ti!==undefined?ltab:undefined});M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:${SUB[t.s][1]}"><div class="mhead"><span><b>${L('week')} ${w+1} · ${tr(DAYN[d])}</b> · ${t.ti!==undefined?esc(tn(t.s,t.ti)):esc(mockName(t.mock||['t1',0]))}</span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel();if(t.ti!==undefined)tabMark(ltab)};
 const closeModal=()=>{paneT=null;tabMark(null);vidEnd();if(MOPEN){trk('task_close',{id:MOPEN.id,sec:Math.round((Date.now()-MOPEN.t0)/1000),inMock:!!(EX&&EX.inPanel&&!EX.done)});MOPEN=null}OPEN=null;const M=$('modal');M.hidden=true;M.innerHTML='';document.body.style.overflow='';viewPlan()};
-const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p><button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button></div>`}};
+const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|cat|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p><button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button></div>`}};
 const libHTML=()=>`<section class="band alt" id="library"><div class="in"><h2>${L('lib')}</h2><p class="soft" style="margin-top:6px;max-width:75ch">${L('libIntro')}</p><p style="margin-top:6px;font-weight:600">${L('libWeek')}</p>
  <div class="lib">${['m','r','e','g','c'].map(s=>`<div class="libc" style="--sc:${SUB[s][1]}"><h3><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)}</h3><ol>${T[s].map((_,i)=>`<li><span class="lrow">${topicLink(s,i)}${topicDone(i,s)?' ✓':''}<a class="wkl" href="#week-${i+1}" title="${L('openWeek')}">${L('wk')} ${i+1}</a></span></li>`).join('')}</ol></div>`).join('')}</div>
  <div class="lib" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
@@ -1276,7 +1278,7 @@ Object.assign(L0,{optional:['Optional','वैकल्पिक'],qOf:['Q {i} o
  revEmptyBm:['No saved questions yet. Tap ☆ on any question to save it here.','अभी कोई सेव प्रश्न नहीं। किसी भी प्रश्न पर ☆ दबाकर उसे यहाँ सेव करें।'],revEmptyMist:['No mistakes to revise. Wrong answers collect here by themselves.','दोहराने के लिए कोई गलती नहीं। गलत उत्तर अपने-आप यहाँ जमा होते हैं।'],
  revMist:['A wrong answer stays here until you get it right twice.','गलत उत्तर तब तक यहाँ रहता है जब तक आप उसे दो बार सही न करें।'],revOk1:['Right! One more right answer and it leaves your mistakes.','सही! एक बार और सही करने पर यह गलतियों से हट जाएगा।'],revOk2:['Mastered ✓ Removed from your mistakes.','पक्का ✓ गलतियों से हटा दिया।'],revDone:['All done for this list.','यह सूची पूरी हुई।'],caShort:['Current affairs','करंट अफेयर्स'],
  newsT:['Today’s news','आज की खबरें'],newsUpd:['{n} updates','{n} अपडेट'],newsRead:['Read full release','पूरी विज्ञप्ति पढ़ें'],newsNone:['No news for this day.','इस दिन की कोई खबर नहीं।'],newsSrc:['Source','स्रोत'],newsFacts:['📌 Must-know facts','📌 ज़रूरी तथ्य'],newsIntro:['Short exam-relevant news from official government sources. Optional: read it when you have time.','सरकारी स्रोतों से परीक्षा के काम की छोटी खबरें। वैकल्पिक: समय हो तो पढ़ें।'],
- caT:['Current affairs quiz','करंट अफेयर्स क्विज़'],caWeek:['Weekly current affairs','साप्ताहिक करंट अफेयर्स'],caMonth:['Monthly current affairs','मासिक करंट अफेयर्स'],caFact:['Fact','तथ्य'],caNext:['Next question','अगला प्रश्न'],caFinish:['See score','स्कोर देखें'],caScore:['You got {c} of {n} right','आपके {n} में से {c} सही'],caAgain:['Take it again','फिर से दें'],caSrc:['Source','स्रोत'],caNone:['No current-affairs questions yet.','अभी करंट अफेयर्स प्रश्न नहीं हैं।'],
+ caT:['Current affairs quiz','करंट अफेयर्स क्विज़'],caTodayT:['Today’s current affairs quiz','आज का करंट अफेयर्स क्विज़'],caTodayN:['Today’s current affairs quiz ({n} Q)','आज का करंट अफेयर्स क्विज़ ({n} प्रश्न)'],caTodayLbl:['Today’s news','आज की खबरें'],caLatestLbl:['Latest: {d}','नवीनतम: {d}'],caFactsN:['{n} must-know facts','{n} ज़रूरी तथ्य'],caFactsT:['Must-know facts','ज़रूरी तथ्य'],caQuiz:['Quiz','क्विज़'],caTodayIntro:['Questions made from official news · {d}. Optional: it does not lock your day.','सरकारी खबरों से बने प्रश्न · {d}। वैकल्पिक: इससे आपका दिन लॉक नहीं होता।'],caLock:['Opens {c}','{c} खुलेगा'],caOlder:['Older months','पुराने महीने'],caRecent:['Last 45 days','पिछले 45 दिन'],caWeek:['Weekly current affairs','साप्ताहिक करंट अफेयर्स'],caMonth:['Monthly current affairs','मासिक करंट अफेयर्स'],caFact:['Fact','तथ्य'],caNext:['Next question','अगला प्रश्न'],caFinish:['See score','स्कोर देखें'],caScore:['You got {c} of {n} right','आपके {n} में से {c} सही'],caAgain:['Take it again','फिर से दें'],caSrc:['Source','स्रोत'],caNone:['No current-affairs questions yet.','अभी करंट अफेयर्स प्रश्न नहीं हैं।'],
  sectT:['Sectional test','सेक्शनल टेस्ट'],sectRow:['pick a subject · 25 Q · 15 min','विषय चुनें · 25 प्रश्न · 15 मिनट'],speedT:['Speed test','स्पीड टेस्ट'],speedRow:['Maths or Reasoning · 10 Q · 5 min','गणित या तर्कशक्ति · 10 प्रश्न · 5 मिनट'],
  sectInfo:['25 questions from one subject in 15 minutes, only from topics whose day test you have passed. Real exam questions first, then practice. +2 / −0.5.','एक विषय के 25 प्रश्न 15 मिनट में, केवल उन टॉपिक से जिनका डे टेस्ट आप पास कर चुके हैं। पहले असली परीक्षा प्रश्न, फिर अभ्यास। +2 / −0.5।'],
  speedInfo:['10 questions in 5 minutes from topics you have passed. Build speed in Maths or Reasoning. +2 / −0.5.','5 मिनट में 10 प्रश्न। गणित या तर्कशक्ति में गति बढ़ाएँ। +2 / −0.5।'],pickSub:['Pick a subject','विषय चुनें'],history:['Your history','आपका इतिहास'],noHist:['No test taken yet.','अभी कोई टेस्ट नहीं दिया।'],
@@ -1369,24 +1371,26 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!
  if(on){if(!it)return;bm[r]=entryOf(it)}else bm[r]={r,del:1,at:Date.now()};prune(bm);capTo(bm,400);store.set('cgl_bm',bm);trk(on?'bookmark_add':'bookmark_remove',{r,s:it&&it.s,src:it&&it.src?'real':undefined,n:live(bm).length});
  document.querySelectorAll('[data-bm]').forEach(x=>{if(x.dataset.bm===r){x.setAttribute('aria-pressed',on);x.textContent=on?'⭐':'☆';x.title=x.ariaLabel=on?L('unsaveQ'):L('saveQ')}})},true);
 /* ---- news + current affairs data: static files fetched fresh on every open, plus admin questions from Firestore ---- */
-let NEWS=null,CAQ=[],CAI={},FACTS=[],CAF={files:[],cloud:[]},HID={news:{},ca:{}},SSC=null;
+let NEWS=null,CAQ=[],CAI={},FACTS=[],CAF={files:[],cloud:[],months:{}},CAR=null,HID={news:{},ca:{}},SSC=null;
 const getFresh=u=>fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const caNorm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g,' ').trim();
 const caId=x=>'c'+(x.date||'')+'-'+hstr(caNorm(x.q&&x.q.en&&x.q.en.q||x.fact_en||''));
 const caBuild=()=>{const seen=new Set(),Q=[],F=[];CAI={};
- [...CAF.cloud,...CAF.files].forEach(x=>{if(!x||!x.date)return;const stem=caNorm(x.q&&x.q.en&&x.q.en.q||x.fact_en||'');const key=x.date+'|'+stem;if(!stem||seen.has(key))return;seen.add(key);
+ [...CAF.cloud,...CAF.files,...Object.values(CAF.months).flat()].forEach(x=>{if(!x||!x.date)return;const stem=caNorm(x.q&&x.q.en&&x.q.en.q||x.fact_en||'');const key=x.date+'|'+stem;if(!stem||seen.has(key))return;seen.add(key);
   const id=x.cid||caId(x);if(HID.ca[id]||(x.fid&&HID.ca[x.fid]))return;const it={...x,id};
   if(x.q&&x.q.en&&Array.isArray(x.q.en.o)&&x.q.en.o.length===4&&[0,1,2,3].includes(x.q.a)){CAI[id]=it;Q.push(it)}else if(x.kind==='fact'||x.fact_en)F.push(it)});
  const by=(a,b)=>a.date<b.date?1:a.date>b.date?-1:0;CAQ=Q.sort(by);FACTS=F.filter(x=>x.kind==='fact').sort(by)};
 const caFromFile=j=>{const out=[];(j&&Array.isArray(j.months)?j.months:[]).forEach(m=>(m.items||[]).forEach(x=>{if(x&&x.date)out.push(x)}));return out};
 const caFromCloud=L2=>(L2||[]).map(d=>({date:d.date,cat:d.cat,src:d.src,fid:'cf'+d.id,cid:'cf'+d.id,admin:1,q:{a:+d.a,en:d.en,hi:d.hi&&d.hi.q?d.hi:undefined}}));
-const loadFeeds=async()=>{const[n,c,ca2,st]=await Promise.all([getFresh('data/news.json'),getFresh('data/ca.json'),getFresh('data/ca_auto.json'),getFresh('data/ssc_stats.json')]);
- NEWS=n&&Array.isArray(n.days)?n:null;CAF.files=[...caFromFile(c),...caFromFile(ca2)];SSC=st&&Array.isArray(st.tier1)&&st.tier1.length?st:null;caBuild();if(onPlan()&&!(EX&&!EX.done))viewPlan()};
+/* the daily bot's questions: only the last ~45 days (ca_auto_recent.json, small); an older month file loads only when it is opened. ca_auto.json itself is the bot's state and is never downloaded */
+const loadFeeds=async()=>{const[n,c,ca2,st]=await Promise.all([getFresh('data/news.json'),getFresh('data/ca.json'),getFresh('data/ca_auto_recent.json'),getFresh('data/ssc_stats.json')]);
+ NEWS=n&&Array.isArray(n.days)?n:null;CAR=ca2&&Array.isArray(ca2.months)?ca2:null;CAF.files=[...caFromFile(c),...caFromFile(ca2)];SSC=st&&Array.isArray(st.tier1)&&st.tier1.length?st:null;caBuild();if(onPlan()&&!(EX&&!EX.done))viewPlan()};
 /* admin-added questions + hide lists: read at most every 3 hours per device to keep Firestore reads low */
 const loadCloudCa=async(force)=>{if(!AUTH.ok||!AUTH.fb||!AUTH.fb.listCa)return;if(!force&&!(featOn('news')||featOn('ca')))return;
  const c=store.get('cgl_cacloud',null);if(c&&!force&&Date.now()-c.at<3*3600e3&&!AUTH.fb.mock){CAF.cloud=caFromCloud(c.ca);HID={news:c.hn||{},ca:c.hc||{}};caBuild();return}
  try{const[ca,hn,hc]=await Promise.all([AUTH.fb.listCa(200),AUTH.fb.listIds('news_hidden'),AUTH.fb.listIds('ca_hidden')]);const m=L2=>Object.fromEntries((L2||[]).map(x=>[x.id,1]));
   store.set('cgl_cacloud',{at:Date.now(),ca,hn:m(hn),hc:m(hc)});CAF.cloud=caFromCloud(ca);HID={news:m(hn),ca:m(hc)};caBuild();if(onPlan()&&!(EX&&!EX.done))viewPlan()}catch(e){trk('ca_cloud_error',{msg:String(e&&(e.code||e.message)||e).slice(0,120)})}};
+const caMonth=async ym=>{if(CAF.months[ym]||!/^\d{4}-\d{2}$/.test(ym))return;const j=await fetch('data/ca_auto/'+ym+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);CAF.months[ym]=caFromFile(j);caBuild();trk('ca_month',{m:ym,n:CAF.months[ym].length})};
 const newsDays=()=>(NEWS?NEWS.days:[]).map(d=>({date:d.date,items:(d.items||[]).filter(x=>x&&x.id&&!HID.news[x.id]&&(x.title_en||x.title_hi))})).filter(d=>d.items.length&&d.date).sort((a,b)=>a.date<b.date?1:-1);
 let newsSt=objOr(store.get('cgl_news',{}),{});if(!newsSt.read)newsSt.read={};
 const nPick=(x,f)=>lang==='hi'?(x[f+'_hi']||x[f+'_en']||''):(x[f+'_en']||x[f+'_hi']||'');
@@ -1395,29 +1399,39 @@ const xRow=(attr,ic,title,sub,right,ok)=>`<div class="task xrow${ok?' dtok':''}"
 const isMonthEnd=(w,d)=>{const M=MONTHS.find(M2=>M2.w.includes(w));return !!M&&w===M.w[M.w.length-1]&&d===6};
 const caKind=(w,d)=>isMonthEnd(w,d)?'m':d===6?'w':'d';
 const CAN={d:5,w:20,m:30};
-const xRows=(w,d)=>{const g=w*7+d;let h='';
+const caLockTxt=()=>L('caLock').replace('{c}',tr(FEAT.find(f=>f.k==='ca').c()));
+const dfmt=s=>{try{return new Date(s+'T12:00:00').toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short'})}catch(e){return s}};
+/* 📰 today's current affairs: the newest day with questions (today, else the latest day the bot made) */
+const caTodayInfo=()=>{const t=dkey();let D=null;CAQ.forEach(x=>{if(x.date<=t&&(!D||x.date>D))D=x.date});return D?{date:D,today:D===t,qs:CAQ.filter(x=>x.date===D),facts:FACTS.filter(x=>x.date===D)}:null};
+const caTodayRow=(w,d)=>{const at=`data-xopen="${w}-${d}-cat"`;
+ if(!featOn('ca'))return `<div class="task xrow xlk" style="--sc:var(--g)"><span class="dti" aria-hidden="true">🔒</span><span class="tx"><button class="opn" ${at}><b>📰 ${L('caTodayT')}<em class="xo">${L('optional')}</em></b><span>🔒 ${esc(caLockTxt())}</span></button></span><span class="tm"></span></div>`;
+ const I=caTodayInfo();if(!I)return'';const n=I.qs.length,dn=caSt.done['t-'+I.date];
+ return xRow(at,'📰',L('caTodayN').replace('{n}',n),(I.today?L('caTodayLbl'):L('caLatestLbl').replace('{d}',dfmt(I.date)))+(I.facts.length?' · 📌 '+L('caFactsN').replace('{n}',I.facts.length):'')+(dn?` · ✓ ${dn.c}/${dn.n}`:''),`${n} Q`,!!dn)};
+const xRows=(w,d)=>{const g=w*7+d,td=g===openUpTo();let h='';
  if(featOn('news')){const D=newsDays(),fx=FACTS.length;if(D.length||fx){const n=D.length?D[0].items.length:0,allRead=D.length&&D[0].items.every(x=>newsSt.read[x.id]);h+=xRow(`data-xopen="${w}-${d}-news"`,'📰',L('newsT'),L('newsUpd').replace('{n}',n||fx),'',!!allRead)}}
- if(featOn('ca')&&CAQ.length){const k=featOn('caw')?caKind(w,d):'d',N=Math.min(CAN[k],CAQ.length),dn=caSt.done[g+'-'+k];h+=xRow(`data-xopen="${w}-${d}-ca"`,'📝',k==='w'?L('caWeek'):k==='m'?L('caMonth'):L('caT'),`${N} Q`+(dn?` · ✓ ${dn.c}/${dn.n}`:''),`${N} Q`,!!dn)}
+ if(td)h+=caTodayRow(w,d);
+ if(featOn('ca')&&CAQ.length&&!(td&&(featOn('caw')?caKind(w,d):'d')==='d')){const k=featOn('caw')?caKind(w,d):'d',N=Math.min(CAN[k],CAQ.length),dn=caSt.done[g+'-'+k];h+=xRow(`data-xopen="${w}-${d}-ca"`,'📝',k==='w'?L('caWeek'):k==='m'?L('caMonth'):L('caT'),`${N} Q`+(dn?` · ✓ ${dn.c}/${dn.n}`:''),`${N} Q`,!!dn)}
  if(d===5&&featOn('sect')){const H=sect.hist.filter(x=>x.k==='sect'&&x.g===g);h+=xRow(`data-xopen="${w}-${d}-sect"`,'⏱',L('sectT'),L('sectRow')+(H.length?` · ✓ ${H[H.length-1].score}/${H[H.length-1].max}`:''),'15 '+L('minutes')+'<br>25 Q',!!H.length)}
  if(d===2&&featOn('speed')){const H=sect.hist.filter(x=>x.k==='speed'&&x.g===g);h+=xRow(`data-xopen="${w}-${d}-speed"`,'⚡',L('speedT'),L('speedRow')+(H.length?` · ✓ ${H[H.length-1].score}/${H[H.length-1].max}`:''),'5 '+L('minutes')+'<br>10 Q',!!H.length)}
  return h};
 const bmRow=(w,d)=>{const nb=live(bm).length,nm=live(mist).length,mi=featOn('mist');return `<button type="button" class="bmrow" data-xopen="${w}-${d}-rev"${mi?'':' data-rsrc="bm"'}><span>⭐ ${L('saved')} ${nb}${mi?` · ❌ ${L('mistakes')} ${nm}`:''}</span><b>${L('revise')} →</b></button>`};
 /* ---- modal for the extra panels ---- */
-const XT={news:()=>'📰 '+L('newsT'),ca:()=>'📝 '+L('caT'),sect:()=>'⏱ '+L('sectT'),speed:()=>'⚡ '+L('speedT'),rev:()=>'⭐ '+L('revT')};
+const XT={news:()=>'📰 '+L('newsT'),ca:()=>'📝 '+L('caT'),cat:()=>'📰 '+L('caTodayT'),sect:()=>'⏱ '+L('sectT'),speed:()=>'⚡ '+L('speedT'),rev:()=>'⭐ '+L('revT')};
 const openX=(w,d,kind,via)=>{OPEN=w+'-'+d+'-'+kind;const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};trk('task_open',{id:OPEN,w,d,kind,topic:kind});
  if(kind==='rev'){REV=null;if(via)REVSRC=via}
  M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:var(--g)"><div class="mhead"><span><b>${L('week')} ${w+1} · ${tr(DAYN[d])}</b> · <span class="xtt">${XT[kind]()}</span></span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel()};
 const xPanel=kind=>{const[w,d]=OPEN.split('-').map(Number);const tt=document.querySelector('#modal .xtt');if(tt)tt.textContent=XT[kind]();if(!unlocked(w,d)){host().innerHTML=`<div class="empty">🔒 ${esc(lockTxt(w,d))}</div>`;return}
- ({news:newsPanel,ca:caPanel,sect:sectPanel,speed:sectPanel,rev:revPanel})[kind](w,d,kind)};
+ ({news:newsPanel,ca:caPanel,cat:caTodayPanel,sect:sectPanel,speed:sectPanel,rev:revPanel})[kind](w,d,kind)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-xopen]');if(!t)return;const[w,d,kind]=t.dataset.xopen.split('-');if(!unlocked(+w,+d)){toast(lockTxt(+w,+d));return}openX(+w,+d,kind,t.dataset.rsrc)});
 /* ---- 📰 news reader ---- */
 let NSEL=null;
+const factCard=f=>`<article class="ncard fact"><p>${esc(lang==='hi'?(f.fact_hi||f.fact_en):(f.fact_en||f.fact_hi))}</p>${f.src?`<a class="tl" href="${esc(f.src)}" target="_blank" rel="noopener">${L('newsSrc')} ↗</a>`:''}</article>`;
 const newsPanel=()=>{const D=newsDays();if(!NSEL||!D.some(x=>x.date===NSEL))NSEL=D.length?D[0].date:null;const day=D.find(x=>x.date===NSEL);
- const fmt=s=>{try{return new Date(s+'T12:00:00').toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short'})}catch(e){return s}};
+ const fmt=dfmt;
  const facts=FACTS.filter(f=>!NSEL||f.date===NSEL);const fl=(facts.length?facts:FACTS).slice(0,8);
  host().innerHTML=`<p class="soft" style="margin-top:12px">${L('newsIntro')}</p>${D.length>1?`<div class="filter">${D.slice(0,7).map(x=>`<button class="btn sm${x.date===NSEL?'':' ghost'}" data-nday="${x.date}">${fmt(x.date)} · ${x.items.length}</button>`).join('')}</div>`:''}
  <div class="ncards">${day?day.items.map(x=>{const u=lang==='hi'?(x.url_hi||x.url_en):(x.url_en||x.url_hi),mi=lang==='hi'?(x.ministry_hi||x.ministry):x.ministry;return `<article class="ncard"><p class="nmeta"><span class="qtag">${esc(catName(x.cat))}</span>${mi?' '+esc(mi):''}${x.source&&x.source!=='PIB'?' · '+esc(x.source):''}</p><h3>${esc(nPick(x,'title'))}</h3>${nPick(x,'summary')?`<p>${esc(nPick(x,'summary'))}</p>`:''}${u?`<a class="tl" href="${esc(u)}" target="_blank" rel="noopener" data-nlink="${esc(x.id)}">${L('newsRead')} ↗</a>`:''}</article>`}).join(''):`<div class="empty">${L('newsNone')}</div>`}</div>
- ${fl.length?`<h3 style="margin-top:22px">${L('newsFacts')}</h3><div class="ncards">${fl.map(f=>`<article class="ncard fact"><p>${esc(lang==='hi'?(f.fact_hi||f.fact_en):(f.fact_en||f.fact_hi))}</p>${f.src?`<a class="tl" href="${esc(f.src)}" target="_blank" rel="noopener">${L('newsSrc')} ↗</a>`:''}</article>`).join('')}</div>`:''}`;
+ ${fl.length?`<h3 style="margin-top:22px">${L('newsFacts')}</h3><div class="ncards">${fl.map(factCard).join('')}</div>`:''}`;
  if(day){let n=0;day.items.forEach(x=>{if(!newsSt.read[x.id]){newsSt.read[x.id]=1;n++}});const ks=Object.keys(newsSt.read);if(ks.length>600)ks.slice(0,ks.length-600).forEach(k=>delete newsSt.read[k]);store.set('cgl_news',newsSt);trk('news_open',{date:NSEL,n:day.items.length,fresh:n,facts:fl.length})}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-nday],[data-nlink]');if(!t)return;if(t.dataset.nday){NSEL=t.dataset.nday;trk('news_day',{date:NSEL});newsPanel();return}trk('news_link',{id:t.dataset.nlink})});
 /* ---- 📝 current-affairs quiz: daily 5, Sunday 20, month end 30 ---- */
@@ -1427,17 +1441,44 @@ const caPick=(kind)=>{const N=Math.min(CAN[kind],CAQ.length);if(kind==='d'){cons
 const caPanel=(w,d)=>{const g=w*7+d,kind=featOn('caw')?caKind(w,d):'d',key=g+'-'+kind;if(!CAQ.length){host().innerHTML=`<div class="empty">${L('caNone')}</div>`;return}
  if(!CAS||CAS.key!==key){CAS={key,kind,list:caPick(kind).map(x=>x.id),idx:0,ans:{},qt:{}};trk('ca_start',{kind,n:CAS.list.length,day:g+1})}
  const n=CAS.list.length;if(CAS.idx>=n){const c=CAS.list.filter(r=>CAS.ans[r]===(CAI[r]&&CAI[r].q.a)).length;host().innerHTML=`<div class="mintro"><h3>${kind==='w'?L('caWeek'):kind==='m'?L('caMonth'):L('caT')}</h3><div class="res"><div class="tile"><span class="big">${c}</span><span> / ${n}</span></div></div><p style="margin-top:12px;font-weight:700">${L('caScore').replace('{c}',c).replace('{n}',n)}</p><div class="eact"><button class="btn" data-close>${L('closeX')}</button><button class="btn ghost" data-caagain>↺ ${L('caAgain')}</button></div></div>`;return}
- const r=CAS.list[CAS.idx],x=CAI[r];if(!x){CAS.idx++;return caPanel(w,d)}if(CAS.ans[r]===undefined&&CAS.tq!==r){CAS.tq=r;CAS.ts=Date.now()}const v=pick(x.q),ch=CAS.ans[r],it={r,s:'ca',i:0,src:x.src,q:x.q};
+ const r=CAS.list[CAS.idx],x=CAI[r];if(!x){CAS.idx++;return caPanel(w,d)}host().innerHTML=caQHTML()};
+const caV=q=>lang==='hi'&&q.hi&&q.hi.q&&Array.isArray(q.hi.o)&&q.hi.o.length===4&&q.hi.o.every(o=>o!==''&&o!=null)?q.hi:q.en;
+const caQHTML=()=>{const n=CAS.list.length,r=CAS.list[CAS.idx],x=CAI[r];if(CAS.ans[r]===undefined&&CAS.tq!==r){CAS.tq=r;CAS.ts=Date.now()}const v=caV(x.q),ch=CAS.ans[r],it={r,s:'ca',i:0,src:x.src,q:x.q};
  const fact=lang==='hi'?(x.fact_hi||x.fact_en):(x.fact_en||x.fact_hi);
- host().innerHTML=`<div class="qnav"><div class="qbar"><b style="width:${(CAS.idx+1)/n*100}%"></b></div><span class="qof">${L('qOf').replace('{i}',CAS.idx+1).replace('{n}',n)}</span></div>
+ return `<div class="qnav"><div class="qbar"><b style="width:${(CAS.idx+1)/n*100}%"></b></div><span class="qof">${L('qOf').replace('{i}',CAS.idx+1).replace('{n}',n)}</span></div>
  <div class="qcard"><p class="qn">${esc(x.date)}${x.cat?' · '+esc(catName(x.cat)):''} ${star(it)}</p><p class="qt">${rich(v.q)}</p><div class="opts">${v.o.map((o,k)=>{let c='';if(ch!==undefined){if(k===x.q.a)c=' right';else if(k===ch)c=' wrong'}return `<button class="opt${c}" data-caa="${k}"${ch!==undefined?' disabled':''}><b>${'ABCD'[k]}</b><span>${rich(o)}</span></button>`}).join('')}</div>
  ${ch!==undefined?`<div class="xp"><b>${ch===x.q.a?'✓ '+L('correct'):'✗ '+L('wrong')+' · '+L('answer')+': '+'ABCD'[x.q.a]}</b>${v.x?'<br>'+rich(v.x):''}${fact?`<div class="cafact">📌 <b>${L('caFact')}:</b> ${esc(fact)}</div>`:''}${x.src?`<a class="tl" href="${esc(x.src)}" target="_blank" rel="noopener">${L('caSrc')} ↗</a>`:''}</div><div class="qpg" style="grid-template-columns:1fr"><button class="btn" data-canext>${CAS.idx<n-1?L('caNext')+' →':L('caFinish')}</button></div>`:''}</div>`};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-caa],[data-canext],[data-caagain]');if(!t||!CAS||!OPEN||!/-ca$/.test(OPEN))return;const[w,d]=OPEN.split('-').map(Number);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-caa],[data-canext],[data-caagain]');if(!t||!CAS||!OPEN||!/-cat?$/.test(OPEN))return;const[w,d]=OPEN.split('-').map(Number);
  if(t.dataset.caa!==undefined){const r=CAS.list[CAS.idx],x=CAI[r];if(!x||CAS.ans[r]!==undefined)return;const k=+t.dataset.caa,ok=k===x.q.a;CAS.ans[r]=k;CAS.qt=CAS.qt||{};CAS.qt[r]=Math.round((Date.now()-(CAS.ts||Date.now()))/1000);caSt.ans[r]={c:ok,at:Date.now()};
   const ks=Object.keys(caSt.ans);if(ks.length>1500)ks.sort((a,b)=>caSt.ans[a].at-caSt.ans[b].at).slice(0,ks.length-1500).forEach(z=>delete caSt.ans[z]);store.set('cgl_ca',caSt);
-  qAnswered({r,s:'ca',i:0,src:x.src,q:x.q},ok,'ca');trk('ca_answer',{r,kind:CAS.kind,correct:ok,cat:x.cat,admin:x.admin?1:undefined});caPanel(w,d);return}
- if(t.dataset.canext!==undefined){CAS.idx++;if(CAS.idx>=CAS.list.length){const n=CAS.list.length,c=CAS.list.filter(r=>CAI[r]&&CAS.ans[r]===CAI[r].q.a).length;caSt.done[CAS.key]={n,c,at:Date.now()};caSt.hist=caSt.hist.concat({key:CAS.key,kind:CAS.kind,n,c,at:Date.now()}).slice(-120);store.set('cgl_ca',caSt);const qs=CAS.list.map(r=>{const a=CAS.ans[r];return[r,a===undefined?-1:a,CAI[r]&&a===CAI[r].q.a?1:0,(CAS.qt||{})[r]||0]}),wc={};qs.forEach(q=>{const x=CAI[q[0]];if(q[1]>=0&&!q[2]&&x&&x.cat)wc[x.cat]=(wc[x.cat]||0)+1});trk('ca_submit',{kind:CAS.kind,n,c,day:w*7+d+1,qs,wrongTopics:Object.entries(wc).map(([cat,n])=>({cat,n})),total:qs.reduce((a,q)=>a+q[3],0)});markActive('ca')}caPanel(w,d);const P=$('panel');if(P)P.parentNode.scrollTop=0;return}
- if(t.dataset.caagain!==undefined){trk('ca_again',{kind:CAS.kind});CAS.idx=0;CAS.ans={};CAS.qt={};CAS.tq=null;caPanel(w,d)}});
+  qAnswered({r,s:'ca',i:0,src:x.src,q:x.q},ok,'ca');trk('ca_answer',{r,kind:CAS.kind,correct:ok,cat:x.cat,admin:x.admin?1:undefined});caGo(w,d);return}
+ if(t.dataset.canext!==undefined){CAS.idx++;if(CAS.idx>=CAS.list.length){const n=CAS.list.length,c=CAS.list.filter(r=>CAI[r]&&CAS.ans[r]===CAI[r].q.a).length;caSt.done[CAS.key]={n,c,at:Date.now()};caSt.hist=caSt.hist.concat({key:CAS.key,kind:CAS.kind,n,c,at:Date.now()}).slice(-120);store.set('cgl_ca',caSt);const qs=CAS.list.map(r=>{const a=CAS.ans[r];return[r,a===undefined?-1:a,CAI[r]&&a===CAI[r].q.a?1:0,(CAS.qt||{})[r]||0]}),wc={};qs.forEach(q=>{const x=CAI[q[0]];if(q[1]>=0&&!q[2]&&x&&x.cat)wc[x.cat]=(wc[x.cat]||0)+1});trk('ca_submit',{kind:CAS.kind,n,c,day:w*7+d+1,qs,wrongTopics:Object.entries(wc).map(([cat,n])=>({cat,n})),total:qs.reduce((a,q)=>a+q[3],0)});markActive('ca');if(CAS.kind==='t')viewPlan()}caGo(w,d);const P=$('panel');if(P)P.parentNode.scrollTop=0;return}
+ if(t.dataset.caagain!==undefined){trk('ca_again',{kind:CAS.kind});CAS.idx=0;CAS.ans={};CAS.qt={};CAS.tq=null;caGo(w,d)}});
+/* ---- 📰 today's current affairs: the newest day's questions + that day's must-know facts; older days and months on request ---- */
+let CTS=null;
+const caGo=(w,d)=>/-cat$/.test(OPEN)?caTodayPanel(w,d):caPanel(w,d);
+const caDays=ym=>{const m=new Map(),t=dkey();CAQ.forEach(x=>{if(x.date>t||(ym&&x.date.slice(0,7)!==ym))return;const e=m.get(x.date)||{q:0,f:0};e.q++;m.set(x.date,e)});FACTS.forEach(x=>{if(x.date>t||(ym&&x.date.slice(0,7)!==ym))return;const e=m.get(x.date)||{q:0,f:0};e.f++;m.set(x.date,e)});return[...m.entries()].sort((a,b)=>a[0]<b[0]?1:-1)};
+const ymName=ym=>{try{return new Date(ym+'-15T12:00:00').toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{month:'short',year:'numeric'})}catch(e){return ym}};
+const caTodayPanel=(w,d)=>{const g=w*7+d;
+ if(!featOn('ca')){host().innerHTML=`<div class="lockpane"><span class="lkic" aria-hidden="true">🔒</span><p>${esc(caLockTxt())}</p></div>`;return}
+ const I=caTodayInfo();if(!I){host().innerHTML=`<div class="empty">${L('caNone')}</div>`;return}
+ if(!CTS||CTS.g!==g||CTS.base!==I.date)CTS={g,base:I.date,date:I.date,mode:'q',month:''};
+ const date=CTS.date,qs=CAQ.filter(x=>x.date===date),facts=FACTS.filter(x=>x.date===date),key='t-'+date;if(CTS.mode==='q'&&!qs.length)CTS.mode='f';
+ const days=caDays(CTS.month),dl=CTS.month?days:days.slice(0,7),old=((CAR&&CAR.all_months)||[]).map(m=>m.month).filter(m=>m<I.date.slice(0,7));
+ const lbl=date===I.date?(I.today?L('caTodayLbl'):L('caLatestLbl').replace('{d}',dfmt(date))):dfmt(date);
+ const head=`<p class="soft catd" style="margin-top:12px">${L('caTodayIntro').replace('{d}',esc(lbl))}</p>
+ <div class="seg rseg"><button type="button" data-ctm="q" aria-pressed="${CTS.mode==='q'}"${qs.length?'':' disabled'}>📝 ${L('caQuiz')} · ${qs.length}</button><button type="button" data-ctm="f" aria-pressed="${CTS.mode==='f'}"${facts.length?'':' disabled'}>📌 ${L('caFactsT')} · ${facts.length}</button></div>
+ ${dl.length>1||CTS.month?`<div class="filter">${dl.map(([x,c])=>`<button class="btn sm${x===date?'':' ghost'}" data-ctday="${x}">${dfmt(x)} · ${c.q} Q</button>`).join('')}</div>`:''}
+ ${old.length?`<label class="camon soft">${L('caOlder')} <select data-ctmon><option value="">${L('caRecent')}</option>${old.map(m=>`<option value="${m}"${m===CTS.month?' selected':''}>${ymName(m)}</option>`).join('')}</select></label>`:''}`;
+ if(CTS.mode==='f'){host().innerHTML=head+(facts.length?`<div class="ncards">${facts.map(factCard).join('')}</div>`:`<div class="empty">${L('newsNone')}</div>`);if(CTS.ft!==date){CTS.ft=date;trk('ca_facts',{date,n:facts.length})}return}
+ if(!CAS||CAS.key!==key){CAS={key,kind:'t',list:qs.map(x=>x.id),idx:0,ans:{},qt:{}};trk('ca_start',{kind:'t',n:qs.length,day:g+1,date})}
+ const n=CAS.list.length;
+ if(CAS.idx>=n){const c=CAS.list.filter(r=>CAS.ans[r]===(CAI[r]&&CAI[r].q.a)).length;host().innerHTML=head+`<div class="mintro"><div class="res"><div class="tile"><span class="big">${c}</span><span> / ${n}</span></div></div><p style="margin-top:12px;font-weight:700">${L('caScore').replace('{c}',c).replace('{n}',n)}</p><div class="eact">${facts.length?`<button class="btn" data-ctm="f">📌 ${L('caFactsT')} · ${facts.length}</button>`:''}<button class="btn ghost" data-caagain>↺ ${L('caAgain')}</button><button class="btn ghost" data-close>${L('closeX')}</button></div></div>`;return}
+ if(!CAI[CAS.list[CAS.idx]]){CAS.idx++;return caTodayPanel(w,d)}host().innerHTML=head+caQHTML()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ctm],[data-ctday]');if(!t||!CTS||!OPEN||!/-cat$/.test(OPEN))return;const[w,d]=OPEN.split('-').map(Number);
+ if(t.dataset.ctm){CTS.mode=t.dataset.ctm;trk('ca_today_tab',{to:CTS.mode,date:CTS.date})}else{CTS.date=t.dataset.ctday;trk('ca_day',{date:CTS.date})}caTodayPanel(w,d);const P=$('panel');if(P)P.parentNode.scrollTop=0});
+document.addEventListener('change',async e=>{const t=e.target.closest('[data-ctmon]');if(!t||!CTS||!OPEN||!/-cat$/.test(OPEN))return;const[w,d]=OPEN.split('-').map(Number),m=t.value;CTS.month=m;t.disabled=true;
+ if(m){await caMonth(m);const D=caDays(m);if(D.length)CTS.date=(D.find(([,c])=>c.q)||D[0])[0]}else{const I=caTodayInfo();if(I)CTS.date=I.date}if(OPEN&&/-cat$/.test(OPEN))caTodayPanel(w,d)});
 /* ---- ⭐ / ❌ revise: one question at a time, Saved / Mistakes, by subject ---- */
 let REV=null,REVSRC=null;
 const revList=(src,s)=>live(src==='bm'?bm:mist).filter(e=>s==='all'||e.s===s).sort((a,b)=>b.at-a.at).map(e=>e.r);

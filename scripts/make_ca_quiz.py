@@ -16,10 +16,13 @@ For every news item:
 
 Output: data/ca_auto.json in the content/ca.json shape ({months:[{month, items:[...]}]}), last 12 months.
 Each item: auto:true, kind 'q'|'fact', rule, id (stable), sid (source id), date, cat, fact_en, fact_hi, src.
+The app never downloads ca_auto.json: write_slices() also writes data/ca_auto_recent.json (last 45 days)
+and data/ca_auto/YYYY-MM.json (one per month) with only the fields the app and admin read.
 
 Usage:
   python3 scripts/make_ca_quiz.py [--news data/news.json] [--out data/ca_auto.json] [--content content]
                                   [--days 3] [--no-pib] [--no-air] [--no-dd]
+  python3 scripts/make_ca_quiz.py --out data/ca_auto.json --slices-only   # rewrite only the small app files
 """
 import argparse
 import datetime as dt
@@ -2319,6 +2322,79 @@ def write_out(path, old, new_items, seen_sids_new, today=None):
     return changed
 
 
+# Small files the app downloads, so a phone never fetches the whole ca_auto.json (that file stays the bot's own state).
+#   data/ca_auto_recent.json  last RECENT_DAYS days: every question + up to RECENT_FACTS_PER_DAY fact cards a day
+#   data/ca_auto/YYYY-MM.json one file per month, every item (opened only when an older month is asked for)
+SLICE_KEYS = ("date", "cat", "kind", "auto", "fact_en", "fact_hi", "src", "q")
+RECENT_DAYS = 45
+RECENT_FACTS_PER_DAY = 10
+
+
+def _slim(item):
+    return {k: item[k] for k in SLICE_KEYS if item.get(k) not in (None, "", [], {})}
+
+
+def _dump_small(path, data):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                return
+    except OSError:
+        pass
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def write_slices(path, recent_days=RECENT_DAYS, facts_per_day=RECENT_FACTS_PER_DAY):
+    """Writes ca_auto_recent.json and ca_auto/YYYY-MM.json next to the ca_auto.json at `path`."""
+    data = load_out(path)
+    months = [m for m in data.get("months", []) if m.get("month") and m.get("items")]
+    base = os.path.dirname(path) or "."
+    month_dir = os.path.join(base, "ca_auto")
+    index = []
+    for m in months:
+        items = [_slim(i) for i in m["items"]]
+        nq = sum(1 for i in items if i.get("kind") == "q")
+        index.append({"month": m["month"], "q": nq, "facts": len(items) - nq})
+        _dump_small(os.path.join(month_dir, m["month"] + ".json"),
+                    {"updated": data.get("updated"), "months": [{"month": m["month"], "items": items}]})
+    keep = {m["month"] + ".json" for m in months}
+    if os.path.isdir(month_dir):
+        for f in os.listdir(month_dir):
+            if re.fullmatch(r"\d{4}-\d{2}\.json", f) and f not in keep:
+                os.remove(os.path.join(month_dir, f))
+    dates = [i["date"] for m in months for i in m["items"] if i.get("date")]
+    recent = []
+    if dates:
+        newest = dt.date.fromisoformat(max(dates))
+        start = (newest - dt.timedelta(days=recent_days - 1)).isoformat()
+        for m in months:
+            facts_on = {}
+            items = []
+            for i in m["items"]:
+                if i.get("date", "") < start:
+                    continue
+                if i.get("kind") == "fact":
+                    facts_on.setdefault(i["date"], []).append(i)
+                else:
+                    items.append(_slim(i))
+            for day, facts in facts_on.items():
+                # facts with Hindi first, then the generator's own order
+                picked = {id(f) for f in sorted(facts, key=lambda f: not f.get("fact_hi"))[:facts_per_day]}
+                items += [_slim(f) for f in facts if id(f) in picked]
+            if items:
+                items.sort(key=lambda x: (x["date"], x.get("kind") == "q"), reverse=True)
+                recent.append({"month": m["month"], "items": items})
+        recent_from = start
+    else:
+        recent_from = None
+    _dump_small(os.path.join(base, "ca_auto_recent.json"),
+                {"updated": data.get("updated"), "source": data.get("source"), "from": recent_from,
+                 "months": recent, "all_months": index})
+
+
 def make_bank(content_dir, out_path, news_items=()):
     bank = Bank()
     for d in (content_dir, "data"):
@@ -2339,7 +2415,12 @@ def main():
     ap.add_argument("--no-pib", action="store_true")
     ap.add_argument("--no-air", action="store_true")
     ap.add_argument("--no-dd", action="store_true")
+    ap.add_argument("--slices-only", action="store_true", help="only rewrite the small app files from --out")
     a = ap.parse_args()
+    if a.slices_only:
+        write_slices(a.out)
+        print(f"slices written next to {a.out}")
+        return 0
 
     today = dt.datetime.now(IST).date()
     old = load_out(a.out)
@@ -2350,6 +2431,7 @@ def main():
     before = set(seen_sids)
     new = generate(items, bank, seen_sids, seen_q, recent)
     changed = write_out(a.out, old, new, seen_sids - before, today)
+    write_slices(a.out)
     nq = sum(1 for x in new if x["kind"] == "q")
     print(f"sources {log} ({nreq} requests); new questions {nq}, new fact cards {len(new) - nq}; "
           f"{'written' if changed else 'no change'}: {a.out}")

@@ -595,11 +595,22 @@ const caNorm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f
 const caId = x => 'c' + (x.date || '') + '-' + hstr(caNorm(x.q && x.q.en && x.q.en.q || x.fact_en || ''));
 const fresh = u => fetch(u + '?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
 let CAD = null, EDIT = null, CAQ2 = '';
+/* the bot's questions come in small files: ca_auto_recent.json (last 45 days) + data/ca_auto/YYYY-MM.json opened on request.
+   ca_auto.json (5 MB) is the bot's own state and is never downloaded here. */
+const CAMON = {};
+const caFiles = (f1, f2) => {
+  const files = [], seen = new Set();
+  [[f1, 'ca.json'], [f2, 'ca_auto_recent.json'], ...Object.keys(CAMON).sort().reverse().map(m => [CAMON[m], 'ca_auto/' + m + '.json'])].forEach(([j, name]) => ((j && j.months) || []).forEach(m => (m.items || []).forEach(x => {
+    if (!x || !x.date || !x.q) return; const id = caId(x); if (seen.has(id)) return; seen.add(id); files.push({...x, file: name, id}); })));
+  return files.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+};
 async function loadCaData() {
-  const [ca, hid, f1, f2] = await Promise.all([FB.listCa(200), FB.listIds('ca_hidden'), fresh('data/ca.json'), fresh('data/ca_auto.json')]);
-  const files = []; [[f1, 'ca.json'], [f2, 'ca_auto.json']].forEach(([j, name]) => ((j && j.months) || []).forEach(m => (m.items || []).forEach(x => { if (x && x.date && x.q) files.push({...x, file: name, id: caId(x)}); })));
-  files.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  CAD = {ca, hidden: Object.fromEntries(hid.map(x => [x.id, x])), files};
+  const [ca, hid, f1, f2] = await Promise.all([FB.listCa(200), FB.listIds('ca_hidden'), fresh('data/ca.json'), fresh('data/ca_auto_recent.json')]);
+  CAD = {ca, hidden: Object.fromEntries(hid.map(x => [x.id, x])), files: caFiles(f1, f2), raw: [f1, f2], months: ((f2 && f2.all_months) || []).map(m => m.month)};
+}
+async function loadCaMonth(m) {
+  if (!CAMON[m]) { const j = await fetch('data/ca_auto/' + m + '.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null); if (!j) throw new Error('could not read ca_auto/' + m + '.json'); CAMON[m] = j; }
+  CAD.files = caFiles(...CAD.raw);
 }
 const formVal = () => {
   const v = id => ($(id) ? $(id).value.trim() : '');
@@ -636,7 +647,7 @@ function drawCa() {
   <p class="err" id="fErr" role="alert"></p><div id="fPv"></div>
   <div class="fl"><button type="button" class="btn ghost" id="fPrev">Preview</button><button class="btn" id="fSave">${e ? 'Save changes' : 'Add question'}</button>${e ? '<button type="button" class="btn ghost" id="fCancel">Cancel edit</button>' : ''}</div></form></div>
   <div class="card sec"><h2>Your questions (${CAD.ca.length})</h2>${CAD.ca.length ? CAD.ca.map(x => `<div class="qrow"><div><p><span class="tag">${esc(x.date)}</span> <span class="tag">${esc(x.cat || '')}</span> ${esc(x.en && x.en.q || '')}</p><p class="mutd">Answer ${'ABCD'[x.a] || '?'}: ${esc(x.en && x.en.o ? x.en.o[x.a] : '')}${x.hi && x.hi.q ? ' · Hindi ✓' : ''}${x.by ? ' · by ' + esc(x.by) : ''}</p></div><div class="fl"><button class="btn ghost sm" data-caedit="${esc(x.id)}">Edit</button><button class="btn ghost sm" data-cadel="${esc(x.id)}">Delete</button></div></div>`).join('') : '<p class="soft" style="margin-top:8px">No admin questions yet.</p>'}</div>
-  <div class="card sec"><h2>Question bank (files)</h2><p class="soft" style="margin:4px 0 10px">${CAD.files.length} questions from ca.json and ca_auto.json. Hide a wrong or outdated one: students stop seeing it.</p><div class="search"><input id="caq" type="search" placeholder="Search date, words or category…" value="${esc(CAQ2)}"></div>
+  <div class="card sec"><h2>Question bank (files)</h2><p class="soft" style="margin:4px 0 10px">${CAD.files.length} questions from ca.json and the daily bot (last 45 days${Object.keys(CAMON).length ? ' + ' + Object.keys(CAMON).sort().join(', ') : ''}). Hide a wrong or outdated one: students stop seeing it.</p>${CAD.months.length ? `<div class="fl" style="margin-bottom:8px"><label class="soft">Older month <select id="camon"><option value="">Pick a month to add…</option>${CAD.months.map(m => `<option value="${esc(m)}">${esc(m)}${CAMON[m] ? ' ✓ added' : ''}</option>`).join('')}</select></label></div>` : ''}<div class="search"><input id="caq" type="search" placeholder="Search date, words or category…" value="${esc(CAQ2)}"></div>
   ${files.map(x => { const h = !!CAD.hidden[x.id]; return `<div class="qrow${h ? ' hid' : ''}"><div><p><span class="tag">${esc(x.date)}</span> <span class="tag">${esc(x.cat || '')}</span>${x.auto ? ' <span class="tag">auto</span>' : ''} ${esc(x.q.en.q)}</p><p class="mutd">Answer ${'ABCD'[x.q.a]}: ${esc(x.q.en.o[x.q.a])} · ${esc(x.file)}${h ? ' · hidden' : ''}</p></div><button class="btn ${h ? '' : 'ghost '}sm" data-cahide="${esc(x.id)}">${h ? 'Unhide' : 'Hide'}</button></div>`; }).join('')}
   ${CAD.files.length > files.length ? `<p class="mutd" style="margin-top:8px">Showing ${files.length}. Search to find others.</p>` : ''}</div>`;
   const show = () => { const v = formVal(), er = formErr(v); $('fErr').textContent = er; $('fPv').innerHTML = er ? '' : pvHTML(v); return er ? null : v; };
@@ -646,6 +657,7 @@ function drawCa() {
     const doc = {date: v.date, cat: v.cat, en: v.en, hi: v.hi.q ? v.hi : {q: '', o: [], x: ''}, a: v.a, src: v.src, by: ME.email};
     try { if (EDIT) await FB.updateCa(EDIT, doc); else await FB.addCa(doc); toast(EDIT ? 'Question saved' : 'Question added'); EDIT = null; await loadCaData(); drawCa(); }
     catch (x) { $('fErr').textContent = 'Could not save: ' + (x.code || x.message); $('fSave').disabled = false; } };
+  if ($('camon')) $('camon').onchange = async ev => { const m = ev.target.value; if (!m) return; ev.target.disabled = true; try { await loadCaMonth(m); toast('Added ' + m); } catch (e) { toast('Could not load ' + m + ': ' + (e.message || e)); } drawCa(); };
   $('caq').oninput = ev => { CAQ2 = ev.target.value; const pos = ev.target.selectionStart; drawCa(); const q = $('caq'); q.focus(); q.setSelectionRange(pos, pos); };
   main.querySelectorAll('[data-caedit]').forEach(b => b.onclick = () => { EDIT = b.dataset.caedit; drawCa(); scrollTo(0, 0); });
   main.querySelectorAll('[data-cadel]').forEach(b => b.onclick = async () => { const x = CAD.ca.find(y => y.id === b.dataset.cadel); if (!confirm('Delete this question?\n\n' + (x && x.en ? x.en.q : ''))) return; b.disabled = true; try { await FB.deleteCa(b.dataset.cadel); toast('Deleted'); if (EDIT === b.dataset.cadel) EDIT = null; await loadCaData(); drawCa(); } catch (e) { toast('Could not delete: ' + (e.code || e.message)); b.disabled = false; } });
