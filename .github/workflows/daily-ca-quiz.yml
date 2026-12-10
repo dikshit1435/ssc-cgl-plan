@@ -26,9 +26,10 @@ jobs:
       - name: Fetch news and make the quiz (standard library only, no AI)
         run: bash scripts/run_daily.sh
 
-      - name: Commit the quiz and the source status
+      - name: Commit the quiz, its small app files and the source status
         run: |
-          git add data/ca_auto.json data/source_status.json
+          # ca_auto.json = the bot's own state; the app reads only ca_auto_recent.json and data/ca_auto/YYYY-MM.json
+          git add data/ca_auto.json data/ca_auto_recent.json data/ca_auto data/source_status.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
