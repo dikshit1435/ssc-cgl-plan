@@ -125,7 +125,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 <header class="top" id="top" hidden>
   <div class="row"><h1>Namaste SSC · Students</h1><span class="mutd" id="who"></span><button class="btn ghost" id="theme" title="Theme">◐</button><label class="trkm" title="Full = every click is saved. Lean = only test and quiz results are saved (uses far fewer free Firestore writes).">Tracking <select id="trkMode" aria-label="Tracking mode"><option value="full">Full</option><option value="lean">Lean (save quota)</option></select></label><button class="btn ghost" id="reload">↻ Refresh</button><button class="btn ghost" id="out">Sign out</button></div>
-  <nav class="tabs" id="tabs"><a href="#overview">Overview</a><a href="#students">Students</a><a href="#ca">Current affairs</a><a href="#news">News</a><a href="#ask">Ask<span class="hide-s"> about your students</span></a><a href="#export">Export</a></nav>
+  <nav class="tabs" id="tabs"><a href="#overview">Overview</a><a href="#students">Students</a><a href="#ca">Current affairs</a><a href="#news">News</a><a href="#access">Access<span id="accN"></span></a><a href="#ask">Ask<span class="hide-s"> about your students</span></a><a href="#export">Export</a></nav>
 </header>
 <main id="main"><p class="loading">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
@@ -298,7 +298,7 @@ const go = h => { if (location.hash !== h) location.hash = h; else render(); };
 async function boot() {
   try {
     const mod = await import('./fb.js?t=' + Date.now());
-    FB = await mod.connect();
+    FB = await mod.connect(); window.__FB = FB;
     if (FB.mock && FB.seed) FB.seed();
     window.__adm = {FB};
     FB.onUser(u => onUser(u, mod.ADMIN_EMAIL));
@@ -352,6 +352,7 @@ function render() {
   if (h === 'export') return viewExport();
   if (h === 'ca') return viewCa();
   if (h === 'news') return viewNews();
+  if (h === 'access') return viewAccess();
   return viewOverview();
 }
 
@@ -687,4 +688,35 @@ function drawNews() {
 boot();
 </script>
 </body>
+
+<script type="module">
+/* ---------------- full access: requests from Settings → approve / remove ---------------- */
+const $a = id => document.getElementById(id);
+const escA = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const when = ms => ms ? new Date(ms).toLocaleString('en-IN', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '—';
+const fb = () => window.__FB;
+async function loadAccess() { const F = fb(); const [req, acc] = await Promise.all([F.listIds('access_req'), F.listIds('access')]); const on = new Set(acc.map(a => a.id)); return {req: req.filter(r => !on.has(r.id)).sort((a, b) => (b.at || 0) - (a.at || 0)), acc: acc.sort((a, b) => (b.at || 0) - (a.at || 0))}; }
+async function badge() { try { const {req} = await loadAccess(); const b = $a('accN'); if (b) b.textContent = req.length ? ` (${req.length})` : ''; return true; } catch (e) { return false; } }
+const person = x => `<span class="who">${x.photo ? `<img class="av" src="${escA(x.photo)}" alt="" referrerpolicy="no-referrer">` : '<span class="av" aria-hidden="true">' + escA((x.name || x.email || '?')[0]) + '</span>'}<span>${escA(x.name || '—')}<small>${escA(x.email || '')}</small></span></span>`;
+window.viewAccess = async () => {
+  const main = $a('main'); main.innerHTML = '<p class="loading">Loading…</p>';
+  let D; try { D = await loadAccess(); } catch (e) { main.innerHTML = `<div class="card"><p class="err">Could not read access lists: ${escA(e.code || e.message)}</p><p class="soft" style="margin-top:6px">Publish the new Firestore rules (access, access_req).</p></div>`; return; }
+  const b = $a('accN'); if (b) b.textContent = D.req.length ? ` (${D.req.length})` : '';
+  main.innerHTML = `<div class="card"><h2>Full access requests (${D.req.length})</h2><p class="soft" style="margin:4px 0 10px">Students ask from Settings → Full access. Approve opens every day, test and tool for them.</p>
+  ${D.req.length ? `<div class="list">${D.req.map(r => `<div class="li">${person(r)}<span class="v" style="display:flex;gap:8px;align-items:center"><small class="mutd">${when(r.at)}${r.day ? ' · on day ' + r.day : ''}</small><button class="btn" data-grant="${escA(r.id)}">Approve</button><button class="btn ghost" data-deny="${escA(r.id)}">Decline</button></span></div>`).join('')}</div>` : '<p class="soft">No requests waiting.</p>'}</div>
+  <div class="card sec"><h2>Have full access (${D.acc.length})</h2>${D.acc.length ? `<div class="list" style="margin-top:10px">${D.acc.map(a => `<div class="li">${person(a)}<span class="v" style="display:flex;gap:8px;align-items:center"><small class="mutd">since ${when(a.at)}</small><button class="btn ghost" data-revoke="${escA(a.id)}">Remove</button></span></div>`).join('')}</div>` : '<p class="soft" style="margin-top:6px">Nobody yet.</p>'}</div>`;
+  window.__ACC = D;
+};
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-grant],[data-deny],[data-revoke]'); if (!t) return; const F = fb(), D = window.__ACC || {req: [], acc: []}; t.disabled = true;
+  try {
+    if (t.dataset.grant) { const r = D.req.find(x => x.id === t.dataset.grant) || {}; await F.grantAccess(t.dataset.grant, {name: r.name || '', email: r.email || '', photo: r.photo || ''}); await F.deleteAccessReq(t.dataset.grant); }
+    else if (t.dataset.deny) await F.deleteAccessReq(t.dataset.deny);
+    else if (t.dataset.revoke) await F.removeAccess(t.dataset.revoke);
+    window.viewAccess();
+  } catch (err) { t.disabled = false; t.insertAdjacentHTML('afterend', `<small class="err">Failed: ${escA(err.code || err.message)}</small>`); }
+});
+/* request count on the tab: retries until signed in, then refreshes every 5 minutes */
+let okOnce = false; setInterval(async () => { if (window.__FB && (!okOnce || Date.now() % 300000 < 5000)) okOnce = (await badge()) || okOnce; }, 5000);
+</script>
 </html>

@@ -99,6 +99,13 @@ async function realApi() {
     async setTrackMode(m) { await FS.setDoc(FS.doc(db, 'config', 'app'), {trackMode: m, at: FS.serverTimestamp(), by: (auth.currentUser || {}).email || ''}, {merge: true}); },
     hide: (coll, id, data) => FS.setDoc(FS.doc(db, coll, id), {...data, at: FS.serverTimestamp()}),
     unhide: (coll, id) => FS.deleteDoc(FS.doc(db, coll, id)),
+    /* full access: access_req/{uid} = student's request, access/{uid} = admin's yes ({full:true}) */
+    async getAccess(uid) { const s = await FS.getDoc(FS.doc(db, 'access', uid)); return s.exists() ? plain(s.data()) : null; },
+    async getAccessReq(uid) { const s = await FS.getDoc(FS.doc(db, 'access_req', uid)); return s.exists() ? plain(s.data()) : null; },
+    requestAccess: (uid, data) => FS.setDoc(FS.doc(db, 'access_req', uid), {...data, at: FS.serverTimestamp()}),
+    grantAccess: (uid, data) => FS.setDoc(FS.doc(db, 'access', uid), {...data, full: true, at: FS.serverTimestamp(), by: (auth.currentUser || {}).email || ''}),
+    removeAccess: uid => FS.deleteDoc(FS.doc(db, 'access', uid)),
+    deleteAccessReq: uid => FS.deleteDoc(FS.doc(db, 'access_req', uid)),
     async ask(system, prompt) {
       const AI = await import(SDK + 'firebase-ai.js');
       const ai = AI.getAI(app, {backend: new AI.GoogleAIBackend()});
@@ -178,6 +185,12 @@ function mockApi() {
     async setTrackMode(m) { await delay(); const db = load(); db.config = db.config || {}; db.config.app = {trackMode: m, at: Date.now(), by: (user || {}).email || ''}; save(db); },
     async hide(coll, id, data) { await delay(); const db = load(); (db[coll] = db[coll] || {})[id] = {...JSON.parse(JSON.stringify(data || {})), at: Date.now()}; save(db); },
     async unhide(coll, id) { await delay(); const db = load(); if (db[coll]) delete db[coll][id]; save(db); },
+    async getAccess(uid) { await delay(); const d = (load().access || {})[uid]; return d || null; },
+    async getAccessReq(uid) { await delay(); const d = (load().access_req || {})[uid]; return d || null; },
+    async requestAccess(uid, data) { await delay(); const db = load(); (db.access_req = db.access_req || {})[uid] = {...data, at: Date.now()}; save(db); },
+    async grantAccess(uid, data) { await delay(); const db = load(); (db.access = db.access || {})[uid] = {...data, full: true, at: Date.now(), by: (user || {}).email || ''}; save(db); },
+    async removeAccess(uid) { await delay(); const db = load(); if (db.access) delete db.access[uid]; save(db); },
+    async deleteAccessReq(uid) { await delay(); const db = load(); if (db.access_req) delete db.access_req[uid]; save(db); },
     async ask(system, prompt) {
       await delay();
       if (/[?&]ai=fail\b/.test(location.search)) throw err('AI/api-not-enabled', 'Firebase AI Logic API has not been used in project ssc-cgl-plan before or it is disabled.');
