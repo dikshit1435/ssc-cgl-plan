@@ -47,7 +47,7 @@ async function realApi() {
   provider.setCustomParameters({prompt: 'select_account'});
   const redirectDone = AU.getRedirectResult(auth).catch(e => { console.warn('redirect sign-in', e && e.code); return null; });
   const userRef = uid => FS.doc(db, 'users', uid);
-  const toUser = u => u && {uid: u.uid, name: u.displayName || '', email: u.email || '', photo: u.photoURL || '', verified: !!u.emailVerified};
+  const toUser = u => u && {uid: u.uid, name: u.displayName || (u.email || '').split('@')[0], email: u.email || '', photo: u.photoURL || '', verified: !!u.emailVerified};
 
   const fieldsFor = (w, extra = {}) => {
     const out = {...extra};
@@ -74,6 +74,17 @@ async function realApi() {
       }
     },
     signInRedirect: () => AU.signInWithRedirect(auth, provider),
+    /* email + password: sign in, or make the account when this email has none (no verify step).
+       Wrong password comes back as invalid-credential too, so a failed create with email-already-in-use = wrong password. */
+    async emailSignIn(email, pass) {
+      try { return toUser((await AU.signInWithEmailAndPassword(auth, email, pass)).user); }
+      catch (e) {
+        if (!/user-not-found|invalid-credential|invalid-login-credentials/.test(e && e.code || '')) throw e;
+        try { return toUser((await AU.createUserWithEmailAndPassword(auth, email, pass)).user); }
+        catch (x) { throw (x && x.code) === 'auth/email-already-in-use' ? Object.assign(new Error('wrong password'), {code: 'auth/wrong-password'}) : x; }
+      }
+    },
+    resetPassword: email => AU.sendPasswordResetEmail(auth, email),
     signOut: () => AU.signOut(auth),
     async getUser(uid) { const s = await FS.getDoc(userRef(uid)); return s.exists() ? plain(s.data()) : null; },
     createUser: (uid, data) => FS.setDoc(userRef(uid), {...data, createdAt: FS.serverTimestamp(), lastSeen: FS.serverTimestamp()}, {merge: true}),
@@ -153,6 +164,15 @@ function mockApi() {
     redirectDone: Promise.resolve(null),
     async signIn() { await delay(); user = FAKE; sessionStorage.setItem(UK, JSON.stringify(user)); emit(); return user; },
     signInRedirect() { return api.signIn(); },
+    /* email accounts kept in fbmock_pw {email: password}; a new email makes the account */
+    async emailSignIn(email, pass) {
+      await delay(); let P = {}; try { P = JSON.parse(localStorage.getItem('fbmock_pw')) || {}; } catch (e) {}
+      if (P[email] !== undefined && P[email] !== pass) throw err('auth/wrong-password');
+      if (P[email] === undefined) { P[email] = pass; localStorage.setItem('fbmock_pw', JSON.stringify(P)); }
+      user = {uid: 'em-' + email.replace(/[^\w]/g, '_'), name: email.split('@')[0], email, photo: '', verified: false};
+      sessionStorage.setItem(UK, JSON.stringify(user)); emit(); return user;
+    },
+    async resetPassword(email) { await delay(); if (!/@/.test(email)) throw err('auth/invalid-email'); },
     async signOut() { user = null; sessionStorage.removeItem(UK); emit(); },
     async getUser(uid) { await delay(); const d = load().users[uid]; return d ? JSON.parse(JSON.stringify(d)) : null; },
     async createUser(uid, data) { countWrite('createUser'); await delay(); const db = load(); db.users[uid] = {...(db.users[uid] || {}), ...JSON.parse(JSON.stringify(data)), createdAt: (db.users[uid] || {}).createdAt || Date.now(), lastSeen: Date.now()}; save(db); },

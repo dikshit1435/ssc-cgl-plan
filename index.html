@@ -726,6 +726,18 @@ footer{font-size:12.5px;color:var(--soft)}
 .glang button[aria-pressed=true]{background:var(--gi);color:var(--gb)}
 .goff{all:unset;cursor:pointer;font-size:14px;font-weight:700;text-decoration:underline;color:var(--gs);justify-self:center;padding:6px}
 .goff[hidden]{display:none}
+.gor{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--gs)}.gor::before,.gor::after{content:'';flex:1;height:1px;background:var(--gl)}
+.gef{display:grid;gap:10px;text-align:left}
+.gin{box-sizing:border-box;width:100%;min-height:52px;border:1.5px solid var(--gl);border-radius:14px;background:var(--gb);color:var(--gi);padding:0 14px;font:500 16px Inter,'Noto Sans Devanagari',sans-serif}
+.gin:focus{outline:none;border-color:#2b78e4}
+.gpw{position:relative}.gpw .gin{padding-right:84px}
+.geye{all:unset;cursor:pointer;position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:8px 10px;font:700 14px Inter,'Noto Sans Devanagari',sans-serif;color:var(--gs)}
+.geye:focus-visible{outline:2px solid #2b78e4;border-radius:8px}
+.gbtn.gsec{background:transparent;color:var(--gi);border:1.5px solid var(--gi);min-height:52px;font-size:16px;text-align:center}
+.gnote{font-size:13px;line-height:1.45;color:var(--gs);text-align:center}
+.gef .goff{justify-self:center}
+.gok{font-size:14px;line-height:1.45;color:#1f8a3b;font-weight:600;text-align:center}
+.gef .gerr{text-align:center}
 .uchip{position:relative;display:inline-flex}
 .uchip[hidden]{display:none}
 .uchip>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:20px;padding:2px 10px 2px 2px;min-height:30px;font:700 13px Inter,'Noto Sans Devanagari',sans-serif;color:var(--ink);background:#fff}
@@ -945,7 +957,7 @@ body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
 
 <script>
 {
-const APP_VER='20261210145321';
+const APP_VER='20261212095611';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1905,6 +1917,8 @@ sched();
 
 /* ---------- account, cloud sync + activity tracking (Firebase; localStorage stays the source of truth) ---------- */
 Object.assign(L0,{gTitle:['Namaste SSC','नमस्ते SSC'],gSub:['Your free 6-month SSC CGL study plan: video classes, notes, practice and full mock tests.','आपकी मुफ़्त 6 महीने की SSC CGL पढ़ाई योजना: वीडियो क्लास, नोट्स, अभ्यास और पूरे मॉक टेस्ट।'],gBtn:['Continue with Google','Google से जारी रखें'],gWait:['Loading…','लोड हो रहा है…'],gBusy:['Opening Google…','Google खुल रहा है…'],gPriv:['We save your study progress and activity to your account so you can continue on any device and we can improve the course.','हम आपकी पढ़ाई की प्रगति और गतिविधि आपके अकाउंट में सेव करते हैं, ताकि आप किसी भी डिवाइस पर आगे पढ़ सकें और हम कोर्स बेहतर बना सकें।'],gFail:['Could not reach Google sign-in. Check your internet and try again.','Google साइन-इन तक नहीं पहुँच पाए। इंटरनेट जाँचें और फिर कोशिश करें।'],gOff:['Continue offline for now','अभी ऑफ़लाइन जारी रखें'],gInApp:['Google sign-in does not work inside this app. Open the site in Chrome or Safari.','इस ऐप के अंदर Google साइन-इन नहीं चलता। साइट को Chrome या Safari में खोलें।'],gErr:['Sign-in did not finish. Please try again.','साइन-इन पूरा नहीं हुआ। फिर से कोशिश करें।'],account:['Account','अकाउंट'],signOut:['Sign out','साइन आउट'],synced:['Progress saved to your account','प्रगति आपके अकाउंट में सेव है'],offline:['Not signed in: progress stays on this device','साइन इन नहीं: प्रगति इसी डिवाइस पर है']});
+Object.assign(L0,{gOr:['or','या'],gEmail:['Email','ईमेल'],gPass:['Password (min 6)','पासवर्ड (कम से कम 6)'],gShow:['Show','दिखाएँ'],gHide:['Hide','छिपाएँ'],gEBtn:['Sign in / Create account','साइन इन / नया अकाउंट बनाएँ'],gEBusy:['Signing in…','साइन इन हो रहा है…'],gENote:['New here? The same button makes your account with this email and password.','नए हैं? यही बटन इस ईमेल और पासवर्ड से आपका अकाउंट बना देगा।'],gForgot:['Forgot password?','पासवर्ड भूल गए?'],
+ eEmail:['Please type a correct email, like name@gmail.com.','सही ईमेल लिखें, जैसे name@gmail.com।'],eNeedEm:['Type your email above first, then tap Forgot password.','पहले ऊपर अपना ईमेल लिखें, फिर "पासवर्ड भूल गए?" दबाएँ।'],eShort:['Password must be at least 6 characters.','पासवर्ड कम से कम 6 अक्षर का होना चाहिए।'],eWrong:['Wrong password for this email. If this email was used with Google before, tap \'Forgot password?\' to set a password for it, or use Continue with Google.','इस ईमेल का पासवर्ड गलत है। अगर यह ईमेल पहले Google से इस्तेमाल हुआ था, तो इसका पासवर्ड बनाने के लिए \'पासवर्ड भूल गए?\' दबाएँ, या \'Google से जारी रखें\' दबाएँ।'],eMany:['Too many tries. Wait a few minutes and try again.','बहुत ज़्यादा कोशिशें हो गईं। कुछ मिनट रुककर फिर कोशिश करें।'],eOff:['Email sign-in is not switched on yet. Please use Continue with Google.','ईमेल से साइन-इन अभी चालू नहीं है। \'Google से जारी रखें\' का इस्तेमाल करें।'],eNet:['No internet. Check your connection and try again.','इंटरनेट नहीं है। कनेक्शन जाँचें और फिर कोशिश करें।'],rSent:['Reset link sent to {e}. Check your inbox and spam folder.','पासवर्ड बदलने का लिंक {e} पर भेज दिया है। इनबॉक्स और स्पैम फ़ोल्डर देखें।']});
 const SID=Date.now().toString(36)+Math.random().toString(36).slice(2,7),T_START=Date.now();
 const AUTH={user:store.get('cgl_user',null),fb:null,ok:false,offline:false};
 let EVQ=store.get('cgl_evq',[]);if(!Array.isArray(EVQ))EVQ=[];
@@ -2018,13 +2032,17 @@ const doSignOut=async()=>{trk('signout',{});tabMark(null);vidEnd();evSaveNow();
 /* sign-in screen */
 const G_ICON='<span class="gg"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>';
 const inApp=/FBAN|FBAV|Instagram|Line\/|; wv\)|Snapchat/.test(navigator.userAgent);
-let gState='wait',gMsg='';
+let gState='wait',gMsg='',gEm='',gPw='',gShowPw=false,eBusy=false,eMsg='',eOk='';
 const gate=on=>{const g=$('gate');if(!g)return;if(!on){g.hidden=true;document.body.style.overflow=$('modal').hidden?'':'hidden';return}
  if(AUTH.offline&&gState!=='busy'){g.hidden=true;return}
  const th=store.get('cgl_theme',null);g.classList.toggle('dk',th==='dark');g.classList.toggle('lt',th==='light');
  g.innerHTML=`<div class="gcard" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="glogo" aria-hidden="true">CGL</div><h1 id="gT">${L('gTitle')}</h1><p class="gp">${L('gSub')}</p>
  <button type="button" class="gbtn" id="gGo" aria-disabled="${gState!=='ready'}">${G_ICON}<span>${gState==='wait'?L('gWait'):gState==='busy'?L('gBusy'):L('gBtn')}</span></button>
  <p class="gerr" role="alert">${inApp?L('gInApp'):gMsg?L(gMsg):''}</p><button type="button" class="goff" id="gOff"${gState==='fail'?'':' hidden'}>${L('gOff')}</button>
+ <div class="gor">${L('gOr')}</div><form class="gef" id="gEf" novalidate><input class="gin" id="gEm" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="${L('gEmail')}" aria-label="${L('gEmail')}" value="${esc(gEm)}">
+ <div class="gpw"><input class="gin" id="gPw" type="${gShowPw?'text':'password'}" autocomplete="current-password" minlength="6" placeholder="${L('gPass')}" aria-label="${L('gPass')}" value="${esc(gPw)}"><button type="button" class="geye" id="gEye" aria-pressed="${gShowPw}">${L(gShowPw?'gHide':'gShow')}</button></div>
+ <button type="submit" class="gbtn gsec" aria-disabled="${gState!=='ready'||eBusy}">${eBusy?L('gEBusy'):L('gEBtn')}</button><p class="gerr" role="alert">${eMsg?L(eMsg):''}</p>${eOk?`<p class="gok" role="status">${esc(L('rSent')).replace('{e}','<b>'+esc(eOk)+'</b>')}</p>`:''}
+ <button type="button" class="goff" id="gFg">${L('gForgot')}</button><p class="gnote">${L('gENote')}</p></form>
  <p class="gpriv">🔒 ${L('gPriv')}</p><div class="glang" role="group" aria-label="Language"><button type="button" data-glang="en" aria-pressed="${lang==='en'}">English</button><button type="button" data-glang="hi" aria-pressed="${lang==='hi'}" lang="hi">हिंदी</button></div></div>`;
  g.hidden=false;document.body.style.overflow='hidden'};
 document.addEventListener('click',async e=>{const t=e.target.closest('#gGo,#gOff,[data-glang],[data-signout],#uchip>button');if(!t)return;
@@ -2035,6 +2053,18 @@ document.addEventListener('click',async e=>{const t=e.target.closest('#gGo,#gOff
  if(t.id==='gGo'){if(gState!=='ready'||!AUTH.fb)return;gState='busy';gMsg='';gate(true);trk('signin_click',{});GSIGN='popup';
   try{const u=await AUTH.fb.signIn();if(!u)GSIGN='redirect';gState='ready'}catch(x){const c=x&&x.code||'';gState='ready';GSIGN=null;gMsg=/popup-closed|cancelled/.test(c)?'':/network/.test(c)?'gFail':'gErr';trk('signin_error',{code:c});if(!AUTH.user)gate(true)}}});
 document.addEventListener('click',e=>{const m=$('umenu');if(m&&!m.hidden&&!e.target.closest('#uchip'))m.hidden=true});
+/* email + password: one button signs in or makes the account; Forgot password mails a reset link to the typed email */
+const EM_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emErr=c=>/invalid-email/.test(c)?'eEmail':/wrong-password/.test(c)?'eWrong':/weak-password/.test(c)?'eShort':/too-many/.test(c)?'eMany':/operation-not-allowed|admin-restricted/.test(c)?'eOff':/network/.test(c)?'eNet':'gErr';
+document.addEventListener('input',e=>{if(e.target.id==='gEm')gEm=e.target.value;else if(e.target.id==='gPw')gPw=e.target.value});
+document.addEventListener('click',async e=>{const t=e.target.closest('#gEye,#gFg');if(!t)return;
+ if(t.id==='gEye'){gShowPw=!gShowPw;const p=$('gPw');if(p)p.type=gShowPw?'text':'password';t.setAttribute('aria-pressed',gShowPw);t.textContent=L(gShowPw?'gHide':'gShow');return}
+ const em=gEm.trim();eOk='';eMsg=!em?'eNeedEm':!EM_RE.test(em)?'eEmail':'';if(eMsg||!AUTH.fb){gate(true);return}
+ t.disabled=true;try{await AUTH.fb.resetPassword(em);eOk=em;trk('pw_reset',{ok:true})}catch(x){const c=x&&x.code||'';eMsg=emErr(c);trk('pw_reset',{ok:false,code:c})}gate(true)});
+document.addEventListener('submit',async e=>{if(e.target.id!=='gEf')return;e.preventDefault();if(gState!=='ready'||eBusy||!AUTH.fb)return;
+ const em=gEm.trim();eOk='';eMsg=!EM_RE.test(em)?'eEmail':gPw.length<6?'eShort':'';if(eMsg){gate(true);return}
+ eBusy=true;gate(true);trk('signin_click',{method:'email'});GSIGN='email';
+ try{await AUTH.fb.emailSignIn(em,gPw);gPw='';eBusy=false}catch(x){const c=x&&x.code||'';eBusy=false;GSIGN=null;eMsg=emErr(c);trk('signin_error',{code:c,method:'email'});if(!AUTH.user)gate(true)}});
 /* user chip (desktop header) + account card (phone settings) */
 const avatar=(u,cls)=>u.photo?`<img class="${cls}" src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="${cls}" aria-hidden="true">${esc((u.name||u.email||'?').trim()[0].toUpperCase())}</span>`;
 const chip=()=>{hdrUI();const c=$('uchip');if(!c)return;const u=AUTH.user;if(!u){c.hidden=true;c.innerHTML='';return}
