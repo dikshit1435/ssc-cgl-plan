@@ -966,7 +966,7 @@ body.dark .tg-need{background:#14301f;color:#7fd49a}body.dark .tg-rec{background
 
 <script>
 {
-const APP_VER='20261214095438';
+const APP_VER='20261214100843';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1213,7 +1213,7 @@ const viewTopic=(s,i)=>{CUR={s,i};if(ltab==='pyq'&&READY&&!topicPyq(s,i).length)
 };
 /* wide pane: the lesson as one scrolling page (video, notes, example, practice, real exam Qs, more) with a sticky section index */
 const flowTopic=(s,i,color,title,tabs,bodyFor)=>{const P=$('panel'),key=s+'-'+i+'-'+lang,old=P.querySelector('.flow');
- const idx=`<nav class="findex" aria-label="${esc(title)}">${tabs.map(([k,t])=>`<button type="button" data-fj="${k}">${t}</button>`).join('')}</nav>`;
+ const idx=`<nav class="findex" aria-label="${esc(title)}">${tabs.map(([k,t])=>`<button type="button" data-fj="${k}">${t}<em class="ttag tg-${NEEDK[k]}">${L('tg_'+NEEDK[k])}</em></button>`).join('')}</nav><div class="dplan">✅ <b>${L('dpT')}</b> ${L('dpB')}</div>`;
  if(old&&old.dataset.k===key){tabs.forEach(([k])=>{if(k==='video')return;const sec=old.querySelector(`[data-fs="${k}"] .fbody`);if(!sec)return;const h=bodyFor(k);if(sec._h!==h){sec._h=h;sec.innerHTML=h}});return}
  P.innerHTML=`<div class="flow" data-k="${key}" style="--sc:${color}"><p class="ptitle"><i class="k" style="background:${color}"></i>${sname(s)} · <b>${esc(title)}</b></p>${idx}${tabs.map(([k,t])=>`<section class="fsec" data-fs="${k}"><h3 class="fsh">${t}</h3><div class="fbody">${bodyFor(k)}</div></section>`).join('')}</div>`;
  P.querySelectorAll('.fbody').forEach(b=>b._h=b.innerHTML);flowSpy()};
