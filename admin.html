@@ -119,13 +119,102 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .qrow p{font-size:14px}
 .btn.sm{min-height:32px;padding:0 10px;font-size:13px}
 .trkm{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft,#666)}.trkm select{min-height:32px;font:inherit;border-radius:8px;padding:0 6px}
+.tabs .ic,.show-s{display:none}
 @media(max-width:640px){main{padding:14px 12px 60px}.tile b{font-size:20px}.sbar{grid-template-columns:100px minmax(0,1fr) 56px}.top .row h1{font-size:16px}.hide-s{display:none}}
+
+/* tablet: header wraps neatly, tables keep scrolling inside their own box */
+@media(max-width:900px){#who{display:none}}
+@media(max-width:768px){
+ .top .row{row-gap:8px}
+ .search input{min-width:0}
+ .btn.sm,.trkm select,.sugg button,#camon{min-height:40px}
+ #camon{border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px;max-width:100%}
+}
+
+/* phone: the student app's look (bottom tab bar with icons, 44px taps, soft cards, 16px gutter). Desktop untouched. */
+@media(max-width:640px){
+ :root{--sb:env(safe-area-inset-bottom,0px);--bnh:64px;--sh:0 1px 2px rgba(20,22,27,.05),0 6px 18px -8px rgba(20,22,27,.16)}
+ body{-webkit-tap-highlight-color:transparent}
+ .show-s{display:inline}
+ /* header: title + theme + refresh on top, tracking + sign out under it */
+ .top{padding:max(8px,env(safe-area-inset-top,0px)) 16px 8px}
+ .top .row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"h t r" "k k o";gap:8px}
+ .top .row h1{grid-area:h;margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #theme{grid-area:t}#reload{grid-area:r;min-width:44px;font-size:17px}#out{grid-area:o}.trkm{grid-area:k}
+ .top .btn{min-height:40px;padding:0 12px}
+ .trkm{font-size:14px}.trkm select{flex:1;min-height:40px;padding:0 8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+ /* tabs -> bottom bar */
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;overflow:visible;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(14px);backdrop-filter:saturate(1.8) blur(14px);border-top:1px solid var(--line);box-shadow:0 -6px 20px -10px rgba(20,22,27,.18);padding:4px max(4px,env(safe-area-inset-left,0px)) calc(4px + var(--sb)) max(4px,env(safe-area-inset-right,0px))}
+ .tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:0;border:0;font:600 11.5px/1.15 Inter,system-ui,sans-serif;color:var(--soft);text-align:center}
+ .tabs .ic{display:grid;place-items:center;width:44px;height:30px;border-radius:15px;transition:background-color .25s,color .25s}
+ .tabs .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .tabs a[aria-current=page]{color:var(--ink);font-weight:700;border:0}
+ .tabs a[aria-current=page] .ic{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+ .tabs a:active .ic{transform:scale(.92)}
+ #accN:not(:empty){position:absolute;top:2px;left:calc(50% + 8px);font-size:10.5px;font-weight:800;line-height:16px;padding:0 5px;border-radius:8px;background:var(--bad);color:#fff}
+ main{padding:14px 16px calc(var(--bnh) + var(--sb) + 28px)}
+ .toast{bottom:calc(var(--bnh) + var(--sb) + 14px);max-width:calc(100vw - 32px)}
+ /* readable sizes, 44px taps, soft cards */
+ .btn{min-height:44px}.btn.sm{min-height:40px;padding:0 12px}
+ .card{border-radius:16px;border-color:transparent;box-shadow:var(--sh);padding:14px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tile{padding:10px 12px;border-radius:12px;border-color:transparent;box-shadow:var(--sh)}
+ .tile b{font-size:19px;overflow-wrap:anywhere}.tile span{display:block;font-size:13px;line-height:1.35}
+ .sec{margin-top:14px}
+ .mutd,.who small,th{font-size:13px}
+ .li{padding:10px 12px;min-height:44px}
+ .list{gap:8px}
+ .li .v{flex:none;white-space:nowrap}
+ /* rows with buttons (access, questions, news): buttons drop under the text */
+ .li:has(.btn){flex-wrap:wrap}
+ .li .v:has(.btn){flex:1 1 100%;flex-wrap:wrap;justify-content:flex-end}
+ .li .v:has(.btn) small{flex:1 1 100%;text-align:left}
+ .qrow{grid-template-columns:minmax(0,1fr);gap:8px}
+ .qrow>.btn,.qrow>.fl{justify-self:start}
+ /* forms: 16px text so phones don't zoom in */
+ .form input,.form select,.form textarea,.search input,.ask textarea{font-size:16px;min-height:44px}
+ .f4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fl .btn{flex:1 1 auto}
+ details>summary{min-height:44px;display:flex;align-items:center}
+ .search input{flex:1 1 100%}
+ .sugg button{min-height:40px}
+ .msg .acts .btn{min-height:40px}
+ .ask{bottom:calc(var(--bnh) + var(--sb));padding:10px 0}
+ .chat{min-height:0}
+ .kv{grid-template-columns:minmax(84px,max-content) minmax(0,1fr);gap:4px 12px}
+ .hd{gap:12px}.hd h1{font-size:19px;overflow-wrap:anywhere}
+ .av.lg{width:52px;height:52px;font-size:20px}
+ /* tables -> stacked cards (labels come from the header, set by labelCells) */
+ .tw{border:0;background:transparent;overflow:visible;border-radius:0}
+ .tw table,.tw tbody{display:block}
+ .tw thead{display:none}
+ .tw tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:12px 14px;margin-bottom:8px;background:var(--card);border-radius:14px;box-shadow:var(--sh)}
+ .tw td{display:block;padding:0;border:0;white-space:normal;text-align:left;font-size:14px;overflow-wrap:anywhere}
+ .tw td.num{text-align:left}
+ .tw td:first-child,.tw td[colspan]{grid-column:1/-1}
+ .tw td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--soft);line-height:1.3}
+ .tw td:first-child[data-l]::before{display:none}
+ .card .tw tr{background:var(--bg);box-shadow:none}
+ tbody tr[data-uid]:hover td{background:transparent}
+ /* students table: the header stays as a row of sort buttons */
+ .tw #tbl thead{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px 2px}
+ .tw #tbl thead::-webkit-scrollbar{display:none}
+ .tw #tbl thead tr{display:contents}
+ .tw #tbl th{position:static;flex:none;display:flex;align-items:center;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:20px;background:var(--card);font-size:13px;white-space:nowrap}
+ .tw #tbl th[aria-sort=ascending],.tw #tbl th[aria-sort=descending]{border-color:var(--ink);color:var(--ink)}
+ .chart{height:110px;gap:2px}
+}
+@media(max-width:400px){
+ .tabs a{font-size:11px}
+ .tabs .ic{width:40px}
+}
 </style>
 </head>
 <body>
 <header class="top" id="top" hidden>
-  <div class="row"><h1>Namaste SSC · Students</h1><span class="mutd" id="who"></span><button class="btn ghost" id="theme" title="Theme">◐</button><label class="trkm" title="Full = every click is saved. Lean = only test and quiz results are saved (uses far fewer free Firestore writes).">Tracking <select id="trkMode" aria-label="Tracking mode"><option value="full">Full</option><option value="lean">Lean (save quota)</option></select></label><button class="btn ghost" id="reload">↻ Refresh</button><button class="btn ghost" id="out">Sign out</button></div>
-  <nav class="tabs" id="tabs"><a href="#overview">Overview</a><a href="#students">Students</a><a href="#ca">Current affairs</a><a href="#news">News</a><a href="#access">Access<span id="accN"></span></a><a href="#ask">Ask<span class="hide-s"> about your students</span></a><a href="#export">Export</a></nav>
+  <div class="row"><h1>Namaste SSC · Students</h1><span class="mutd" id="who"></span><button class="btn ghost" id="theme" title="Theme">◐</button><label class="trkm" title="Full = every click is saved. Lean = only test and quiz results are saved (uses far fewer free Firestore writes).">Tracking <select id="trkMode" aria-label="Tracking mode"><option value="full">Full</option><option value="lean">Lean (save quota)</option></select></label><button class="btn ghost" id="reload" title="Refresh">↻<span class="hide-s"> Refresh</span></button><button class="btn ghost" id="out">Sign out</button></div>
+  <!-- phone: these tabs become a bottom bar with icons, like the student app (.ic and .show-s only show on a phone) -->
+  <nav class="tabs" id="tabs"><a href="#overview"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><span class="hide-s">Overview</span><span class="show-s">Home</span></a><a href="#students"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/></svg></span><span>Students</span></a><a href="#ca"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg></span><span class="hide-s">Current affairs</span><span class="show-s">CA</span></a><a href="#news"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9.5a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg></span><span>News</span></a><a href="#access"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l3 3M14 9l2 2"/></svg></span><span>Access</span><span id="accN"></span></a><a href="#ask"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/><path d="M9 11h.01M12.5 11h.01M16 11h.01"/></svg></span><span>Ask</span><span class="hide-s"> about your students</span></a><a href="#export"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 16v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V16"/></svg></span><span>Export</span></a></nav>
 </header>
 <main id="main"><p class="loading">Loading…</p></main>
 <div class="toast" id="toast" role="status"></div>
@@ -340,6 +429,9 @@ async function loadUsers() {
 $('out').onclick = async () => { await FB.signOut(); };
 $('reload').onclick = () => { Object.keys(DETAIL).forEach(k => delete DETAIL[k]); loadUsers(); };
 addEventListener('hashchange', render);
+/* phone: tables turn into stacked cards, so each cell carries its column name (shown above the value) */
+const labelCells = () => main.querySelectorAll('table').forEach(t => { const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim()); t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (heads[i] && td.dataset.l !== heads[i]) td.dataset.l = heads[i]; })); });
+new MutationObserver(labelCells).observe(main, {childList: true, subtree: true});
 
 function render() {
   if (!ME) return;
