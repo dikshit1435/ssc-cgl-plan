@@ -947,6 +947,21 @@ body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
 .askrow{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.aq{margin-top:14px;font-weight:600}.aa{margin-top:6px;background:#f6f7f9;border-radius:12px;padding:10px 12px;white-space:pre-wrap}
 body.dark .hack{background:#16263b}body.dark .trap{background:#3a1d1d}body.dark .dplan,body.dark .why-need{background:#14301f;border-color:#1f4d31}body.dark .why{background:#1d2026}body.dark .why-rec{background:#3a3016}body.dark .aa{background:#1d2026}
 body.dark .tg-need{background:#14301f;color:#7fd49a}body.dark .tg-rec{background:#3a3016;color:#f0c35a}body.dark .tg-opt{background:#2a2d33;color:#aab}
+/* 👁 view as student (admin only): banner + purple badges */
+.vbar{background:#2a1b4d;color:#fff;padding:8px 16px;font:500 14px/1.35 Inter,system-ui,sans-serif}
+.vbar .vin{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.vbar .vt{min-width:0;overflow-wrap:anywhere}.vbar b{font-weight:800}
+.vbar .vx{flex:none;color:#2a1b4d;background:#fff;border-radius:10px;padding:0 14px;min-height:40px;display:inline-grid;place-items:center;font-weight:800;text-decoration:none}
+.vbar .vmsg{max-width:1100px;margin:6px auto 0;color:#e2d8ff}
+.vbar .vsum{max-width:1100px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.vbar .vsum::-webkit-scrollbar{display:none}
+.vbar .vsum span{flex:none;display:grid;background:rgba(255,255,255,.12);border-radius:10px;padding:4px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.vbar .vsum small{font-weight:500;font-size:11px;color:#cbbcf5}
+.vb{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:20px;background:#efe7ff;color:#5b2fc9;font:700 12px/1.4 Inter,system-ui,sans-serif;white-space:nowrap;vertical-align:1px}
+.vb.no{background:#f1f2f4;color:#8a909c}
+.tx>.vb{display:table}.task.done .tx>.vb{text-decoration:none;color:#5b2fc9}.task.done .tx>.vb.no{color:#8a909c}body.dark .task.done .tx>.vb{color:#c9b6ff}body.dark .task.done .tx>.vb.no{color:#8a909c}
+.ltabs [data-lt] .vb{margin:0 0 0 6px;padding:0 6px;font-size:11px}
+body.dark .vb{background:#2b2147;color:#c9b6ff}body.dark .vb.no{background:#23262d;color:#8a909c}
 </style>
 </head>
 <body>
@@ -966,7 +981,7 @@ body.dark .tg-need{background:#14301f;color:#7fd49a}body.dark .tg-rec{background
 
 <script>
 {
-const APP_VER='20261214100843';
+const APP_VER='20261215090522';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1042,7 +1057,12 @@ const TX={
  sixMocks:['6 full mocks','6 पूरे मॉक'],fsw:['Formula sheet + weak topics','फ़ॉर्मूला शीट + कमज़ोर टॉपिक'],wlw:['Word list + weak topics','शब्द सूची + कमज़ोर टॉपिक'],car:['Current affairs revision','करंट अफेयर्स दोहराव'],tyd:['Typing test daily','रोज़ टाइपिंग टेस्ट']
 };
 /* ---------- state ---------- */
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}OGM=-1;COVM=null;if(PKEYS.includes(k))progDirty()}};
+/* 👁 view as a student (admin only): ?as=<uid> opens this app with that student's saved data, read-only.
+   Storage then lives only in memory (this browser's own saved data is never read or changed) and nothing is sent.
+   Firestore rules let only the admin read another student's data. */
+const VIEW=(()=>{try{const u=new URLSearchParams(location.search).get('as');return u&&/^[\w-]{6,128}$/.test(u)?{uid:u,mem:{},ev:[],ready:false}:null}catch(e){return null}})();
+const LS={get:k=>VIEW?(k in VIEW.mem?VIEW.mem[k]:null):localStorage.getItem(k),set:(k,v)=>{if(VIEW)VIEW.mem[k]=v;else localStorage.setItem(k,v)}};
+const store={get(k,d){try{const v=LS.get(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{LS.set(k,JSON.stringify(v))}catch(e){}OGM=-1;COVM=null;if(PKEYS.includes(k))progDirty()}};
 let LANGVIA=null;const PKEYS=['cgl_done','cgl_stat','cgl_prac','cgl_mres','cgl_dtest','cgl_streak','cgl_bm','cgl_mist','cgl_ca','cgl_sect','cgl_unl'];let progDirty=()=>{};
 let lang=store.get('cgl_lang','en'),done=store.get('cgl_done',{}),stat=store.get('cgl_stat',{}),prac=store.get('cgl_prac',{}),mres=store.get('cgl_mres',{}),dtest=store.get('cgl_dtest',{});
 const li=()=>lang==='hi'?1:0;
@@ -1146,7 +1166,7 @@ const viewPlan=()=>{trackUnlocks();
 const toast=(m,ic='🔒 ')=>{let T2=$('toast');if(!T2){T2=document.createElement('div');T2.id='toast';T2.setAttribute('role','status');document.body.appendChild(T2)}T2.textContent=ic+m;T2.classList.add('on');clearTimeout(T2._t);T2._t=setTimeout(()=>T2.classList.remove('on'),3500)};
 const openModal=()=>{const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};trk('task_open',{id:OPEN,w,d,i,s:t.s,kind:t.ti!==undefined?'lesson':'mock',topic:t.ti!==undefined?T[t.s][t.ti]:mockName(t.mock||['t1',0]),tab:t.ti!==undefined?ltab:undefined});M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:${SUB[t.s][1]}"><div class="mhead"><span><b>${L('week')} ${w+1} · ${tr(DAYN[d])}</b> · ${t.ti!==undefined?esc(tn(t.s,t.ti)):esc(mockName(t.mock||['t1',0]))}</span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel();if(t.ti!==undefined)tabMark(ltab)};
 const closeModal=()=>{paneT=null;tabMark(null);vidEnd();if(MOPEN){trk('task_close',{id:MOPEN.id,sec:Math.round((Date.now()-MOPEN.t0)/1000),inMock:!!(EX&&EX.inPanel&&!EX.done)});MOPEN=null}OPEN=null;const M=$('modal');M.hidden=true;M.innerHTML='';document.body.style.overflow='';viewPlan()};
-const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|cat|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p><button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button></div>`}};
+const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|cat|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}if(VIEW&&vResult(k,n))return;const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p><button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button></div>`}};
 const libHTML=()=>`<section class="band alt" id="library"><div class="in"><h2>${L('lib')}</h2><p class="soft" style="margin-top:6px;max-width:75ch">${L('libIntro')}</p><p style="margin-top:6px;font-weight:600">${L('libWeek')}</p>
  <div class="lib">${['m','r','e','g','c'].map(s=>`<div class="libc" style="--sc:${SUB[s][1]}"><h3><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)}</h3><ol>${T[s].map((_,i)=>`<li><span class="lrow">${topicLink(s,i)}${topicDone(i,s)?' ✓':''}<a class="wkl" href="#week-${i+1}" title="${L('openWeek')}">${L('wk')} ${i+1}</a></span></li>`).join('')}</ol></div>`).join('')}</div>
  <div class="lib" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
@@ -1292,7 +1312,7 @@ const buildDayTest=(w,d,attempt)=>{const tp=dayTopics(w,d),N=10;if(!tp.length)re
 const openDt=(w,d)=>{OPEN=w+'-'+d+'-t';const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};trk('task_open',{id:OPEN,w,d,kind:'daytest',topic:'Day test '+(w*7+d+1)});
  M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:var(--x)"><div class="mhead"><span><b>${L('week')} ${w+1} · ${tr(DAYN[d])}</b> · 📝 ${L('dtT')}</span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel()};
 const dtPanel=()=>{const[w,d]=OPEN.split('-').map(Number);if(!unlocked(w,d)||!needTest(w,d)||!ticksDone(w,d)){host().innerHTML=`<div class="empty">${!unlocked(w,d)?'🔒 '+esc(lockTxt(w,d)):L('dtNeedTicks')}</div>`;return}
- if(EX&&EX.k==='dt'&&EX.w===w&&EX.d===d){EX.done?renderResult():renderExam();return}
+ if(EX&&EX.k==='dt'&&EX.w===w&&EX.d===d){EX.done?renderResult():renderExam();return}if(VIEW&&vResult('dt',w,d))return;
  const e=dtest[w+'-'+d],tp=dayTopics(w,d);
  host().innerHTML=`<div class="mintro"><h3>📝 ${L('dtT')} · ${L('day')} ${w*7+d+1}</h3><p class="soft">${L('dtInfo')}</p><p style="margin-top:6px">${L('dtHow')}</p><p style="margin-top:12px;font-weight:700">${L('dtTopics')}</p><ul class="dttp">${tp.map(([s,i])=>`<li><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)} · ${esc(tn(s,i))}</li>`).join('')}</ul>${e&&e.tries?`<p class="soft" style="margin-top:10px">${e.passed?L('dtPassed')+' · ':''}${L('best')} ${e.best}/${e.max||10} · ${e.tries} ${L(e.tries===1?'dtTry':'dtTries')}</p>`:''}<button class="btn" style="margin-top:14px" data-dtstart="${w}-${d}">${e&&e.passed?L('dtAgain'):L('dtStart')} →</button></div>`};
 const startDayTest=(w,d)=>{if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}if(!unlocked(w,d)||!needTest(w,d)||!ticksDone(w,d))return;
@@ -1438,7 +1458,7 @@ const caFromCloud=L2=>(L2||[]).map(d=>({date:d.date,cat:d.cat,src:d.src,fid:'cf'
 const loadFeeds=async()=>{const[n,c,ca2,st]=await Promise.all([getFresh('data/news.json'),getFresh('data/ca.json'),getFresh('data/ca_auto_recent.json'),getFresh('data/ssc_stats.json')]);
  NEWS=n&&Array.isArray(n.days)?n:null;CAR=ca2&&Array.isArray(ca2.months)?ca2:null;CAF.files=[...caFromFile(c),...caFromFile(ca2)];SSC=st&&Array.isArray(st.tier1)&&st.tier1.length?st:null;caBuild();if(onPlan()&&!(EX&&!EX.done))viewPlan()};
 /* admin-added questions + hide lists: read at most every 3 hours per device to keep Firestore reads low */
-const loadCloudCa=async(force)=>{if(!AUTH.ok||!AUTH.fb||!AUTH.fb.listCa)return;if(!force&&!(featOn('news')||featOn('ca')))return;
+const loadCloudCa=async(force)=>{if(!(AUTH.ok||VIEW&&VIEW.ready)||!AUTH.fb||!AUTH.fb.listCa)return;if(!force&&!(featOn('news')||featOn('ca')))return;
  const c=store.get('cgl_cacloud',null);if(c&&!force&&Date.now()-c.at<3*3600e3&&!AUTH.fb.mock){CAF.cloud=caFromCloud(c.ca);HID={news:c.hn||{},ca:c.hc||{}};caBuild();return}
  try{const[ca,hn,hc]=await Promise.all([AUTH.fb.listCa(200),AUTH.fb.listIds('news_hidden'),AUTH.fb.listIds('ca_hidden')]);const m=L2=>Object.fromEntries((L2||[]).map(x=>[x.id,1]));
   store.set('cgl_cacloud',{at:Date.now(),ca,hn:m(hn),hc:m(hc)});CAF.cloud=caFromCloud(ca);HID={news:m(hn),ca:m(hc)};caBuild();if(onPlan()&&!(EX&&!EX.done))viewPlan()}catch(e){trk('ca_cloud_error',{msg:String(e&&(e.code||e.message)||e).slice(0,120)})}};
@@ -1557,7 +1577,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-rva],[data
  if(t.dataset.rsub){REV.s=t.dataset.rsub;REV.list=revList(REV.src,REV.s);REV.idx=0;trk('revise_filter',{src:REV.src,s:REV.s,n:REV.list.length});revPanel();return}
  if(t.dataset.rstep){const st=+t.dataset.rstep;if(st<-1){REV.list=revList(REV.src,REV.s);REV.idx=0;REV.ans={};REV.res={}}else REV.idx=Math.max(0,REV.idx+st);revPanel();const P=$('panel');if(P)P.parentNode.scrollTop=0;return}
  if(t.dataset.rva!==undefined){const r=REV.list[REV.idx],e=bm[r]&&!bm[r].del?bm[r]:mist[r]||{r},q=qOf(e);if(!q||REV.ans[r]!==undefined)return;const k=+t.dataset.rva,ok=k===q.a;REV.ans[r]=k;
-  const res=qAnswered({r,s:e.s,i:e.i,src:e.src,q},ok,'revise');REV.res[r]=res;trk('revise_answer',{r,src:REV.src,s:e.s,correct:ok,cleared:res===3});if(ok)markActive('revise');revPanel()}});
+  const res=qAnswered({r,s:e.s,i:e.i,src:e.src,q},ok,'revise');REV.res[r]=res;trk('revise_answer',{r,src:REV.src,s:e.s,chosen:k,correct:ok,cleared:res===3});if(ok)markActive('revise');revPanel()}});
 /* ---- ⏱ sectional (one subject, 25 Q, 15 min) and ⚡ speed (10 Q, 5 min) tests on the mock engine ---- */
 Object.assign(MCFG,{sect:{n:0,time:15,plus:2,minus:.5},speed:{n:0,time:5,plus:2,minus:.5}});
 const SXN={sect:25,speed:10},SXS={sect:['m','r','e','g'],speed:['m','r']};
@@ -1912,7 +1932,7 @@ const screens=()=>{hdrUI();const want=onPlan()&&!!$('weekSec');const B=document.
  if(!h){h=document.createElement('div');h.id='mhome';h.className='mscr';$('app').after(h)}
  if(!st){st=document.createElement('div');st.id='mset';st.className='mscr';h.after(st)}
  B.classList.add('has-bn');['home','plan','set'].forEach(k=>B.classList.toggle('mt-'+k,k===mtab));
- const og2=openUpTo();if(lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);markAct();paneAuto();const sk=SETV+lang+document.body.className+UPD+FULL+(FREQ?FREQ.at:'')+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
+ const og2=openUpTo();if(!VIEW&&lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);markAct();paneAuto();const sk=SETV+lang+document.body.className+UPD+FULL+(FREQ?FREQ.at:'')+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
  if(!n){n=document.createElement('nav');n.id='bnav';n.className='bn';document.body.appendChild(n);n.addEventListener('click',e=>{const b=e.target.closest('[data-tab2]');if(b)showTab(b.dataset.tab2)})}
  const nh=[['home',L('tHome')],['set',L('tSet')]].map(([k,t])=>`<button type="button" data-tab2="${k}" aria-current="${k===mtab?'page':'false'}"><span class="ic">${TIC[k]}${k==='set'&&UPD?'<i class="udot" aria-label="'+L('updAvail')+'"></i>':''}</span><span>${t}</span></button>`).join('');
  if(n._h!==nh){n._h=nh;n.innerHTML=nh;n.setAttribute('aria-label',L('tHome')+' / '+L('tSet'))}
@@ -1991,7 +2011,7 @@ const sumEv=e=>{const v=e.vid&&'sum.vid.'+skey(e.vid);switch(e.type){
  case'practice_answer':case'pyq_answer':SUMD.set['sum.tp.'+e.s+'-'+e.i+'.n']=e.topic;if(e.type==='pyq_answer'){inc('sum.pyqAns',1);inc('sum.pyqCorrect',e.correct?1:0);inc('sum.tp.'+e.s+'-'+e.i+'.pa',1);inc('sum.tp.'+e.s+'-'+e.i+'.pc',e.correct?1:0);break}inc('sum.pracAns',1);inc('sum.pracCorrect',e.correct?1:0);inc('sum.tp.'+e.s+'-'+e.i+'.a',1);inc('sum.tp.'+e.s+'-'+e.i+'.c',e.correct?1:0);break;
  case'mock_submit':inc('sum.mocks',1);SUMD.hist.push({k:e.k,n:e.n,name:e.name,score:e.score,max:e.max,acc:e.acc,used:e.used,c:e.c,wr:e.wr,sk:e.sk,timeUp:e.timeUp,at:e.t,secs:e.secs});break}
  const a=actText(e);if(a)LASTACT={txt:a,at:e.t}};
-const trk=(type,f)=>{try{const e=Object.assign({t:Date.now(),type},ctxWD(),f||{},{path:location.hash||'#'});for(const k in e)if(e[k]===undefined||e[k]===null)delete e[k];
+const trk=(type,f)=>{if(VIEW)return;try{const e=Object.assign({t:Date.now(),type},ctxWD(),f||{},{path:location.hash||'#'});for(const k in e)if(e[k]===undefined||e[k]===null)delete e[k];
  EVQ.push(e);if(EVQ.length>3000)EVQ.splice(0,EVQ.length-3000);sumEv(e);evSave();
  if(LEAN!==true){if(EVQ.length>=300)flushEv()}else if(KEYEV.has(type)&&!(type==='session_start'&&store.get('cgl_sday','')===dkey())){if(type==='session_start')store.set('cgl_sday',dkey());KQ.push(e);store.set('cgl_kq',KQ);keyMoment()}}catch(x){}};
 const onTick=(id,on,og0)=>{const[w,d,i]=id.split('-').map(Number),tk=tasks(w,d)[i]||{};trk('tick',{id,on,w,d,i,s:tk.s,topic:tk.ti!==undefined?T[tk.s][tk.ti]:tk.mock?mockName(tk.mock):tr(tk.top||'')});
@@ -2024,7 +2044,7 @@ const absSum=()=>{let n=0,k=0,days=0;const subj={};ALL.forEach(([w,d])=>{let all
  return{'sum.dt':dt,'sum.ticks':k,'sum.tasks':n,'sum.pct':Math.round(k/n*1000)/10,'sum.days':days,'sum.openUpTo':og,'sum.week':Math.min(26,Math.floor(og/7)+1),'sum.day':Math.min(182,og+1),'sum.subj':subj,'sum.best':best,'sum.last':last,'sum.topicsDone':Object.keys(stat).length}};
 /* cloud writes */
 let saving=false,saveAgain=false,pT=0,PB=store.get('cgl_evpb',null),flushing=false;
-const cloudSave=async()=>{if(!AUTH.ok||!AUTH.fb)return;if(saving){saveAgain=true;return}saving=true;clearTimeout(pT);pT=0;
+const cloudSave=async()=>{if(VIEW||!AUTH.ok||!AUTH.fb)return;if(saving){saveAgain=true;return}saving=true;clearTimeout(pT);pT=0;
  const sent=SUMD;SUMD=SUM0();store.set('cgl_sumd',SUMD);const u=AUTH.user||{};
  const set=Object.assign({progress:Object.assign({done,stat,prac,mres,dtest},extraProgress()),name:u.name||'',email:u.email||'',photo:u.photo||'',device:devInfo(),appVer:APP_VER==='__VER__'?'dev':APP_VER},absSum(),extraSum(),sent.set);
  if(LASTACT){set.lastActivity=LASTACT.txt;set.lastActivityAt=LASTACT.at}
@@ -2033,7 +2053,7 @@ const cloudSave=async()=>{if(!AUTH.ok||!AUTH.fb)return;if(saving){saveAgain=true
  saving=false;if(saveAgain){saveAgain=false;setTimeout(cloudSave,1000)}};
 /* full: progress syncs 5 s after a change; lean: it rides along with the next key moment */
 progDirty=()=>{if(AUTH.ok&&!LEAN){clearTimeout(pT);pT=setTimeout(cloudSave,5000)}};
-const flushEv=async()=>{if(flushing||!AUTH.ok||!AUTH.fb)return;flushing=true;let sent=false;
+const flushEv=async()=>{if(VIEW||flushing||!AUTH.ok||!AUTH.fb)return;flushing=true;let sent=false;
  try{for(let n=0;n<10;n++){if(!PB){const Q=KQ.length?KQ:LEAN?null:EVQ;if(!Q||!Q.length)break;PB={id:SID+'-'+(++BSEQ)+'-'+Date.now().toString(36),sid:SID,ev:Q.splice(0,300),tries:0};store.set('cgl_evpb',PB);store.set('cgl_kq',KQ);evSaveNow()}
   try{await AUTH.fb.addEvents(AUTH.user.uid,PB.id,PB.sid,PB.ev);PB=null;sent=true}
   catch(e){PB.tries++;const dup=/permission-denied|already-exists/.test(e&&e.code||'')&&PB.tries>1;if(dup)PB=null;store.set('cgl_evpb',PB);if(!dup)break}
@@ -2049,7 +2069,7 @@ const mergeIn=p=>{if(!p)return;Object.keys(p.done||{}).forEach(k=>{done[k]=1});O
  Object.entries(p.dtest||{}).forEach(([k,v])=>{if(v&&typeof v==='object')dtest[k]=mergeDt(dtest[k],v)});mergeExtra(p);
  const pd=progDirty;progDirty=()=>{};['done','stat','prac','mres','dtest'].forEach(k=>store.set('cgl_'+k,{done,stat,prac,mres,dtest}[k]));[['cgl_streak',streak],['cgl_bm',bm],['cgl_mist',mist],['cgl_ca',caSt],['cgl_sect',sect],['cgl_unl',unl]].forEach(([k,v])=>store.set(k,v));progDirty=pd};
 const clearLocal=()=>{done={};stat={};prac={};mres={};dtest={};streak={days:[],best:0};bm={};mist={};caSt={ans:{},done:{},hist:[]};sect={hist:[]};unl={};newsSt={read:{}};ntSt={};OGM=-1;COVM=null;FULL=false;FREQ=null;['cgl_full','cgl_freq','cgl_done','cgl_stat','cgl_prac','cgl_mres','cgl_dtest','cgl_dtseen','cgl_streak','cgl_bm','cgl_mist','cgl_ca','cgl_sect','cgl_unl','cgl_news','cgl_sseen','cgl_cacloud','cgl_newtoday','cgl_evq','cgl_sumd','cgl_evpb','cgl_kq','cgl_sday'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});EVQ=[];KQ=[];SUMD=SUM0();PB=null};
-const onUser=async u=>{const B=AUTH.fb;if(!u){const had=AUTH.user;AUTH.ok=false;AUTH.user=null;try{localStorage.removeItem('cgl_user')}catch(e){}chip();if(had)trk('signed_out_elsewhere');gate(true);return}
+const onUser=async u=>{if(VIEW)return viewAs(u);const B=AUTH.fb;if(!u){const had=AUTH.user;AUTH.ok=false;AUTH.user=null;try{localStorage.removeItem('cgl_user')}catch(e){}chip();if(had)trk('signed_out_elsewhere');gate(true);return}
  const prev=store.get('cgl_uid',null);if(prev&&prev!==u.uid){clearLocal();lastOg=null}
  store.set('cgl_uid',u.uid);AUTH.user=u;store.set('cgl_user',u);gate(false);chip();
  let d;for(let a=0;a<3&&d===undefined;a++){try{d=await B.getUser(u.uid)}catch(e){await new Promise(r=>setTimeout(r,2000*(a+1)))}}
@@ -2135,10 +2155,73 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 addEventListener('pagehide',()=>{tabFlush();vidEnd();trk('session_end',sessF());evSaveNow();if(!LEAN||kT){clearTimeout(kT);kT=0;flushEv()}});
 addEventListener('online',()=>{if(!AUTH.fb)connectFB();else if(!LEAN||KQ.length||PB)flushEv()});
 /* load Firebase (never blocks the app) */
-const connectFB=()=>import('./fb.js?v='+APP_VER).then(m=>m.connect()).then(fb=>{AUTH.fb=fb;setLean(LEAN===null?fb.trackMode==='lean':LEAN);fb.loadTrackMode&&fb.loadTrackMode().then(m=>setLean(m==='lean')).catch(()=>{});if(fb.mock)window.__cgl={trk,dtest:()=>dtest,EX:()=>EX,openUpTo,tasks,dayTopics,unlocked,EVQ:()=>EVQ,KQ:()=>KQ,lean:()=>LEAN,SUMD:()=>SUMD,flush:flushEv,save:cloudSave,video:st=>vState(VT,st),VT:()=>VT,fb,PB:()=>PB,featOn,ogC,bm:()=>bm,mist:()=>mist,caSt:()=>caSt,streak:()=>streak,stCur,sect:()=>sect,unl:()=>unl,CAQ:()=>CAQ,NEWS:()=>NEWS,FACTS:()=>FACTS,HID:()=>HID,loadCloudCa,loadFeeds,extraSum,lesson,pyqFor,needTest,dayMock,openX,ntSt:()=>ntSt,cov};
+const connectFB=()=>import('./fb.js?v='+APP_VER).then(m=>{ADMIN_EMAIL=m.ADMIN_EMAIL||'';return m.connect()}).then(fb=>{AUTH.fb=fb;setLean(LEAN===null?fb.trackMode==='lean':LEAN);fb.loadTrackMode&&fb.loadTrackMode().then(m=>setLean(m==='lean')).catch(()=>{});if(fb.mock)window.__cgl={trk,dtest:()=>dtest,EX:()=>EX,openUpTo,tasks,dayTopics,unlocked,EVQ:()=>EVQ,KQ:()=>KQ,lean:()=>LEAN,SUMD:()=>SUMD,flush:flushEv,save:cloudSave,video:st=>vState(VT,st),VT:()=>VT,fb,PB:()=>PB,featOn,ogC,bm:()=>bm,mist:()=>mist,caSt:()=>caSt,streak:()=>streak,stCur,sect:()=>sect,unl:()=>unl,CAQ:()=>CAQ,NEWS:()=>NEWS,FACTS:()=>FACTS,HID:()=>HID,loadCloudCa,loadFeeds,extraSum,lesson,pyqFor,needTest,dayMock,openX,ntSt:()=>ntSt,cov};
  gState='ready';if(!AUTH.user)gate(true);fb.onUser(u=>{onUser(u).catch(()=>{})})}).catch(err=>{gState='fail';gMsg='gFail';trk('fb_load_error',{msg:String(err&&err.message||err).slice(0,160)});if(!AUTH.user)gate(true)});
 /* referral: a shared link carries ?ref=<first 8 chars of the sharer's uid>; kept until this person's account is created */
 try{const q=new URLSearchParams(location.search),rf=q.get('ref');if(rf!==null){if(/^[A-Za-z0-9_-]{4,32}$/.test(rf)&&!store.get('cgl_refby',null)&&!(AUTH.user&&String(AUTH.user.uid).slice(0,8)===rf)){store.set('cgl_refby',rf);trk('ref_landed',{ref:rf,signedIn:!!AUTH.user})}q.delete('ref');const qs=q.toString();history.replaceState(history.state,'',location.pathname+(qs?'?'+qs:'')+location.hash)}}catch(e){}
+/* ---------- 👁 view as a student (admin only, ?as=<uid>) ----------
+   The admin signs in as usual; this loads users/{uid} + its events, shows the app exactly as the student has it
+   (progress, ticks, practice answers, test results), adds purple "seen / time / tries" badges and a summary bar,
+   and blocks every action that would change anything. */
+let ADMIN_EMAIL='';
+const vdur=s=>{s=Math.round(+s||0);if(s<60)return s+'s';const m=Math.round(s/60);return m<60?m+'m':Math.floor(m/60)+'h '+(m%60)+'m'};
+const vAgo=ms=>{if(!ms)return'—';const d=Date.now()-ms;return d<3600e3?Math.max(1,Math.round(d/60e3))+' min ago':d<864e5?Math.round(d/3600e3)+' h ago':Math.round(d/864e5)+' d ago'};
+/* what the student did, from their events: opens + time per task, time per lesson tab, tries per practice question */
+const vStats=E=>{const S={open:{},tab:{},q:{},tq:{},lessons:new Set()};const tb=(e)=>{const k=e.s+'-'+e.i,T2=S.tab[k]||(S.tab[k]={});return T2[e.tab]||(T2[e.tab]={n:0,sec:0})};
+ E.forEach(e=>{switch(e.type){
+  case'task_open':{const o=S.open[e.id]||(S.open[e.id]={n:0,sec:0});o.n++;if(e.kind==='lesson')S.lessons.add(e.s+'-'+e.topic);break}
+  case'task_close':{const o=S.open[e.id];if(o)o.sec+=e.sec||0;break}
+  case'lesson_tab':tb(e).n++;break;
+  case'lesson_tab_time':tb(e).sec+=e.sec||0;break;
+  case'practice_answer':case'pyq_answer':{const k=e.s+'-'+e.i+(e.type==='pyq_answer'?'-pyq':''),Q=S.q[k]||(S.q[k]={}),o=Q[e.q]||(Q[e.q]={n:0,ms:0,first:!!e.correct});o.n++;o.ms+=e.ms||0;o.ok=!!e.correct;const t=S.tq[e.s+'-'+e.i]||(S.tq[e.s+'-'+e.i]={a:0,c:0});t.a++;if(e.correct)t.c++;break}}});
+ return S};
+/* the practice answers the student last chose (the app keeps them only for the session, the events have them) */
+const vPstate=E=>{const P={};E.forEach(e=>{if(e.type==='practice_answer'||e.type==='pyq_answer'){const k=e.s+'-'+e.i+(e.type==='pyq_answer'?'-pyq':'');(P[k]||(P[k]={}))[e.q]=e.chosen}else if(e.type==='practice_retry')P[e.s+'-'+e.i+(e.tab==='pyq'?'-pyq':'')]={}});return P};
+/* a test's saved answers ([question id, chosen, right, seconds]) back into the app's own result screen */
+const vItem=r=>{let m;if((m=/^x(\w)-(\d+)-(\d+)$/.exec(r))){const ls=lesson(m[1],+m[2]),q=ls&&ls.questions&&ls.questions[+m[3]];return q?{s:m[1],i:+m[2],j:+m[3],q,qid:r,src:null}:null}
+ if((m=/^p(\d+)-(\d+)$/.exec(r))){const P=PYQ[+m[1]],q=P&&P.questions&&P.questions[+m[2]];return q?{s:q.s,i:Math.max(0,T[q.s].indexOf(q.topic)),j:+m[2],q,qid:r,src:P.paper}:null}return null};
+const vResult=(k,a,b)=>{if(!VIEW||!VIEW.ready||!READY)return false;const dt=k==='dt';
+ const e=[...VIEW.ev].reverse().find(x=>dt?x.type==='daytest_submit'&&x.w===a&&x.d===b:x.type==='mock_submit'&&x.k===k&&x.n===a);if(!e||!Array.isArray(e.qs))return false;
+ const secs=[],ans={};let gk=null;e.qs.forEach(([r,ch])=>{const it=vItem(r);if(!it)return;const g=dt?it.s+'-'+it.i:it.s;if(g!==gk){secs.push([it.s,[]]);gk=g}const S=secs[secs.length-1];if(ch>=0)ans[qid(secs.length-1,S[1].length)]=ch;S[1].push(it)});
+ if(!secs.length)return false;clearInterval(tick);
+ EX={inPanel:!!$('panel'),k,n:dt?a*7+b:a,w:dt?a:undefined,d:dt?b:undefined,attempt:e.attempt,secs,cur:[0,0],ans,mark:{},left:0,used:dt?e.secs:e.used,done:true,confirm:false,filter:'all',clears:0,view:1};
+ renderResult();return true};
+const vBar=(msg)=>{let b=$('vbar');if(!b){b=document.createElement('div');b.id='vbar';b.className='vbar';document.body.prepend(b)}
+ const d=VIEW.d,u=d||{},S=VIEW.st,s=u.sum||{};const pa=(s.pracAns||0)+(s.pyqAns||0),pc=(s.pracCorrect||0)+(s.pyqCorrect||0),dt=s.dt||{};
+ const chips=d&&S?[['Last seen',vAgo(u.lastSeen)],['Active',vdur(s.activeSec)+' · '+(s.sessions||0)+' sessions'],['Lessons opened',S.lessons.size],['Video',vdur(s.vidSec)],['Practice',pa?pa+' Q · '+Math.round(pc/pa*100)+'% right':'none'],['Day tests',(dt.passed||0)+' passed · '+(dt.taken||0)+' tries'],['Mocks',s.mocks||0]]:[];
+ b.innerHTML=`<div class="vin"><span class="vt">👁 Viewing as <b>${esc(u.name||u.email||VIEW.uid)}</b> · read only</span><a class="vx" href="admin.html#students">Exit</a></div>${msg?`<p class="vmsg">${esc(msg)}</p>`:''}${chips.length?`<div class="vsum">${chips.map(([k,v])=>`<span><small>${k}</small>${esc(String(v))}</span>`).join('')}</div>`:''}`};
+const vBadge=(txt,on)=>`<span class="vb${on?'':' no'}" data-vb>${txt}</span>`;
+const vOpen=id=>{const o=VIEW.st.open[id];return o?`👁 ${o.n}× opened · ${vdur(o.sec)}`:''};
+/* badges on what is on screen now: day rows, test rows, lesson tabs, practice questions */
+const vDeco=()=>{if(!VIEW||!VIEW.ready)return;const S=VIEW.st;
+ document.querySelectorAll('.task').forEach(r=>{const tx=r.querySelector('.tx');if(!tx||tx.querySelector('[data-vb]'))return;
+  const ck=r.querySelector('[data-id]'),dtb=r.querySelector('[data-dtest]'),xo=r.querySelector('[data-xopen]');let id=null,extra='';
+  if(ck){id=ck.dataset.id;const[w,d,i]=id.split('-').map(Number),t=tasks(w,d)[i];if(t&&t.ti!==undefined){const q=S.tq[t.s+'-'+t.ti];if(q)extra=` · ✓ ${q.c}/${q.a} practice`}}
+  else if(dtb)id=dtb.dataset.dtest+'-t';else if(xo)id=xo.dataset.xopen;if(!id)return;
+  const o=vOpen(id);tx.insertAdjacentHTML('beforeend',vBadge(o?o+extra:'👁 not opened'+extra,!!o))});
+ document.querySelectorAll('.ltabs [data-lt]').forEach(b=>{if(b.querySelector('[data-vb]')||!CUR)return;const t=(S.tab[CUR.s+'-'+CUR.i]||{})[b.dataset.lt];b.insertAdjacentHTML('beforeend',vBadge(t?vdur(t.sec):'—',!!t))});
+ document.querySelectorAll('.qcard').forEach(c=>{const qb=c.querySelector('[data-q]'),qn=c.querySelector('.qn');if(!qb||!qn||qn.querySelector('[data-vb]')||!CUR)return;
+  const f=c.closest('[data-fs]'),tab=f?f.dataset.fs:ltab,o=(S.q[CUR.s+'-'+CUR.i+(tab==='pyq'?'-pyq':'')]||{})[+qb.dataset.q];
+  qn.insertAdjacentHTML('beforeend',' '+vBadge(o?`👁 ${o.n} ${o.n>1?'tries':'try'} · 1st ${o.first?'✓':'✗'} · ${vdur(o.ms/1000)}`:'👁 not tried',!!o))})};
+const viewAs=async u=>{const B=AUTH.fb;vBar('');
+ if(!u){gate(true);return}
+ if(!u.verified||String(u.email||'').toLowerCase()!==ADMIN_EMAIL){gate(false);vBar('Only the admin can view a student. You are signed in as '+(u.email||'someone else')+'.');return}
+ gate(false);vBar('Loading the student…');
+ let d;try{d=await B.getUser(VIEW.uid)}catch(e){vBar('Could not open this student: '+(e&&e.code||e&&e.message||e));return}
+ if(!d){vBar('No student with this id.');return}
+ const E=[];try{let after=null;for(let p=0;p<40;p++){const r=await B.listEvents(VIEW.uid,{n:50,after});r.docs.forEach(doc=>(doc.ev||[]).forEach(e=>E.push(e)));if(!r.next)break;after=r.next}}catch(e){}
+ E.sort((a,b)=>a.t-b.t);VIEW.d=d;VIEW.ev=E;VIEW.st=vStats(E);
+ AUTH.user={uid:VIEW.uid,name:d.name||'',email:d.email||'',photo:d.photo||''};chip();
+ if(d.progress)mergeIn(d.progress);pstate=vPstate(E);
+ const dv=d.device||{};if(dv.theme==='dark'||dv.theme==='light'){store.set('cgl_theme',dv.theme);document.body.classList.toggle('dark',dv.theme==='dark')}
+ VIEW.ready=true;await loadAccess();selW=curWeek();hDay=null;lastOg=null;
+ if(dv.lang&&dv.lang!==lang){const b2=$(dv.lang==='hi'?'lHi':'lEn');if(b2)b2.click()}
+ vBar('');refresh();screens();loadCloudCa(true);vDeco()};
+/* read only: any click that would tick, answer, start, retry, save or sign out is stopped */
+const V_BLOCK='input[type=checkbox],button[data-o],button[data-eo],[data-caa],[data-rva],[data-dtstart],[data-start],[data-dtretry],[data-dtnext],[data-sxs],[data-reset],#retry,[data-caagain],[data-canext],[data-bm],.bmk,[data-fullask],[data-fullchk],[data-signout],[data-upd],[data-ntok],[data-sh],#gOff,#askGo';
+if(VIEW){document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(V_BLOCK);if(!t||t.closest('#vbar'))return;e.preventDefault();e.stopImmediatePropagation();toast('Read only: you are viewing this student.','👁 ')},true);
+ let vq=0;new MutationObserver(()=>{if(!vq)vq=requestAnimationFrame(()=>{vq=0;vDeco()})}).observe(document.body,{childList:true,subtree:true});
+ document.title='👁 '+document.title}
 if(!AUTH.user)gate(true);chip();
 connectFB();
 setTimeout(()=>{if(!AUTH.fb&&gState==='wait'){gState='fail';gMsg='gFail';if(!AUTH.user)gate(true)}},15000);
