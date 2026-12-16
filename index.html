@@ -579,7 +579,7 @@ footer{font-size:12.5px;color:var(--soft)}
 
  .bar .lang{display:none}
  body.has-bn #app,body.has-bn #app~section.band{display:none}
- body:not(.mt-home) #mhome,body:not(.mt-set) #mset,body:not(.mt-prep) #mprep{display:none}
+ body:not(.mt-home) #mhome,body:not(.mt-old) #mold,body:not(.mt-set) #mset,body:not(.mt-prep) #mprep{display:none}
  .mscr{padding:14px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px));min-height:calc(100vh - 120px)}
  .mscr.enter,#app.enter{animation:rise .3s var(--ease) both}
  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -596,9 +596,6 @@ footer{font-size:12.5px;color:var(--soft)}
  .wkb.lk{background:var(--pale);color:var(--soft);border-style:dashed}
  .wkb.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--x)}
  .wkb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
- .wbd{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--card,#fff);border:1.5px solid var(--line);color:var(--soft)}
- .wkb.ok .wbd{color:var(--ok);border-color:var(--ok)}
- .wbd svg{width:12px;height:12px}
  .dstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px -6px 0;background:var(--card,#fff);border-radius:22px;padding:8px 2px 6px;box-shadow:var(--sh);border:1px solid var(--line2,#eceef2)}
  .dc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;min-height:78px;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
  .dc .dn{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
@@ -651,11 +648,52 @@ footer{font-size:12.5px;color:var(--soft)}
  .setrow .chev{margin-left:auto;font-size:24px;line-height:1;color:var(--soft)}
  .backb{min-height:36px;padding:0 12px;margin-bottom:10px;font-size:14px}
  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;background:var(--pale);border-radius:14px;padding:4px}
+ .seg.seg3{grid-template-columns:1fr}
+ .vreqb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin-top:10px;padding:10px 14px;border:1.5px dashed var(--line);border-radius:12px;font:600 14.5px/1.35 Inter,'Noto Sans Devanagari',sans-serif;color:var(--ink);cursor:pointer}
+ .vreqb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ .vreq{display:grid;gap:8px;margin-top:12px}
+ .vreq label{font-weight:700;font-size:14.5px}
+ .vreq textarea{box-sizing:border-box;width:100%;min-height:84px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--ink);font:500 15px/1.4 Inter,'Noto Sans Devanagari',sans-serif;resize:vertical}
+ .vreq textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+ .vreqa{display:flex;gap:8px}.vreqa .btn{flex:1;min-height:48px}
+ .vreqe{color:#c0392b;font-size:13.5px}
+ .vreqok{margin-top:12px;font-weight:700;color:var(--ok)}
+ .seg.seg3 button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 14px;text-align:left;min-height:60px}
+ .seg.seg3 button small{font:500 12.5px/1.35 Inter,'Noto Sans Devanagari',sans-serif;color:var(--soft)}
+ .hvsub{font-size:13.5px;margin-top:4px}
  .seg button{all:unset;box-sizing:border-box;min-height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 16px Inter,'Noto Sans Devanagari',sans-serif;color:var(--soft);cursor:pointer;transition:background-color .2s,transform .12s}
  .seg button:active{transform:scale(.97)}
  .seg button[aria-pressed=true]{background:var(--card,#fff);color:var(--ink);box-shadow:0 1px 4px rgba(20,22,27,.15)}
  .seg button:focus-visible{outline:2px solid var(--ink)}
- .bn{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bn{grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* Study style button (top of Home) + its picker sheet */
+ .hvpick{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:2px 0 12px;padding:8px 12px 8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);color:var(--ink);cursor:pointer;box-shadow:var(--sh);font:500 13px/1.3 Inter,'Noto Sans Devanagari',sans-serif}
+ .hvpick .hvic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#e3f4e8;color:#1d7a37}
+ .hvpick .hvtx{display:flex;flex-direction:column;min-width:0;flex:1}
+ .hvpick .hvtx small{color:var(--soft);font-size:12.5px}
+ .hvpick .hvtx b{font-size:16px;font-weight:700}
+ .hvpick .hvch{flex:none;max-width:52%;display:flex;align-items:center;gap:2px;padding:7px 10px;text-align:center;line-height:1.25;border-radius:10px;background:var(--pale);font-weight:700;font-size:13.5px;color:var(--ink)}
+ .hvpick:active{transform:scale(.98)}
+ .hvpick:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ #hvs{position:fixed;inset:0;z-index:70;background:rgba(20,22,27,.45);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s ease}
+ #hvs .hvsb{box-sizing:border-box;width:min(560px,100%);max-height:90vh;overflow-y:auto;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;padding:10px 16px calc(20px + var(--sb));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:sheetUp .3s var(--ease)}
+ #hvs .hvgrab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+ #hvs .hvhd{display:flex;align-items:center;gap:8px}
+ #hvs .hvhd h2{flex:1;font-size:19px;margin:0}
+ #hvs .hvsub2{color:var(--soft);font-size:13.5px;margin:4px 0 12px}
+ #hvs .hvx{min-height:40px}
+ #hvs .hvo{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-top:8px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:var(--card,#fff)}
+ #hvs .hvo[aria-pressed=true]{border-color:var(--ok);background:#effaf2}
+ #hvs .hvo .hvot{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+ #hvs .hvo .hvot b{font:700 16px Inter,'Noto Sans Devanagari',sans-serif}
+ #hvs .hvo .hvot small{font:500 13px/1.35 Inter,'Noto Sans Devanagari',sans-serif;color:var(--soft)}
+ #hvs .hvo .hvon{flex:none;display:flex;align-items:center;gap:4px;font:700 12.5px Inter,'Noto Sans Devanagari',sans-serif;color:var(--ok)}
+ #hvs .hvo .hvrad{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;display:grid;place-items:center}
+ #hvs .hvo[aria-pressed=true] .hvrad{border-color:var(--ok);background:var(--ok);color:#fff}
+ #hvs .hvo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ body.dark .hvpick .hvic{background:rgba(63,191,98,.16);color:var(--ok)}
+ body.dark #hvs .hvo[aria-pressed=true]{background:rgba(63,191,98,.12)}
+ body.dark #hvs{background:rgba(0,0,0,.6)}
  /* Topic wise Prep tab: subject picker, topic list, 3-step topic */
  #mprep .tpint{margin:2px 0 12px;font-size:14.5px}
  .tpsub{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -683,6 +721,39 @@ footer{font-size:12.5px;color:var(--soft)}
  .tpnext{display:flex;justify-content:flex-end;margin-top:16px}
  .tpnext .btn,.tpgo .btn{min-height:48px}
  .tpgo{display:grid;gap:8px;margin-top:14px}
+ /* Topic wise Prep day plan: day header, progress, one tick + row per item */
+ .tpseg{margin:0 0 12px}
+ .tpseg button{font-size:15px}
+ .tpdh{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+ .tpdh .btn{flex:none;width:48px;min-height:48px;padding:0;display:grid;place-items:center}
+ .tpdh .btn[disabled]{opacity:.35;pointer-events:none}
+ .tpdt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+ .tpdt b{font-size:20px;line-height:1.2;color:var(--ink)}
+ .tpdt small{font-size:13px;color:var(--soft)}
+ .tpprog{height:8px;border-radius:8px;background:var(--pale);overflow:hidden}
+ .tpprog i{display:block;height:100%;background:var(--ok);border-radius:8px;transition:width .3s}
+ .tpsum{margin:8px 0 0;font-size:13.5px;color:var(--soft)}
+ .tphc{background:var(--card,#fff);border:1px solid var(--line2,#eceef2);border-radius:22px;box-shadow:var(--sh);padding:14px 12px 14px}
+ .tphc.from-r{animation:fromR .3s var(--ease)} .tphc.from-l{animation:fromL .3s var(--ease)}
+ .tphh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px}
+ .tphh b{font:800 20px Archivo,sans-serif;color:var(--ink)} .tphh small{font-size:13px;color:var(--soft)}
+ .tphc .tplist{margin-top:12px}
+ #mhome .tpint{margin:0 0 10px;font-size:14px}
+ .tpkept{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ok) 12%,transparent);font-size:14px;line-height:1.4}
+ .tpkept span{flex:1} .tpkept button{all:unset;cursor:pointer;min-width:32px;min-height:32px;display:grid;place-items:center;color:var(--soft);font-size:18px}
+ .tpit{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);box-shadow:inset 4px 0 0 var(--sc);overflow:hidden}
+ .tpit .tprow{border:0;border-radius:0;background:none;flex:1;min-width:0;padding-left:2px}
+ .tpck{box-sizing:border-box;flex:none;width:54px;min-height:64px;background:var(--ck0) center/26px no-repeat}
+ .tpok .tpck{background-image:var(--ck1)}
+ .tpauto{font-size:13px;margin-top:12px}
+ .tpok .tpt b{color:var(--soft)}
+ .tpsn{display:flex;align-items:center;gap:6px;font-weight:700;letter-spacing:.02em}
+ .tpsn .k{flex:none}
+ .tppart{font-size:14px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+ .tpmk{display:grid;margin-top:14px}
+ .tpmk .btn{min-height:48px}
+ .tpsecs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 0;font-size:14px}
+ .tpsecs span{display:flex;align-items:center;gap:6px}
  .bn button[aria-current=page]{color:var(--ink);font-weight:700}
  .bn button[aria-current=page] .ic{background:var(--okbg,#e3f4e8);color:var(--okt,#1d7a37)}
  :root{--ck0:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11.5' fill='%23fff' stroke='%23b4bac5' stroke-width='2'/%3E%3C/svg%3E");--ck1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12.5' fill='%232e9d4a'/%3E%3Cpath d='M7.5 13.6l3.6 3.6 7.4-7.6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -961,9 +1032,9 @@ body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
  .plock{display:grid;place-items:center}
  .lockpane{max-width:420px;text-align:center;display:grid;gap:12px;justify-items:center;font-size:17px;font-weight:600;color:var(--soft);padding:24px}
  .lkic{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:32px;background:var(--pale)}
- #mhome .act{background:color-mix(in srgb,var(--x) 11%,transparent);box-shadow:inset 3px 0 0 var(--x);border-radius:12px}
- body:has(#panel #timer) :is(#mhome,#mset,#mprep,#bnav){pointer-events:none}
- body:has(#panel #timer) :is(#mhome,#mset,#mprep,#bnav button){opacity:.45;filter:saturate(.4)}
+ #mold .act{background:color-mix(in srgb,var(--x) 11%,transparent);box-shadow:inset 3px 0 0 var(--x);border-radius:12px}
+ body:has(#panel #timer) :is(#mhome,#mold,#mset,#mprep,#bnav){pointer-events:none}
+ body:has(#panel #timer) :is(#mhome,#mold,#mset,#mprep,#bnav button){opacity:.45;filter:saturate(.4)}
 }
 .ttag{display:inline-block;margin-left:6px;font-style:normal;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;vertical-align:middle}
 .tg-need{background:#e6f4ea;color:#1e8e3e}.tg-rec{background:#fff4d6;color:#8a6100}.tg-opt{background:#eef0f3;color:#6b7280}
@@ -996,6 +1067,23 @@ body.dark .vb{background:#2b2147;color:#c9b6ff}body.dark .vb.no{background:#2326
 .simple .day .dtrow{margin:10px 0 6px;padding:12px 10px;border:2px solid var(--sc);border-radius:14px;background:color-mix(in srgb,var(--sc) 8%,transparent);align-items:center}
 .simple .day .dtrow .dti{font-size:22px;justify-self:center}
 .simple .day .dtrow .opn b{font-size:16px}
+ /* done vs pending, the same in all 3 ways: done = green ✓ in place of the number + faded row, no text label (screen readers hear "Done"); pending = bold row + "Start"; part done = "Part k of n" + thin bar */
+ .bn button{font-size:13px}
+ .stgo{all:unset;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 13px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 13px/1 Inter,'Noto Sans Devanagari',sans-serif;white-space:nowrap;cursor:pointer}
+ button.stgo{min-height:36px}
+ .stgo:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+ .stpt{display:flex!important;align-items:center;gap:8px;margin-top:4px;color:var(--soft)}
+ .stbar{flex:none;display:block;width:64px;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+ .stbar i{display:block;height:100%;background:var(--ok);border-radius:5px}
+ .sti{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+ .sti small{font-size:12px}
+ .tpit:not(.tpok) .tpt b,.tprow:not(.tpok) .tpt b,.task:not(.done) .opn b{font-weight:800;color:var(--ink)}
+ .tpok .tpt b{font-weight:600}
+ .tpok .tpt,.task.done .tx>b,.task.done .opn b{opacity:.62}
+ .tpit.tpok,.tprow.tpok{background:color-mix(in srgb,var(--ok) 5%,var(--card,#fff))}
+ .task input[type=checkbox]:disabled{cursor:default;opacity:1}
+ .tpsub button.ok small{color:var(--ok);font-weight:700}
+ .task.done .stp{background:var(--ok);border-color:var(--ok);color:#fff}
 </style>
 </head>
 <body>
@@ -1015,7 +1103,7 @@ body.dark .vb{background:#2b2147;color:#c9b6ff}body.dark .vb.no{background:#2326
 
 <script>
 {
-const APP_VER='20261216161345';
+const APP_VER='20261216221935';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1041,7 +1129,7 @@ const L0={
  section:['Section','सेक्शन'],marks:['marks','अंक'],
  bankNote:['Questions come from this site’s question bank, so some repeat across mocks.','प्रश्न इसी साइट के प्रश्न बैंक से आते हैं, इसलिए कुछ प्रश्न मॉक में दोहराए जा सकते हैं।'],
  foot:['Exam pattern from the official SSC CGL 2026 notice. Tier 1 is only to qualify; Tier 2 Paper 1 (390 marks) decides rank. All notes and questions on this site are original practice material. Progress is saved to your Google account.','परीक्षा पैटर्न आधिकारिक SSC CGL 2026 नोटिस से। टियर 1 केवल क्वालीफ़ाई करने के लिए है; रैंक टियर 2 पेपर 1 (390 अंक) से बनती है। इस साइट के सभी नोट्स और प्रश्न मूल अभ्यास सामग्री हैं। प्रगति आपके Google अकाउंट में सेव होती है।'],
- openLesson:['Open lesson','पाठ खोलें'],video:['Video class','वीडियो क्लास'],eg:['Example:','उदाहरण:'],reset:['Reset','रीसेट'],passOnly:['pass only','केवल क्वालीफ़ाइंग'],lockMsg:['Locked. You are on Day {d} (week {w}). Finish all of today’s tasks, then pass the 10-question day test (85%) to open the next day.','बंद है। आप अभी दिन {d} (सप्ताह {w}) पर हैं। आज के सारे काम पूरे करें, फिर अगला दिन खोलने के लिए 10 प्रश्नों का डे टेस्ट (85%) पास करें।'],ruleT:['One day at a time.','एक दिन में एक कदम।'],ruleB:['Finish all of today’s tasks, then pass the 10-question day test (85%) to open the next day. On a mock day, submit the mock once instead.','आज के सारे काम पूरे करें, फिर अगला दिन खोलने के लिए 10 प्रश्नों का डे टेस्ट (85%) पास करें। मॉक वाले दिन, टेस्ट की जगह मॉक एक बार सबमिट करें।'],goNow:['Go to today: week {w}, day {d}','आज पर जाएँ: सप्ताह {w}, दिन {d}'],closeX:['Close','बंद करें'],close:['Close ▴','बंद करें ▴'],openStudy:['Open ▾','खोलें ▾'],openMock:['Open test ▾','टेस्ट खोलें ▾'],thisWeekSub2:['Every lesson and test opens right here in the day plan. Click any task below to study it.','हर पाठ और टेस्ट यहीं दिन की योजना में खुलता है। पढ़ने के लिए नीचे किसी भी काम पर क्लिक करें।'],mockHow:['Timer starts when you press Start. Answer, mark for review, then submit to see your score and every answer explained. Use Reset any time to take it again.','स्टार्ट दबाते ही टाइमर शुरू होगा। उत्तर दें, रिव्यू के लिए मार्क करें, फिर सबमिट करके स्कोर और हर उत्तर की व्याख्या देखें। फिर से देने के लिए कभी भी रीसेट दबाएँ।'],resetTake:['Reset and take again','रीसेट करके फिर से दें'],mocksMonth:['Mocks this month','इस महीने के मॉक'],mocksMonthSub:['Take each mock on its day. Use Reset to take it again any time.','हर मॉक उसके दिन दें। फिर से देने के लिए कभी भी रीसेट दबाएँ।'],notTaken:['Not taken yet','अभी नहीं दिया'],backPlan:['← Back to plan','← योजना पर वापस'],pyqTab:['Real exam Qs','असली परीक्षा प्रश्न'],pyqTopicIntro:['These questions were asked in real SSC CGL exams. Practise them after the lesson.','ये प्रश्न असली SSC CGL परीक्षाओं में पूछे गए थे। पाठ के बाद इनका अभ्यास करें।'],noPyq:['No real exam question on this topic in our papers yet (picture questions are left out).','हमारे पेपरों में इस टॉपिक का अभी कोई असली प्रश्न नहीं है (चित्र वाले प्रश्न छोड़े गए हैं)।'],thisWeek:['This week\u2019s lessons','इस सप्ताह के पाठ'],thisWeekSub:['Open each topic\u2019s class, notes and questions from here. The day cards below tell you what to do each day; every task opens the right page.','हर टॉपिक की क्लास, नोट्स और प्रश्न यहीं से खोलें। नीचे दिन के कार्ड बताते हैं कि रोज़ क्या करना है; हर काम सही पेज खोलता है।'],bVideo:['▶ Class','▶ क्लास'],bLesson:['Lesson','पाठ'],bPrac:['Practice','अभ्यास'],bPyq:['Exam Qs','परीक्षा प्रश्न'],wk:['Week','सप्ताह'],openWeek:['Open this week\u2019s day plan','इस सप्ताह की दिनवार योजना खोलें'],libWeek:['The coloured "Week" tag shows when to study each topic. Click it to open that week\u2019s day-by-day plan.','रंगीन "सप्ताह" टैग बताता है कि कौन-सा टॉपिक कब पढ़ना है। उस पर क्लिक करके उस सप्ताह की दिनवार योजना खोलें।'],tipL:['Remember:','याद रखें:'],lib:['Everything to study','पढ़ाई की पूरी सामग्री'],libIntro:['Every lesson, mock test and old paper on this site. Each lesson has a video class, easy notes, a worked example and practice questions.','इस साइट का हर पाठ, मॉक टेस्ट और पुराना पेपर। हर पाठ में वीडियो क्लास, आसान नोट्स, हल किया उदाहरण और अभ्यास प्रश्न हैं।'],pyq:['Real old papers','असली पुराने पेपर'],pyqIntro:['Real SSC CGL questions from past exams, as online tests with explanations. Same rules as Tier 1: +2 / −0.5.','पिछली परीक्षाओं के असली SSC CGL प्रश्न, व्याख्या के साथ ऑनलाइन टेस्ट के रूप में। टियर 1 जैसे नियम: +2 / −0.5।'],pyqSoon:['Old papers are being added.','पुराने पेपर जोड़े जा रहे हैं।'],tests:['Tests','टेस्ट'],toppers:['What toppers use for this subject','इस विषय के लिए टॉपर्स क्या इस्तेमाल करते हैं'],teacher:['Teachers','शिक्षक'],book:['Books','पुस्तकें'],noVideo:['Video for this topic is being added. Read the notes meanwhile.','इस टॉपिक का वीडियो जोड़ा जा रहा है। तब तक नोट्स पढ़ें।'],howTo:['How to study this topic: watch the class → read the notes → do the worked example → solve the practice questions → tick it done.','इस टॉपिक को कैसे पढ़ें: वीडियो क्लास देखें → नोट्स पढ़ें → हल किया उदाहरण करें → अभ्यास प्रश्न हल करें → पूरा टिक करें।'],takeMock:['Take this mock','यह मॉक दें']
+ openLesson:['Open lesson','पाठ खोलें'],video:['Video class','वीडियो क्लास'],eg:['Example:','उदाहरण:'],reset:['Reset','रीसेट'],passOnly:['pass only','केवल क्वालीफ़ाइंग'],lockMsg:['Locked. You are on Day {d} (week {w}). Finish all of today’s tasks, then pass the 10-question day test (85%) to open the next day.','बंद है। आप अभी दिन {d} (सप्ताह {w}) पर हैं। आज के सारे काम पूरे करें, फिर अगला दिन खोलने के लिए 10 प्रश्नों का डे टेस्ट (85%) पास करें।'],ruleT:['One day at a time.','एक दिन में एक कदम।'],ruleB:['Finish all of today’s tasks, then pass the 10-question day test (85%) to open the next day. On a mock day, submit the mock once instead.','आज के सारे काम पूरे करें, फिर अगला दिन खोलने के लिए 10 प्रश्नों का डे टेस्ट (85%) पास करें। मॉक वाले दिन, टेस्ट की जगह मॉक एक बार सबमिट करें।'],goNow:['Go to today: week {w}, day {d}','आज पर जाएँ: सप्ताह {w}, दिन {d}'],closeX:['Close','बंद करें'],close:['Close ▴','बंद करें ▴'],openStudy:['Open ▾','खोलें ▾'],openMock:['Open test ▾','टेस्ट खोलें ▾'],thisWeekSub2:['Every lesson and test opens right here in the day plan. Click any task below to study it.','हर पाठ और टेस्ट यहीं दिन की योजना में खुलता है। पढ़ने के लिए नीचे किसी भी काम पर क्लिक करें।'],mockHow:['Timer starts when you press Start. Answer, mark for review, then submit to see your score and every answer explained. Use Reset any time to take it again.','स्टार्ट दबाते ही टाइमर शुरू होगा। उत्तर दें, रिव्यू के लिए मार्क करें, फिर सबमिट करके स्कोर और हर उत्तर की व्याख्या देखें। फिर से देने के लिए कभी भी रीसेट दबाएँ।'],resetTake:['Reset and take again','रीसेट करके फिर से दें'],mocksMonth:['Mocks this month','इस महीने के मॉक'],mocksMonthSub:['Take each mock on its day. Use Reset to take it again any time.','हर मॉक उसके दिन दें। फिर से देने के लिए कभी भी रीसेट दबाएँ।'],notTaken:['Not taken yet','अभी नहीं दिया'],backPlan:['← Back to plan','← योजना पर वापस'],pyqTab:['Real exam Qs','असली परीक्षा प्रश्न'],pyqTopicIntro:['These questions were asked in real SSC CGL exams. Practise them after the lesson.','ये प्रश्न असली SSC CGL परीक्षाओं में पूछे गए थे। पाठ के बाद इनका अभ्यास करें।'],noPyq:['No real exam question on this topic in our papers yet (picture questions are left out).','हमारे पेपरों में इस टॉपिक का अभी कोई असली प्रश्न नहीं है (चित्र वाले प्रश्न छोड़े गए हैं)।'],thisWeek:['This week\u2019s lessons','इस सप्ताह के पाठ'],thisWeekSub:['Open each topic\u2019s class, notes and questions from here. The day cards below tell you what to do each day; every task opens the right page.','हर टॉपिक की क्लास, नोट्स और प्रश्न यहीं से खोलें। नीचे दिन के कार्ड बताते हैं कि रोज़ क्या करना है; हर काम सही पेज खोलता है।'],bVideo:['▶ Class','▶ क्लास'],bLesson:['Lesson','पाठ'],bPrac:['Practice','अभ्यास'],bPyq:['Exam Qs','परीक्षा प्रश्न'],wk:['Week','सप्ताह'],openWeek:['Open this week\u2019s day plan','इस सप्ताह की दिनवार योजना खोलें'],libWeek:['The coloured "Week" tag shows when to study each topic. Click it to open that week\u2019s day-by-day plan.','रंगीन "सप्ताह" टैग बताता है कि कौन-सा टॉपिक कब पढ़ना है। उस पर क्लिक करके उस सप्ताह की दिनवार योजना खोलें।'],tipL:['Remember:','याद रखें:'],lib:['Everything to study','पढ़ाई की पूरी सामग्री'],libIntro:['Every lesson, mock test and past paper on this site. Each lesson has a video class, easy notes, a worked example and practice questions.','इस साइट का हर पाठ, मॉक टेस्ट और पिछला पेपर। हर पाठ में वीडियो क्लास, आसान नोट्स, हल किया उदाहरण और अभ्यास प्रश्न हैं।'],pyq:['Real past papers','असली पिछले पेपर'],pyqIntro:['Real SSC CGL questions from past exams, as online tests with explanations. Same rules as Tier 1: +2 / −0.5.','पिछली परीक्षाओं के असली SSC CGL प्रश्न, व्याख्या के साथ ऑनलाइन टेस्ट के रूप में। टियर 1 जैसे नियम: +2 / −0.5।'],pyqSoon:['Past papers are being added.','पिछले पेपर जोड़े जा रहे हैं।'],tests:['Tests','टेस्ट'],toppers:['What toppers use for this subject','इस विषय के लिए टॉपर्स क्या इस्तेमाल करते हैं'],teacher:['Teachers','शिक्षक'],book:['Books','पुस्तकें'],noVideo:['Video for this topic is being added. Read the notes meanwhile.','इस टॉपिक का वीडियो जोड़ा जा रहा है। तब तक नोट्स पढ़ें।'],howTo:['How to study this topic: watch the class → read the notes → do the worked example → solve the practice questions → tick it done.','इस टॉपिक को कैसे पढ़ें: वीडियो क्लास देखें → नोट्स पढ़ें → हल किया उदाहरण करें → अभ्यास प्रश्न हल करें → पूरा टिक करें।'],takeMock:['Take this mock','यह मॉक दें']
 };
 const SUB={m:[['Maths','गणित'],'var(--m)'],r:[['Reasoning','तर्कशक्ति'],'var(--r)'],e:[['English','अंग्रेज़ी'],'var(--e)'],g:[['General Awareness','सामान्य जागरूकता'],'var(--g)'],c:[['Computer + typing','कंप्यूटर + टाइपिंग'],'var(--c)'],x:[['Mock test','मॉक टेस्ट'],'var(--x)']};
 const T={
@@ -1062,7 +1150,7 @@ const MONTHS=[{w:[0,1,2,3],t:['Basics','बुनियाद'],goal:['Build spe
  {w:[4,5,6,7],t:['Arithmetic','अंकगणित'],goal:['Finish the arithmetic chapters, a big share of Maths questions. Sunday mocks start in week 4.','अंकगणित के अध्याय पूरे करें — गणित के बहुत प्रश्न यहीं से आते हैं। सप्ताह 4 से रविवार को मॉक।']},
  {w:[8,9,10,11,12],t:['Algebra + reasoning','बीजगणित + तर्कशक्ति'],goal:['Time-work, speed, algebra. Reasoning puzzles and seating. English moves to voice, narration and vocabulary.','समय-कार्य, चाल, बीजगणित। रीज़निंग में पहेलियाँ और बैठक व्यवस्था। अंग्रेज़ी में वॉइस, नैरेशन और शब्दावली।']},
  {w:[13,14,15,16],t:['Geometry','ज्यामिति'],goal:['Geometry and trigonometry, the heaviest advanced topics. Tier 2 mock every other Sunday.','ज्यामिति और त्रिकोणमिति — सबसे भारी उन्नत टॉपिक। हर दूसरे रविवार टियर 2 मॉक।']},
- {w:[17,18,19,20,21],t:['Mensuration + old papers','क्षेत्रमिति + पुराने प्रश्न'],goal:['Finish the syllabus: mensuration, charts, reading passages, current affairs. Old papers for every subject.','सिलेबस पूरा करें: क्षेत्रमिति, चार्ट, गद्यांश, करंट अफेयर्स। हर विषय के पुराने प्रश्न।']},
+ {w:[17,18,19,20,21],t:['Mensuration + past papers','क्षेत्रमिति + पिछले प्रश्न'],goal:['Finish the syllabus: mensuration, charts, reading passages, current affairs. Past papers for every subject.','सिलेबस पूरा करें: क्षेत्रमिति, चार्ट, गद्यांश, करंट अफेयर्स। हर विषय के पिछले प्रश्न।']},
  {w:[22,23,24,25],t:['Mock month','मॉक महीना'],goal:['No new topics. One full mock every day, checked the same day, then weak topics, formulas and words.','कोई नया टॉपिक नहीं। रोज़ एक पूरा मॉक, उसी दिन जाँच, फिर कमज़ोर टॉपिक, फ़ॉर्मूले और शब्द।']}];
 const LEARN=22,DAYN=[['Monday','सोमवार'],['Tuesday','मंगलवार'],['Wednesday','बुधवार'],['Thursday','गुरुवार'],['Friday','शुक्रवार'],['Saturday','शनिवार'],['Sunday','रविवार']];
 const D={
@@ -1078,7 +1166,7 @@ const TX={
  typing:['Typing 10 min + read 10 min','टाइपिंग 10 मिनट + पढ़ाई 10 मिनट'],typingTest:['Typing test 15 min + 10 computer questions','टाइपिंग टेस्ट 15 मिनट + 10 कंप्यूटर प्रश्न'],
  wr:['Week revision','साप्ताहिक दोहराव'],redo:['Redo the questions you got wrong this week','इस सप्ताह के गलत प्रश्न फिर से करें'],rev60:['Revise the 60 words + grammar rules','60 शब्द + व्याकरण नियम दोहराएँ'],revGK:['Revise GK notes','GK नोट्स दोहराएँ'],
  nb:['Mistake notebook','गलतियों की कॉपी'],nbTxt:['Write the week’s tricks and mistakes','सप्ताह की ट्रिक और गलतियाँ लिखें'],
- t1:['Tier 1 mock','टियर 1 मॉक'],real:['Real exam paper','असली परीक्षा पेपर'],realTxt:['A real past SSC CGL paper, timed: 60 min','एक असली पुराना SSC CGL पेपर, समय: 60 मिनट'],t2:['Tier 2 mock','टियर 2 मॉक'],t1Txt:['Full Tier 1 mock: 100 questions, 60 min','पूरा टियर 1 मॉक: 100 प्रश्न, 60 मिनट'],t2Txt:['Full Tier 2 mock: 150 questions, 2 h 15 min','पूरा टियर 2 मॉक: 150 प्रश्न, 2 घंटे 15 मिनट'],
+ t1:['Tier 1 mock','टियर 1 मॉक'],real:['Real exam paper','असली परीक्षा पेपर'],realTxt:['A real past SSC CGL paper, timed: 60 min','एक असली पिछला SSC CGL पेपर, समय: 60 मिनट'],t2:['Tier 2 mock','टियर 2 मॉक'],t1Txt:['Full Tier 1 mock: 100 questions, 60 min','पूरा टियर 1 मॉक: 100 प्रश्न, 60 मिनट'],t2Txt:['Full Tier 2 mock: 150 questions, 2 h 15 min','पूरा टियर 2 मॉक: 150 प्रश्न, 2 घंटे 15 मिनट'],
  chk:['Check the mock','मॉक की जाँच'],chkTxt:['Check every question, even the right ones','हर प्रश्न जाँचें, सही वाले भी'],
  fix:['Fix weak spots','कमज़ोरी सुधारें'],fixTxt:['Relearn the 2 weakest topics + 20 questions each','2 सबसे कमज़ोर टॉपिक फिर सीखें + हर एक के 20 प्रश्न'],
  ready:['Exam ready','परीक्षा की तैयारी'],readyTxt:['Admit card, ID, route checked. Light revision only. Sleep early.','एडमिट कार्ड, ID, रास्ता जाँचें। हल्का दोहराव। जल्दी सोएँ।'],
@@ -1096,7 +1184,8 @@ const TX={
    Firestore rules let only the admin read another student's data. */
 const VIEW=(()=>{try{const u=new URLSearchParams(location.search).get('as');return u&&/^[\w-]{6,128}$/.test(u)?{uid:u,mem:{},ev:[],ready:false}:null}catch(e){return null}})();
 const LS={get:k=>VIEW?(k in VIEW.mem?VIEW.mem[k]:null):localStorage.getItem(k),set:(k,v)=>{if(VIEW)VIEW.mem[k]=v;else localStorage.setItem(k,v)}};
-const store={get(k,d){try{const v=LS.get(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{LS.set(k,JSON.stringify(v))}catch(e){}OGM=-1;COVM=null;if(PKEYS.includes(k))progDirty()}};
+var TPOLD=null,OLDST=0;
+const store={get(k,d){try{const v=LS.get(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{LS.set(k,JSON.stringify(v))}catch(e){}OGM=-1;COVM=null;TPOLD=null;OLDST=1;if(PKEYS.includes(k))progDirty()}};
 /* SIMPLE (his ask 15 Dec, "for the time being"): no optional parts, no ticks, day test always open, lean mobile day card.
    Set to false to bring the full app back; nothing below is deleted. */
 const SIMPLE=true;
@@ -1111,7 +1200,7 @@ if(SIMPLE){D.m[3][0]=['Practice 40 questions','40 प्रश्नों क�
  Object.values(TABMAP).forEach(a=>a.forEach((t,i)=>{if(t==='pyq')a[i]='practice'}))}
 if(SIMPLE)Object.assign(L0,{intro:['A free 6-month plan where everything is on this site: easy notes, practice questions and full mock tests. Tap any task to study it. Pass a day’s 10-question day test (85%) to open the next day.','6 महीने की मुफ़्त योजना — सब कुछ इसी साइट पर: आसान नोट्स, अभ्यास प्रश्न और पूरे मॉक टेस्ट। पढ़ने के लिए किसी भी काम पर टैप करें। अगला दिन खोलने के लिए उस दिन का 10 प्रश्नों का डे टेस्ट (85%) पास करें।'],
  ruleB:['Study today’s tasks, then pass the 10-question day test (85%) to open the next day. On a mock day, submit the mock once instead.','आज के काम पढ़ें, फिर अगला दिन खोलने के लिए 10 प्रश्नों का डे टेस्ट (85%) पास करें। मॉक वाले दिन, टेस्ट की जगह मॉक एक बार सबमिट करें।']});
-let LANGVIA=null;const PKEYS=['cgl_done','cgl_stat','cgl_prac','cgl_mres','cgl_dtest','cgl_streak','cgl_bm','cgl_mist','cgl_ca','cgl_sect','cgl_unl'];let progDirty=()=>{};
+let LANGVIA=null;const PKEYS=['cgl_done','cgl_stat','cgl_prac','cgl_mres','cgl_dtest','cgl_streak','cgl_bm','cgl_mist','cgl_ca','cgl_sect','cgl_unl','cgl_tpt'];let progDirty=()=>{};
 let lang=store.get('cgl_lang','en'),done=store.get('cgl_done',{}),stat=store.get('cgl_stat',{}),prac=store.get('cgl_prac',{}),mres=store.get('cgl_mres',{}),dtest=store.get('cgl_dtest',{});
 const li=()=>lang==='hi'?1:0;
 const L=k=>L0[k]?L0[k][li()]:k;
@@ -1151,13 +1240,17 @@ const tasks=(w,d)=>{
 };
 const branches=w=>w<LEARN?[['m',w],['r',w],['e',w],['g',w],['c',w],['x',sunMock(w)?(sunMock(w)==='t2'?TX.t2:TX.t1):TX.sunRev]]:[['x',TX.sixMocks],['m',TX.fsw],['e',TX.wlw],['g',TX.car],['c',TX.tyd]];
 const wd=w=>[0,1,2,3,4,5,6].map(d=>[w,d]);
-const sum=list=>{let min=0,q=0,n=0,k=0,mock=0;list.forEach(([w,d])=>tasks(w,d).forEach((t,i)=>{min+=t.min;q+=t.q;n++;if(done[w+'-'+d+'-'+i])k++;if(t.mock)mock++}));return{min,q,n,k,mock}};
+const sum=list=>{let min=0,q=0,n=0,k=0,mock=0;list.forEach(([w,d])=>tasks(w,d).forEach((t,i)=>{min+=t.min;q+=t.q;n++;if(oTick(w,d,i))k++;if(t.mock)mock++}));return{min,q,n,k,mock}};
 /* a day is complete when every task is ticked AND its day test is passed (study days) or its mock was submitted once (mock days) */
-const ticksDone=(w,d)=>SIMPLE||tasks(w,d).every((t,i)=>done[w+'-'+d+'-'+i]);
+/* a tick shows on the old plan when it is ticked there OR the same topic was done in the Day plan / Topic wise (oTick, read live; nothing is written) */
+var OTX=null;const oTick=(w,d,i)=>!!done[w+'-'+d+'-'+i]||(!!OTX&&OTX(w,d,i))||(()=>{const t=tasks(w,d)[i];return!!(t&&t.mock&&mres[mockKey(t.mock)])})();
+const ticksDoneRaw=(w,d)=>SIMPLE||tasks(w,d).every((t,i)=>done[w+'-'+d+'-'+i]);
+const ticksDone=(w,d)=>SIMPLE||tasks(w,d).every((t,i)=>oTick(w,d,i));
 const dayTopics=(w,d)=>{const seen={},out=[];tasks(w,d).forEach(t=>{if(t.ti!==undefined&&!seen[t.s+t.ti]){seen[t.s+t.ti]=1;out.push([t.s,t.ti])}});return out};
 const dayMock=(w,d)=>{const t=tasks(w,d).find(x=>x.mock);return t?t.mock:null};
 const needTest=(w,d)=>dayTopics(w,d).length>0;
 const testOK=(w,d)=>{const e=dtest[w+'-'+d];if(needTest(w,d))return!!(e&&e.passed&&!e.mock);const m=dayMock(w,d);return!m||!!mres[mockKey(m)]||!!(e&&e.passed)};
+const dayDoneRaw=(w,d)=>ticksDoneRaw(w,d)&&testOK(w,d);
 const dayDone=(w,d)=>ticksDone(w,d)&&testOK(w,d);
 const openUpTo=()=>{for(let g=0;g<182;g++)if(!dayDone(Math.floor(g/7),g%7))return g;return 182};
 /* full access (admin-approved, access/{uid}): every day and tool is open */
@@ -1191,7 +1284,7 @@ const viewPlan=()=>{trackUnlocks();
  const cellFor=(w,s,v)=>s==='x'?(!unlocked(w,6)?lkc:learn&&mockSeq[w+'-6']?`<button class="lnk" data-open="${w}-6-0">${esc(mockName(mockSeq[w+'-6']))}</button>`:esc(tr(v))):!unlocked(w,0)?lkc:`<button class="lnk" data-open="${w}-0-${['m','r','e','g','c'].indexOf(s)}" data-tab="video">${esc(tn(s,w))}</button>`;
  const mtable=learn?`<thead><tr><th>${L('week')}</th>${cols.map(s=>`<th><i class="k" style="background:${SUB[s][1]};margin-right:5px"></i>${s==='x'?L('sunday'):sname(s)}</th>`).join('')}</tr></thead><tbody>${M.w.map(w=>{const x=sum(wd(w)),b=Object.fromEntries(branches(w));return `<tr class="${weekDone(w)?'wdone':''}"><td><div class="wcell">${SIMPLE?`<label>${L('week')} ${w+1}</label>`:`<label><input type="checkbox" data-week="${w}"${weekDone(w)?' checked':''}>${L('week')} ${w+1}</label>`}<span>${hm(x.min)} · ${x.q} Q</span></div></td>${cols.map(s=>`<td data-l="${s==='x'?L('sunday'):sname(s)}"><div class="tp">${cellFor(w,s,b[s])}</div></td>`).join('')}</tr>`}).join('')}</tbody>`
   :`<thead><tr><th>${L('week')}</th><th>${SIMPLE?'':L('tickFinish')}</th></tr></thead><tbody>${M.w.map(w=>{const x=sum(wd(w));return `<tr class="${weekDone(w)?'wdone':''}"><td><div class="wcell">${SIMPLE?`<label>${L('week')} ${w+1}</label>`:`<label><input type="checkbox" data-week="${w}"${weekDone(w)?' checked':''}>${L('week')} ${w+1}</label>`}<span>${hm(x.min)} · ${x.mock} ${L('fullMocks')}</span></div></td><td data-l=""><div class="tp">${branches(w).map(([s,l])=>`<i class="k" style="background:${SUB[s][1]};margin-right:6px"></i>${esc(tr(l))}`).join(' &nbsp; ')}</div></td></tr>`}).join('')}</tbody>`;
- const dayCard=(w,d)=>{const A=tasks(w,d),x=sum([[w,d]]),lk=!unlocked(w,d),og=openUpTo();if(lk)return `<div class="day locked${d===6?' sun':''}"><div class="dh"><span class="d">🔒 ${tr(DAYN[d])}</span><span class="dt">${L('day')} ${w*7+d+1}</span></div><p class="lockmsg">🔒 ${esc(lockTxt(w,d))}</p></div>`;return `<div class="day${d===6?' sun':''}${w*7+d===og?' today':''}"><div class="dh"><span class="d">${tr(DAYN[d])}</span><span class="dt">${L('day')} ${w*7+d+1}</span></div>${SIMPLE?'':newToday(w,d)}${A.map((t,i)=>{const id=w+'-'+d+'-'+i,on=!!done[id],can=t.ti!==undefined||!!t.mock,op=false;const head=t.ti!==undefined?esc(tn(t.s,t.ti)):t.mock?esc(mockName(t.mock)):esc(tr(t.top));const txt=esc(tr(t.txt));return `<div class="task${on&&!SIMPLE?' done':''}${op?' open':''}" style="--sc:${SUB[t.s][1]}">${SIMPLE?`<span class="stp" aria-hidden="true">${i+1}</span>`:`<input type="checkbox" data-id="${id}"${on?' checked':''} aria-label="${txt}">`}<span class="tx">${can?`<button class="opn" data-open="${id}" aria-expanded="${op}"><b><i class="k" style="background:${SUB[t.s][1]}"></i>${head}</b><span>${txt}</span></button>`:`<b><i class="k" style="background:${SUB[t.s][1]}"></i>${head}</b><span>${txt}</span>`}${t.mock?mockScore(t.mock):''}</span><span class="tm">${t.min?hm(t.min):''}${t.q?'<br>'+t.q+' Q':''}</span></div>`}).join('')}${needTest(w,d)&&(ticksDone(w,d)||VIEW)?dtRow(w,d):''}${SIMPLE?'':xRows(w,d)+`<div class="dfoot"><span>${L('total')} ${hm(x.min)} · ${x.q} Q</span><span>${x.k}/${x.n} ${L('done')}</span></div>`}${SIMPLE?'':bmRow(w,d)}</div>`};
+ const dayCard=(w,d)=>{const A=tasks(w,d),x=sum([[w,d]]),lk=!unlocked(w,d),og=openUpTo();if(lk)return `<div class="day locked${d===6?' sun':''}"><div class="dh"><span class="d">🔒 ${tr(DAYN[d])}</span><span class="dt">${L('day')} ${w*7+d+1}</span></div><p class="lockmsg">🔒 ${esc(lockTxt(w,d))}</p></div>`;return `<div class="day${d===6?' sun':''}${w*7+d===og?' today':''}"><div class="dh"><span class="d">${tr(DAYN[d])}</span><span class="dt">${L('day')} ${w*7+d+1}</span></div>${SIMPLE?'':newToday(w,d)}${A.map((t,i)=>{const id=w+'-'+d+'-'+i,raw=!!done[id],on=oTick(w,d,i)||(SIMPLE&&dayDone(w,d)),can=t.ti!==undefined||!!t.mock,op=false;const head=t.ti!==undefined?esc(tn(t.s,t.ti)):t.mock?esc(mockName(t.mock)):esc(tr(t.top));const txt=esc(tr(t.txt));return `<div class="task${on?' done':''}${op?' open':''}" style="--sc:${SUB[t.s][1]}">${SIMPLE||can?`<span class="stp" aria-hidden="true">${on?'✓':i+1}</span>`:`<input type="checkbox" data-id="${id}"${on?' checked':''}${on&&!raw?' disabled':''} aria-label="${txt}${on&&!raw?' · '+L('stOther'):''}">`}<span class="tx">${can?`<button class="opn" data-open="${id}" aria-expanded="${op}"><b><i class="k" style="background:${SUB[t.s][1]}"></i>${head}</b><span>${txt}</span></button>`:`<b><i class="k" style="background:${SUB[t.s][1]}"></i>${head}</b><span>${txt}</span>`}${t.mock?mockScore(t.mock):''}${on?`<span class="sr stdn">${L('stDone')}</span>${raw||SIMPLE?'':`<div class="sti"><small class="soft">${L('stOther')}</small></div>`}`:can?`<div class="sti"><button type="button" class="stgo" data-open="${id}">${L('stStart')}</button></div>`:''}</span><span class="tm">${t.min?hm(t.min):''}${t.q?'<br>'+t.q+' Q':''}</span></div>`}).join('')}${needTest(w,d)&&(ticksDone(w,d)||VIEW)?dtRow(w,d):''}${SIMPLE?'':xRows(w,d)+`<div class="dfoot"><span>${L('total')} ${hm(x.min)} · ${x.q} Q</span><span>${x.k}/${x.n} ${L('done')}</span></div>`}${SIMPLE?'':bmRow(w,d)}</div>`};
  $('app').innerHTML=`<section class="band"><div class="in"><h1>${L('title')}</h1><p class="soft" style="margin-top:8px;max-width:64ch">${L('intro')}</p>
  <div class="prog"><div class="pbar"><b style="width:${dn/n*100}%"></b></div><span class="ptxt">${Math.round(dn/n*100)}% ${L('done')} · ${dn} ${L('of')} ${n} ${L('topics')}</span></div>
  <div class="tot">${tile([[hm(s.min),L('totalTime')],[num(s.q),L('questions')],[s.mock,L('fullMocks')],...(SIMPLE?[]:[[s.k+' / '+s.n,L('ticked')]]),[L('months'),L('weeks26')]])}</div>
@@ -1208,13 +1301,13 @@ const viewPlan=()=>{trackUnlocks();
  ${SIMPLE?'':`<details class="unl"><summary>🔓 ${L('unlT')}</summary><p class="soft">${L('unlIntro')}</p>${unlockListHTML()}</details>`}
  <div class="days">${wd(selW).map(([w,d])=>dayCard(w,d)).join('')}</div></div></section>`;
  const bd=document.querySelector('.board'),pm=bd&&bd.querySelector('.mon[aria-pressed=true]');if(pm&&bd.scrollWidth>bd.clientWidth)bd.scrollLeft+=pm.getBoundingClientRect().left-bd.getBoundingClientRect().left-16;
- stkUI();
+ stkUI();OLDST=0;
  if(OPEN&&$('panel'))fillPanel();
 };
 const toast=(m,ic='🔒 ')=>{let T2=$('toast');if(!T2){T2=document.createElement('div');T2.id='toast';T2.setAttribute('role','status');document.body.appendChild(T2)}T2.textContent=ic+m;T2.classList.add('on');clearTimeout(T2._t);T2._t=setTimeout(()=>T2.classList.remove('on'),3500)};
 const openModal=()=>{const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};trk('task_open',{id:OPEN,w,d,i,s:t.s,kind:t.ti!==undefined?'lesson':'mock',topic:t.ti!==undefined?T[t.s][t.ti]:mockName(t.mock||['t1',0]),tab:t.ti!==undefined?ltab:undefined});M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:${SUB[t.s][1]}"><div class="mhead"><span><b>${L('week')} ${w+1} · ${tr(DAYN[d])}</b> · ${t.ti!==undefined?esc(tn(t.s,t.ti)):esc(mockName(t.mock||['t1',0]))}</span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel();if(t.ti!==undefined)tabMark(ltab)};
 const closeModal=()=>{paneT=null;tabMark(null);vidEnd();if(MOPEN){trk('task_close',{id:MOPEN.id,sec:Math.round((Date.now()-MOPEN.t0)/1000),inMock:!!(EX&&EX.inPanel&&!EX.done)});MOPEN=null}OPEN=null;const M=$('modal');M.hidden=true;M.innerHTML='';document.body.style.overflow='';viewPlan()};
-const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/^tp-/.test(OPEN)){tpPanel();return}if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|cat|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}if(VIEW&&vResult(k,n))return;const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p>${VIEW?vNotTaken(!!mres[k+'-'+n],''):`<button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button>`}</div>`}};
+const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/^tp-/.test(OPEN)){tpPanel();return}if(/^tw-/.test(OPEN)){twPanel();return}if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|cat|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}if(VIEW&&vResult(k,n))return;const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p>${VIEW?vNotTaken(!!mres[k+'-'+n],''):`<button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button>`}</div>`}};
 const libHTML=()=>`<section class="band alt" id="library"><div class="in"><h2>${L('lib')}</h2><p class="soft" style="margin-top:6px;max-width:75ch">${L('libIntro')}</p><p style="margin-top:6px;font-weight:600">${L('libWeek')}</p>
  <div class="lib">${['m','r','e','g','c'].map(s=>`<div class="libc" style="--sc:${SUB[s][1]}"><h3><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)}</h3><ol>${T[s].map((_,i)=>`<li><span class="lrow">${topicLink(s,i)}${topicDone(i,s)?' ✓':''}<a class="wkl" href="#week-${i+1}" title="${L('openWeek')}">${L('wk')} ${i+1}</a></span></li>`).join('')}</ol></div>`).join('')}</div>
  <div class="lib" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
@@ -1253,7 +1346,7 @@ const askRun=async(s,i)=>{const q=($('askQ')||{}).value?.trim();if(!q||askUsed()
  refresh()};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#askGo');if(b)askRun(b.dataset.s,+b.dataset.i)});
 /* one topic's video + notes; the lesson view and Topic wise Prep both use these */
-const vidOf=(s,i)=>{const vd=VID[s+'|'+T[s][i]];if(!vd)return null;return{vd,src:(vd.list?'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(vd.list)+'&':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vd.id)+'?')+'enablejsapi=1&origin='+encodeURIComponent(location.origin),meta:{vid:vd.id||vd.list,title:vd.title||'',topic:T[s][i],s,i}}};
+const vidOf=(s,i,part)=>{const vd=VID[s+'|'+T[s][i]];if(!vd)return null;const cut=part&&part.p>1&&vd.id?'&start='+part.a+'&end='+part.b:'';return{vd,src:(vd.list?'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(vd.list)+'&':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vd.id)+'?')+'enablejsapi=1'+cut+'&origin='+encodeURIComponent(location.origin),meta:{vid:vd.id||vd.list,title:vd.title||'',topic:T[s][i],s,i,part:part&&part.p>1?part.k+'/'+part.p:undefined}}};
 const vidHTML=V=>`<div class="vid"><iframe src="${V.src}" title="${esc(V.vd.title||'')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="soft" style="font-size:13px;margin-top:6px">${esc(V.vd.title||'')} · ${esc(V.vd.author||'')}</p>`;
 const notesHTML=data=>{const ls=pick(data.lesson);return ls?`<div class="board2">${ls.map((x,k)=>`<article class="step"><span class="sn">${k+1}</span><div><h3>${rich(x.h)}</h3><p class="st">${rich(x.t)}</p>${x.ex?`<div class="sx"><b>${L('eg')}</b> ${rich(x.ex)}</div>`:''}${x.tip?`<div class="tip"><b>💡 ${L('tipL')}</b> ${rich(x.tip)}</div>`:''}${x.hack?`<div class="hack"><b>🏆 ${L('hackL')}</b> ${rich(x.hack)}</div>`:''}${x.trap?`<div class="trap"><b>⚠️ ${L('trapL')}</b> ${rich(x.trap)}</div>`:''}</div></article>`).join('')}</div>`:`<ol class="notes">${(pick(data.notes)||[]).map(n=>`<li>${rich(n)}</li>`).join('')}</ol>`};
 const viewTopic=(s,i)=>{CUR={s,i};if(!tabOn(ltab))ltab=ltab==='pyq'?'practice':'notes';if(ltab==='pyq'&&READY&&!topicPyq(s,i).length)ltab='practice';if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
@@ -1263,7 +1356,7 @@ const viewTopic=(s,i)=>{CUR={s,i};if(!tabOn(ltab))ltab=ltab==='pyq'?'practice':'
  const bodyFor=k=>{let body='';
   if(k==='video')body=(V?vidHTML(V):`<div class="empty">${L('noVideo')}</div>`)+`<div class="topper"><h3>${L('toppers')}</h3><p><b>${L('teacher')}:</b> ${tr(TOP[s][0])}</p><p><b>${L('book')}:</b> ${tr(TOP[s][1])}</p></div>`;
  else if(!data&&k!=='pyq')body=`<div class="empty">${L('notReady')}</div>`;
- else if(k==='notes')body=notesHTML(data);
+ else if(k==='notes'){if(k===ltab)tpNotesSeen(s,i,null);body=notesHTML(data)}
  else if(k==='example'){const ex=pick(data.example);body=ex?`<div class="ex"><p class="q">${rich(ex.q)}</p><ol>${ex.steps.map(x=>`<li>${rich(x)}</li>`).join('')}</ol></div>`:''}
  else if(k==='practice'||k==='pyq'){const Q=qset(s,i,k),pk=k==='pyq'?key+'-pyq':key,st=pstate[pk]||(pstate[pk]={}),best=prac[pk];const got=Object.keys(st).filter(j=>st[j]===Q[j].a).length,ans=Object.keys(st).length;
   body=`<div class="score"><span class="pill">${L('scoreL')}: ${got} / ${Q.length}</span>${best!==undefined?`<span class="pill">${L('best')}: ${best} / ${Q.length}</span>`:''}${ans?`<button class="btn ghost sm" id="retry">${L('retry')}</button>`:''}</div>`+
@@ -1307,7 +1400,7 @@ const viewMocks=()=>{const card=(k,n)=>{const r=mres[k+'-'+n];return `<div class
  <h2 style="margin-top:30px">${L('pyq')}</h2><p class="soft" style="margin-top:6px">${L('pyqIntro')}</p>${PYQ.length?`<div class="mgrid">${PYQ.map((p,i)=>{const r=mres['pyq-'+i];return `<div class="mcard"><h3>${esc(p.paper)}</h3><p class="meta">${p.questions.length} Q · 60 ${L('minutes')}</p>${r?`<p class="last">${L('lastScore')}: ${r.score} / ${r.max}</p>`:''}<a class="btn${r?' ghost':''}" href="#pyq-${i}">${r?L('again'):L('start')}</a></div>`}).join('')}</div>`:`<div class="empty">${L('pyqSoon')}</div>`}</div></section>`};
 const startMock=(k,n)=>{if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}const secs=k==='pyq'?pyqSecs(n):buildMock(k,n);if(!secs.some(([,q])=>q.length)){host().innerHTML=`<section class="band"><div class="in"><div class="empty">${L('notReady')}</div></div></section>`;return}
  EX={inPanel:!!$('panel'),k,n,secs,cur:[0,0],ans:{},mark:{},left:MCFG[k].time*60,started:Date.now(),done:false,confirm:false,filter:'all',clears:0};trk('mock_start',{k,n,name:mockName([k,n]),qs:secs.reduce((a,[,q])=>a+q.length,0),mins:MCFG[k].time});renderExam();startTick()};
-const lowT=()=>EX.left<(EX.k==='speed'?60:EX.k==='dt'||EX.k==='sect'||EX.k==='tm'?120:300);
+const lowT=()=>EX.left<(EX.k==='speed'?60:EX.k==='dt'||EX.k==='sect'||EX.k==='tm'||EX.k==='tr'?120:300);
 const startTick=()=>{clearInterval(tick);tick=setInterval(()=>{if(!EX||EX.done)return;if(!EX.free)EX.left--;const qk=qid(EX.cur[0],EX.cur[1]);EX.qt=EX.qt||{};EX.qt[qk]=(EX.qt[qk]||0)+1;const t=$('timer');if(t){t.textContent=clock(EX.left);t.classList.toggle('low',lowT())}if(EX.left<=0)finish()},1000)};
 const clock=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
 const qid=(si,qi)=>si+'-'+qi;
@@ -1317,15 +1410,15 @@ const exDetail=()=>{const qs=[],wt={};EX.secs.forEach(([s,Q],si)=>Q.forEach((it,
  return{qs,wrongTopics:Object.entries(wt).map(([k,n])=>{const[ts,i]=k.split('-');return{s:ts,i:+i,topic:T[ts][i],n}}),total:EX.used}};
 const renderExam=()=>{if(EX.done)return renderResult();const[si,qi]=EX.cur,[s,Q]=EX.secs[si],item=Q[qi],v=pick(item.q),a=EX.ans[qid(si,qi)];let gq=0;for(let i=0;i<si;i++)gq+=EX.secs[i][1].length;
  host().innerHTML=`<div class="ebar"><div class="in"><div class="secs">${EX.secs.map(([x,q],i)=>`<button data-sec="${i}" aria-pressed="${i===si}"><i class="k" style="background:${SUB[x][1]}"></i>${sname(x)} (${q.length})</button>`).join('')}</div>${EX.free?'':`<span class="timer${lowT()?' low':''}" id="timer">${clock(EX.left)}</span>`}</div></div>
- <section class="band"><div class="in exam"><div><div class="qcard" style="max-width:none;margin-top:0"><p class="qn">${sname(s)} · Q${gq+qi+1}${EX.k==='dt'||EX.k==='sect'||EX.k==='speed'||EX.k==='tm'?qtag(item):''}</p><p class="qt">${rich(v.q)}</p>${qFig(item.q,v)}<div class="opts${hasOFig(item.q)?' fopts':''}">${v.o.map((o,k)=>`<button class="opt${a===k?' sel':''}" data-eo="${k}"><b>${'ABCD'[k]}</b>${oBody(item.q,o,k)}</button>`).join('')}</div></div>
+ <section class="band"><div class="in exam"><div><div class="qcard" style="max-width:none;margin-top:0"><p class="qn">${sname(s)} · Q${gq+qi+1}${EX.k==='dt'||EX.k==='sect'||EX.k==='speed'||EX.k==='tm'||EX.k==='tr'||EX.k==='tpw'?qtag(item):''}</p><p class="qt">${rich(v.q)}</p>${qFig(item.q,v)}<div class="opts${hasOFig(item.q)?' fopts':''}">${v.o.map((o,k)=>`<button class="opt${a===k?' sel':''}" data-eo="${k}"><b>${'ABCD'[k]}</b>${oBody(item.q,o,k)}</button>`).join('')}</div></div>
  <div class="eact"><button class="btn ghost" id="eprev">${L('prev')}</button><button class="btn ghost" id="emark">${L('mark')}</button><button class="btn ghost" id="eclear">${L('clear')}</button><button class="btn" id="enext">${L('next')}</button></div></div>
  <aside class="pal"><h3>${sname(s)}</h3><div class="pgrid">${Q.map((_,j)=>{const id=qid(si,j);return `<button data-pq="${j}" class="${EX.ans[id]!==undefined?'ans':''}${EX.mark[id]?' mark':''}${j===qi?' cur':''}">${j+1}</button>`}).join('')}</div>
  <div class="pkey"><span><i style="background:var(--ok);border-color:var(--ok)"></i>${L('answered')}</span><span><i style="background:#8a5cf6;border-color:#8a5cf6"></i>${L('marked')}</span><span><i></i>${L('notAns')}</span></div>
  <p class="soft" style="font-size:13px;margin-top:10px">${Object.keys(EX.ans).length} / ${EX.secs.reduce((a,[,q])=>a+q.length,0)} ${L('answered')}</p>
  <button class="btn" style="width:100%;margin-top:12px" id="esub">${L('submit')}</button>${EX.confirm?`<div class="confirm">${L('sureSubmit')}<div class="eact"><button class="btn" id="eyes">${L('yesSubmit')}</button><button class="btn ghost" id="eno">${L('cancel')}</button></div></div>`:''}</aside></div></section>`};
 const score=()=>{const C=MCFG[EX.k];let tot=0,max=0,R=[];EX.secs.forEach(([s,Q],si)=>{let c=0,w=0,sk=0;Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)];if(a===undefined)sk++;else if(a===it.q.a)c++;else w++});const isQ=EX.k==='t2'&&s==='c';const sc=c*C.plus-w*C.minus;if(!isQ){tot+=sc;max+=Q.length*C.plus}R.push({s,c,w,sk,sc,max:Q.length*C.plus,qual:isQ})});return{tot:Math.round(tot*100)/100,max,R}};
-const finish=()=>{if(!EX||EX.done)return;if(EX.k==='dt')return dtFinish();if(EX.k==='sect'||EX.k==='speed')return sectFinish();if(EX.k==='tm')return tmFinish();EX.done=true;clearInterval(tick);const og0=openUpTo(),r=score();EX.secs.forEach(([,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)];if(a!==undefined)qAnswered({r:exRef(it),s:it.s,i:it.i,src:EX.k==='pyq'&&PYQ[EX.n]?PYQ[EX.n].paper:undefined,q:it.q},a===it.q.a,'mock')}));markActive('mock');mres[EX.k+'-'+EX.n]={score:r.tot,max:r.max,at:Date.now()};store.set('cgl_mres',mres);{const md=mockDay(EX.k,EX.n);if(md&&!needTest(md[0],md[1])){const dk=md.join('-'),o=dtest[dk]||{};dtest[dk]={best:Math.max(o.best||0,r.tot),max:r.max,tries:(o.tries||0)+1,passed:true,mock:1,at:Date.now()};store.set('cgl_dtest',dtest);afterUnlock(og0,md[0],md[1],false)}}EX.used=Math.min(MCFG[EX.k].time*60,MCFG[EX.k].time*60-EX.left);{const al=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});trk('mock_submit',{k:EX.k,n:EX.n,name:mockName([EX.k,EX.n]),score:r.tot,max:r.max,c:al.c,wr:al.w,sk:al.sk,acc:Math.round(al.c/Math.max(1,al.c+al.w)*100),used:EX.used,timeUp:EX.left<=0,marked:Object.values(EX.mark).filter(Boolean).length,clears:EX.clears||0,secs:r.R.map(x=>({s:x.s,c:x.c,w:x.w,sk:x.sk,sc:x.sc,max:x.max,q:x.qual?1:0})),...exDetail()})}renderResult();const P=$('panel');if(P)P.parentNode.scrollTop=0;else scrollTo(0,0)};
-const renderResult=()=>{if(EX.k==='dt')return renderDtResult();if(EX.k==='tm')return renderTmResult();if(EX.k==='sect'||EX.k==='speed')return renderSectResult();const r=score(),all=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});
+const finish=()=>{if(!EX||EX.done)return;if(EX.k==='dt')return dtFinish();if(EX.k==='sect'||EX.k==='speed')return sectFinish();if(EX.k==='tm'||EX.k==='tr')return tmFinish();if(EX.k==='tpw')return tpwFinish();EX.done=true;clearInterval(tick);const og0=openUpTo(),r=score();EX.secs.forEach(([,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)];if(a!==undefined)qAnswered({r:exRef(it),s:it.s,i:it.i,src:EX.k==='pyq'&&PYQ[EX.n]?PYQ[EX.n].paper:undefined,q:it.q},a===it.q.a,'mock')}));markActive('mock');mres[EX.k+'-'+EX.n]={score:r.tot,max:r.max,at:Date.now()};store.set('cgl_mres',mres);{const md=mockDay(EX.k,EX.n);if(md&&!needTest(md[0],md[1])){const dk=md.join('-'),o=dtest[dk]||{};dtest[dk]={best:Math.max(o.best||0,r.tot),max:r.max,tries:(o.tries||0)+1,passed:true,mock:1,at:Date.now()};store.set('cgl_dtest',dtest);afterUnlock(og0,md[0],md[1],false)}}EX.used=Math.min(MCFG[EX.k].time*60,MCFG[EX.k].time*60-EX.left);{const al=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});trk('mock_submit',{k:EX.k,n:EX.n,name:mockName([EX.k,EX.n]),score:r.tot,max:r.max,c:al.c,wr:al.w,sk:al.sk,acc:Math.round(al.c/Math.max(1,al.c+al.w)*100),used:EX.used,timeUp:EX.left<=0,marked:Object.values(EX.mark).filter(Boolean).length,clears:EX.clears||0,secs:r.R.map(x=>({s:x.s,c:x.c,w:x.w,sk:x.sk,sc:x.sc,max:x.max,q:x.qual?1:0})),...exDetail()})}renderResult();const P=$('panel');if(P)P.parentNode.scrollTop=0;else scrollTo(0,0)};
+const renderResult=()=>{if(EX.k==='dt')return renderDtResult();if(EX.k==='tm'||EX.k==='tr')return renderTmResult();if(EX.k==='tpw')return renderTpwResult();if(EX.k==='sect'||EX.k==='speed')return renderSectResult();const r=score(),all=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});
  const rows=[];EX.secs.forEach(([s,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)],st=a===undefined?'skip':a===it.q.a?'ok':'bad';if(EX.filter==='all'||(EX.filter==='bad'&&st==='bad')||(EX.filter==='skip'&&st==='skip'))rows.push([s,si,qi,it,a])}));
  host().innerHTML=`<section class="band"><div class="in"><p class="crumb">${$('panel')?'':`<a class="tl" href="#plan">${L('backPlan')}</a> &nbsp; `}<button class="btn sm" data-reset="${EX.k==='pyq'?'pyq-'+EX.n:EX.k+'-'+EX.n}" data-go="1">↺ ${L('resetTake')}</button></p><h1 style="margin-top:8px">${L('result')}: ${esc(mockName([EX.k,EX.n]))}</h1>
  <div class="res"><div class="tile"><span class="big">${r.tot}</span><span> / ${r.max} ${L('marks')}</span></div>${tile([[all.c,L('correct')],[all.w,L('wrong')],[all.sk,L('skipped')],[Math.round(all.c/Math.max(1,all.c+all.w)*100)+'%',L('accuracy')],[clock(EX.used||0),L('timeUsed')]])}</div>${resultExtras(r)}${EX.k==='t1'||EX.k==='pyq'?sscCard(r.tot,r.max):''}
@@ -1402,7 +1495,7 @@ Object.assign(L0,{optional:['Optional','वैकल्पिक'],qOf:['Q {i} o
  revEmptyBm:['No saved questions yet. Tap ☆ on any question to save it here.','अभी कोई सेव प्रश्न नहीं। किसी भी प्रश्न पर ☆ दबाकर उसे यहाँ सेव करें।'],revEmptyMist:['No mistakes to revise. Wrong answers collect here by themselves.','दोहराने के लिए कोई गलती नहीं। गलत उत्तर अपने-आप यहाँ जमा होते हैं।'],
  revMist:['A wrong answer stays here until you get it right twice.','गलत उत्तर तब तक यहाँ रहता है जब तक आप उसे दो बार सही न करें।'],revOk1:['Right! One more right answer and it leaves your mistakes.','सही! एक बार और सही करने पर यह गलतियों से हट जाएगा।'],revOk2:['Mastered ✓ Removed from your mistakes.','पक्का ✓ गलतियों से हटा दिया।'],revDone:['All done for this list.','यह सूची पूरी हुई।'],caShort:['Current affairs','करंट अफेयर्स'],
  newsT:['Today’s news','आज की खबरें'],newsUpd:['{n} updates','{n} अपडेट'],newsRead:['Read full release','पूरी विज्ञप्ति पढ़ें'],newsNone:['No news for this day.','इस दिन की कोई खबर नहीं।'],newsSrc:['Source','स्रोत'],newsFacts:['📌 Must-know facts','📌 ज़रूरी तथ्य'],newsIntro:['Short exam-relevant news from official government sources. Optional: read it when you have time.','सरकारी स्रोतों से परीक्षा के काम की छोटी खबरें। वैकल्पिक: समय हो तो पढ़ें।'],
- caT:['Current affairs quiz','करंट अफेयर्स क्विज़'],caTodayT:['Today’s current affairs quiz','आज का करंट अफेयर्स क्विज़'],caTodayN:['Today’s current affairs quiz ({n} Q)','आज का करंट अफेयर्स क्विज़ ({n} प्रश्न)'],caTodayLbl:['Today’s news','आज की खबरें'],caLatestLbl:['Latest: {d}','नवीनतम: {d}'],caFactsN:['{n} must-know facts','{n} ज़रूरी तथ्य'],caFactsT:['Must-know facts','ज़रूरी तथ्य'],caQuiz:['Quiz','क्विज़'],caTodayIntro:['Questions made from official news · {d}. Optional: it does not lock your day.','सरकारी खबरों से बने प्रश्न · {d}। वैकल्पिक: इससे आपका दिन लॉक नहीं होता।'],caLock:['Opens {c}','{c} खुलेगा'],caOpenDt:['Open Day {n} test','दिन {n} का टेस्ट खोलें'],caLockToday:['Pass today’s Day test to open it now: it covers your first GA topic, {t} →','आज का डे टेस्ट पास करें, यह तुरंत खुल जाएगा: इसमें आपका पहला GA टॉपिक {t} है →'],caLockDay:['Opens when you pass the Day test of Day {n} (GA topic: {t}) →','दिन {n} का डे टेस्ट पास करते ही खुलेगा (GA टॉपिक: {t}) →'],caOlder:['Older months','पुराने महीने'],caRecent:['Last 45 days','पिछले 45 दिन'],caWeek:['Weekly current affairs','साप्ताहिक करंट अफेयर्स'],caMonth:['Monthly current affairs','मासिक करंट अफेयर्स'],caFact:['Fact','तथ्य'],caNext:['Next question','अगला प्रश्न'],caFinish:['See score','स्कोर देखें'],caScore:['You got {c} of {n} right','आपके {n} में से {c} सही'],caAgain:['Take it again','फिर से दें'],caSrc:['Source','स्रोत'],caNone:['No current-affairs questions yet.','अभी करंट अफेयर्स प्रश्न नहीं हैं।'],
+ caT:['Current affairs quiz','करंट अफेयर्स क्विज़'],caTodayT:['Today’s current affairs quiz','आज का करंट अफेयर्स क्विज़'],caTodayN:['Today’s current affairs quiz ({n} Q)','आज का करंट अफेयर्स क्विज़ ({n} प्रश्न)'],caTodayLbl:['Today’s news','आज की खबरें'],caLatestLbl:['Latest: {d}','नवीनतम: {d}'],caFactsN:['{n} must-know facts','{n} ज़रूरी तथ्य'],caFactsT:['Must-know facts','ज़रूरी तथ्य'],caQuiz:['Quiz','क्विज़'],caTodayIntro:['Questions made from official news · {d}. Optional: it does not lock your day.','सरकारी खबरों से बने प्रश्न · {d}। वैकल्पिक: इससे आपका दिन लॉक नहीं होता।'],caLock:['Opens {c}','{c} खुलेगा'],caOpenDt:['Open Day {n} test','दिन {n} का टेस्ट खोलें'],caLockToday:['Pass today’s Day test to open it now: it covers your first GA topic, {t} →','आज का डे टेस्ट पास करें, यह तुरंत खुल जाएगा: इसमें आपका पहला GA टॉपिक {t} है →'],caLockDay:['Opens when you pass the Day test of Day {n} (GA topic: {t}) →','दिन {n} का डे टेस्ट पास करते ही खुलेगा (GA टॉपिक: {t}) →'],caOlder:['Earlier months','पिछले महीने'],caRecent:['Last 45 days','पिछले 45 दिन'],caWeek:['Weekly current affairs','साप्ताहिक करंट अफेयर्स'],caMonth:['Monthly current affairs','मासिक करंट अफेयर्स'],caFact:['Fact','तथ्य'],caNext:['Next question','अगला प्रश्न'],caFinish:['See score','स्कोर देखें'],caScore:['You got {c} of {n} right','आपके {n} में से {c} सही'],caAgain:['Take it again','फिर से दें'],caSrc:['Source','स्रोत'],caNone:['No current-affairs questions yet.','अभी करंट अफेयर्स प्रश्न नहीं हैं।'],
  sectT:['Sectional test','सेक्शनल टेस्ट'],sectRow:['pick a subject · 25 Q · 15 min','विषय चुनें · 25 प्रश्न · 15 मिनट'],speedT:['Speed test','स्पीड टेस्ट'],speedRow:['Maths or Reasoning · 10 Q · 5 min','गणित या तर्कशक्ति · 10 प्रश्न · 5 मिनट'],
  sectInfo:['25 questions from one subject in 15 minutes, only from topics whose day test you have passed. Real exam questions first, then practice. +2 / −0.5.','एक विषय के 25 प्रश्न 15 मिनट में, केवल उन टॉपिक से जिनका डे टेस्ट आप पास कर चुके हैं। पहले असली परीक्षा प्रश्न, फिर अभ्यास। +2 / −0.5।'],
  speedInfo:['10 questions in 5 minutes from topics you have passed. Build speed in Maths or Reasoning. +2 / −0.5.','5 मिनट में 10 प्रश्न। गणित या तर्कशक्ति में गति बढ़ाएँ। +2 / −0.5।'],pickSub:['Pick a subject','विषय चुनें'],history:['Your history','आपका इतिहास'],noHist:['No test taken yet.','अभी कोई टेस्ट नहीं दिया।'],
@@ -1433,7 +1526,7 @@ const FEAT=[
 var OGM=-1;const ogC=()=>OGM>=0?OGM:(OGM=openUpTo());
 const fullMockDone=()=>Object.keys(mres).some(k=>/^(t1|t2|pyq)-/.test(k));
 const objOr=(v,d)=>v&&typeof v==='object'&&!Array.isArray(v)?v:d;
-let unl=objOr(store.get('cgl_unl',{}),{}),streak=objOr(store.get('cgl_streak',null),{days:[],best:0}),bm=objOr(store.get('cgl_bm',{}),{}),mist=objOr(store.get('cgl_mist',{}),{}),caSt=objOr(store.get('cgl_ca',null),{ans:{},done:{},hist:[]}),sect=objOr(store.get('cgl_sect',null),{hist:[]});
+let tpt=objOr(store.get('cgl_tpt',{}),{}),unl=objOr(store.get('cgl_unl',{}),{}),streak=objOr(store.get('cgl_streak',null),{days:[],best:0}),bm=objOr(store.get('cgl_bm',{}),{}),mist=objOr(store.get('cgl_mist',{}),{}),caSt=objOr(store.get('cgl_ca',null),{ans:{},done:{},hist:[]}),sect=objOr(store.get('cgl_sect',null),{hist:[]});
 const fixShapes=()=>{if(!Array.isArray(streak.days))streak.days=[];caSt.ans=objOr(caSt.ans,{});caSt.done=objOr(caSt.done,{});if(!Array.isArray(caSt.hist))caSt.hist=[];if(!Array.isArray(sect.hist))sect.hist=[]};fixShapes();
 const featUI=k=>!SIMPLE&&featOn(k);
 const featOn=k=>{if(FULL)return true;if(k==='sect')return SXSUB.some(s=>featOn('sect-'+s));if(k==='speed')return SPSUB.some(s=>featOn('speed-'+s));const f=FEAT.find(x=>x.k===k);if(!f)return false;if(!f.need)return true;const[a,b]=f.need();return a>=b};
@@ -1460,13 +1553,16 @@ const stkChip=()=>featUI('streak')?`<span class="stk" title="${L('stkTip')}">�
 /* app bar: its colour follows the selected day's progress, grey (nothing done) -> green (day complete) */
 const HSAT=[0,12,22,34,46,58,70,80];
 const hdrUI=()=>{try{const hx=$('hx'),hr=$('hr'),bar=document.querySelector('.appbar');if(!hx||!hr||!bar)return;
- const og=Math.min(openUpTo(),181),w=typeof hDay==='number'&&hDayW===selW?selW:Math.floor(og/7),d=typeof hDay==='number'&&hDayW===selW?hDay:og%7,g=w*7+d;
- const A=tasks(w,d),tot=A.length||1,k=SIMPLE?0:unlocked(w,d)?A.filter((t,i)=>done[w+'-'+d+'-'+i]).length:0,ok=unlocked(w,d)&&dayDone(w,d);
+/* the header follows the Day plan on Home (old plan numbers only until the videos data is ready) */
+ let og=Math.min(openUpTo(),181),w=typeof hDay==='number'&&hDayW===selW?selW:Math.floor(og/7),d=typeof hDay==='number'&&hDayW===selW?hDay:og%7,g=w*7+d;
+ let A=tasks(w,d),tot=A.length||1,k=SIMPLE?0:unlocked(w,d)?A.filter((t,i)=>oTick(w,d,i)).length:0,ok=unlocked(w,d)&&dayDone(w,d),tp=false;
+ let TP=null;try{TP=READY?tpPlan():null}catch(e){}
+ if(TP&&mtab!=='old'){g=tpCur();w=Math.floor(g/7);d=g%7;A=TP.days[g].it;tot=A.length||1;k=A.filter(tpDone).length;ok=k===A.length;tp=true}
  const n=ok?7:Math.min(6,Math.round(k/tot*6)),pct=ok?100:Math.max(4,Math.round(k/tot*90)),S=HSAT[n];
  bar.style.setProperty('--hb-bg-l',`hsl(140 ${S}% 92%)`);bar.style.setProperty('--hb-bg-d',`hsl(140 ${Math.round(S*.5)}% 20%)`);
  bar.style.setProperty('--hb-strong-l',`hsl(140 ${S}% ${48-n}%)`);bar.style.setProperty('--hb-strong-d',`hsl(140 ${S}% 60%)`);bar.style.setProperty('--hb-pct',pct+'%');
  const R=bar.querySelector('.hring');if(R){R.querySelector('.arc').setAttribute('stroke-dashoffset',(113.1*(1-pct/100)).toFixed(1));const tx=ok?'✓':String(g+1);const T=R.querySelector('text');if(T.textContent!==tx)T.textContent=tx}
- const x=`<span class="htl">${L('appName')}</span><span class="hsub">${L('week')} ${w+1} · ${L('day')} ${g+1}${ok||!SIMPLE?' · ':''}${ok?L('hDone'):SIMPLE?'':k+'/'+A.length+' '+L('hToday')}</span>`;
+ const x=`<span class="htl">${L('appName')}</span><span class="hsub">${L('week')} ${w+1} · ${L('day')} ${g+1}${ok||!SIMPLE||tp?' · ':''}${ok?L('hDone'):SIMPLE&&!tp?'':k+'/'+A.length+' '+L('hToday')}</span>`;
  if(hx._h!==x){hx._h=x;hx.innerHTML=x}
  const u=typeof AUTH!=='undefined'?AUTH.user:null,on=featUI('streak'),sc=on?stCur():0;
  const r=(on?`<span class="hfl${sc?'':' off'}" title="${L('stkTip')}" aria-label="${sc} ${L('stkT')}"><span class="fi" aria-hidden="true">🔥</span>${sc}</span>`:'')+(u?`<button type="button" class="hav" data-hav aria-label="${L('account')}: ${esc(u.name||u.email||'')}"><span>${u.photo?`<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:esc(((u.name||u.email||'?').trim()[0]||'?').toUpperCase())}</span></button>`:'');
@@ -1646,7 +1742,7 @@ const startSect=(k,s)=>{if(!READY||!OPEN)return;const[w,d]=OPEN.split('-').map(N
  clearInterval(tick);EX={inPanel:true,k,n:0,s,w,d,attempt,secs:[[s,items]],cur:[0,0],ans:{},mark:{},left:MCFG[k].time*60,started:Date.now(),done:false,confirm:false,filter:'all',clears:0};
  trk(k+'_start',{s,attempt,qs:items.length,real:items.filter(x=>x.src).length,topics:cov()[s].size});renderExam();startTick();const P=$('panel');if(P)P.parentNode.scrollTop=0};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sxs]');if(!t)return;const[k,s]=t.dataset.sxs.split('-');startSect(k,s)});
-const exSeen=()=>{const seen=store.get('cgl_sseen',{});EX.secs[0][1].forEach((it,qi)=>{seen[it.qid]=(seen[it.qid]||0)+1;const a=EX.ans[qid(0,qi)];if(a!==undefined)qAnswered({r:it.qid,s:it.s,i:it.i,src:it.src,q:it.q},a===it.q.a,EX.k)});store.set('cgl_sseen',seen)};
+const exSeen=()=>{const seen=store.get('cgl_sseen',{});EX.secs.forEach(([,Q],si)=>Q.forEach((it,qi)=>{seen[it.qid]=(seen[it.qid]||0)+1;const a=EX.ans[qid(si,qi)];if(a!==undefined)qAnswered({r:it.qid,s:it.s,i:it.i,src:it.src,q:it.q},a===it.q.a,EX.k)}));store.set('cgl_sseen',seen)};
 const sectFinish=()=>{EX.done=true;clearInterval(tick);const r=score(),x=r.R[0],now=Date.now();EX.used=Math.min(MCFG[EX.k].time*60,MCFG[EX.k].time*60-EX.left);
  sect.hist=sect.hist.concat({k:EX.k,s:EX.s,g:EX.w*7+EX.d,score:r.tot,max:r.max,c:x.c,w:x.w,sk:x.sk,used:EX.used,at:now}).slice(-80);store.set('cgl_sect',sect);
  exSeen();
@@ -1814,8 +1910,10 @@ const mergeExtra=p=>{const s=objOr(p.streak,null);if(s){streak.days=[...new Set(
  mergeRefs(bm,p.bm);mergeRefs(mist,p.mist);
  const c=objOr(p.ca,null);if(c){Object.entries(objOr(c.ans,{})).forEach(([k,v])=>{if(v&&(!caSt.ans[k]||(v.at||0)>(caSt.ans[k].at||0)))caSt.ans[k]=v});Object.entries(objOr(c.done,{})).forEach(([k,v])=>{if(v&&!caSt.done[k])caSt.done[k]=v});const h={};[...caSt.hist,...(Array.isArray(c.hist)?c.hist:[])].forEach(x=>{if(x&&x.at)h[x.at+x.key]=x});caSt.hist=Object.values(h).sort((a,b)=>a.at-b.at).slice(-120)}
  const x=objOr(p.sect,null);if(x){const h={};[...sect.hist,...(Array.isArray(x.hist)?x.hist:[])].forEach(y=>{if(y&&y.at)h[y.at+y.k]=y});sect.hist=Object.values(h).sort((a,b)=>a.at-b.at).slice(-80)}
- Object.entries(objOr(p.unl,{})).forEach(([k,v])=>{if(v&&!unl[k])unl[k]=v});fixShapes()};
-const extraProgress=()=>({streak,bm:slimRefs(bm),mist:slimRefs(mist),ca:caSt,sect,unl});
+ Object.entries(objOr(p.unl,{})).forEach(([k,v])=>{if(v&&!unl[k])unl[k]=v});
+ Object.entries(objOr(p.tpt,{})).forEach(([k,v])=>{if(typeof v==='number'&&Math.abs(v)>Math.abs(tpt[k]||0))tpt[k]=v});try{TPN++}catch(e){}
+ const hp=objOr(p.hview,null);if(hp&&HVS.includes(hp.v)&&(hp.at||0)>(HVO.at||0)){HVO={v:hp.v,at:hp.at};store.set('cgl_hview',HVO);if(!barTabs().includes(mtab))mtab=hv()}fixShapes()};
+const extraProgress=()=>({streak,bm:slimRefs(bm),mist:slimRefs(mist),ca:caSt,sect,unl,tpt,...(HVO.v?{hview:HVO}:{})});
 const extraSum=()=>{const A=Object.values(caSt.ans),hs=k=>{const H=sect.hist.filter(x=>x.k===k),by={};H.forEach(x=>{const p=Math.round(x.score/Math.max(1,x.max)*100);if(!by[x.s]||p>by[x.s].best)by[x.s]={best:p,score:x.score,max:x.max};by[x.s].n=(by[x.s].n||0)+1});const l=H[H.length-1];return{n:H.length,by,last:l?{s:l.s,score:l.score,max:l.max,at:l.at}:null}};
  return{'sum.streak':{cur:stCur(),best:stBest(),days:streak.days.length,last:streak.days[streak.days.length-1]||null},'sum.bm':live(bm).length,'sum.mist':live(mist).length,'sum.ca':{n:A.length,c:A.filter(x=>x.c).length,quizzes:caSt.hist.length,acc:A.length?Math.round(A.filter(x=>x.c).length/A.length*100):null},'sum.sect':hs('sect'),'sum.speed':hs('speed'),'sum.unl':Object.keys(unl)}};
 
@@ -1862,7 +1960,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-m]'
  const[si,qi]=EX.cur;
  if(t.dataset.sec!==undefined){if(+t.dataset.sec!==si)trk('mock_section',{k:EX.k,n:EX.n,from:EX.secs[si][0],to:EX.secs[+t.dataset.sec][0]});EX.cur=[+t.dataset.sec,0];EX.confirm=false;renderExam();return}
  if(t.dataset.pq!==undefined){EX.cur=[si,+t.dataset.pq];renderExam();return}
- if(t.dataset.eo!==undefined){const it=EX.secs[si][1][qi];if(EX.k==='sect'||EX.k==='speed'||EX.k==='tm')trk(EX.k+'_answer',{s:it.s,topic:T[it.s][it.i],qid:it.qid,src:it.src?'real':'practice',chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});else if(EX.k==='dt')trk('daytest_answer',{w:EX.w,d:EX.d,attempt:EX.attempt,qid:it.qid,src:it.src?'real':'practice',paper:it.src||undefined,s:it.s,topic:T[it.s][it.i],chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});else trk('mock_answer',{k:EX.k,n:EX.n,sec:EX.secs[si][0],q:qi,chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});EX.ans[qid(si,qi)]=+t.dataset.eo;renderExam();return}
+ if(t.dataset.eo!==undefined){const it=EX.secs[si][1][qi];if(EX.k==='sect'||EX.k==='speed'||EX.k==='tm'||EX.k==='tr'||EX.k==='tpw')trk(EX.k+'_answer',{s:it.s,topic:T[it.s][it.i],qid:it.qid,src:it.src?'real':'practice',chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});else if(EX.k==='dt')trk('daytest_answer',{w:EX.w,d:EX.d,attempt:EX.attempt,qid:it.qid,src:it.src?'real':'practice',paper:it.src||undefined,s:it.s,topic:T[it.s][it.i],chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});else trk('mock_answer',{k:EX.k,n:EX.n,sec:EX.secs[si][0],q:qi,chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});EX.ans[qid(si,qi)]=+t.dataset.eo;renderExam();return}
  const nextQ=()=>{const Q=EX.secs[si][1];if(qi<Q.length-1)EX.cur=[si,qi+1];else if(si<EX.secs.length-1)EX.cur=[si+1,0]};
  if(t.id==='enext'){nextQ();renderExam();return}
  if(t.id==='eprev'){if(qi>0)EX.cur=[si,qi-1];else if(si>0)EX.cur=[si-1,EX.secs[si-1][1].length-1];renderExam();return}
@@ -1950,107 +2048,281 @@ Object.assign(L0,{updAvail:['New update available','नया अपडेट �
 if(SIMPLE)L0.aboutTxt=['Your scores and progress are saved on this device and in your Google account, so you can continue on any device.','आपके स्कोर और प्रगति इस डिवाइस और आपके Google खाते में सेव रहते हैं, इसलिए आप किसी भी डिवाइस पर आगे पढ़ सकते हैं।'];
 const TIC={home:svg('<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>'),plan:svg('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3M8 17h6"/>'),set:svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
 const icLock=svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',18),icTick=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',18),icPlay=svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',16);
-let mtab0=0;let mtab=store.get('cgl_mtab','home');if(!['home','set','prep'].includes(mtab))mtab='home';
+/* Study view (his ask 16 Dec): Settings picks what Home shows: Old plan (default for everyone who has not picked), Day plan
+   or Topic wise. The pick is {v,at} in cgl_hview and syncs with progress (latest pick wins). Bar = Home · Settings (his ask 16 Dec
+   23:34: Home shows only the picked view; the "Change study style" button at the top of Home opens a sheet with the 3 views).
+   Panes keep their ids: old = Weekly Plan, home = Daily Mix, prep = Topic Wise. */
+/* "Want another way to study? Tell us" (his ask 16 Dec): a short box under the 3 views; the text goes to Firebase
+   view_requests {uid, text, asked, at} (queued in cgl_vreqq until signed in / online) and to the event log (view_request). */
+let VREQ=0;
+const vreqHTML=()=>VIEW?'':VREQ===2?`<p class="vreqok" role="status">✓ ${L('vreqOk')}</p>`:VREQ===1?`<div class="vreq"><label for="vreqT">${L('vreqL')}</label><textarea id="vreqT" rows="3" maxlength="500" placeholder="${L('vreqPh')}"></textarea><p class="vreqe" id="vreqE" role="alert" hidden>${L('vreqShort')}</p><div class="vreqa"><button type="button" class="btn" data-vreqsend>${L('vreqSend')}</button><button type="button" class="btn ghost" data-vreqx>${L('vreqX')}</button></div></div>`:`<button type="button" class="vreqb" data-vreq>💬 ${L('vreqB')}</button>`;
+const vreqFlush=async()=>{const q=store.get('cgl_vreqq',[]);if(!Array.isArray(q)||!q.length||typeof AUTH==='undefined'||!AUTH.user||!AUTH.fb||!AUTH.fb.addViewRequest)return;const left=[];
+ for(const x of q){try{await AUTH.fb.addViewRequest(AUTH.user.uid,x.text,x.at)}catch(e){left.push(x)}}store.set('cgl_vreqq',left)};
+const vreqSend=()=>{const ta=$('vreqT'),text=(ta&&ta.value||'').trim().slice(0,500);if(text.length<3){const e=$('vreqE');if(e)e.hidden=false;if(ta)ta.focus();return}
+ const at=Date.now();trk('view_request',{text,view:hv()});store.set('cgl_vreqq',[...store.get('cgl_vreqq',[]),{text,at}]);VREQ=2;screens();vreqFlush()};
+const HVS=['old','home','prep'];let HVO=objOr(store.get('cgl_hview',null),{});const hv=()=>HVS.includes(HVO.v)?HVO.v:'old';
+const barTabs=()=>[hv(),'set'];
+const HVL=()=>[['old',L('tOld'),L('hvOldH')],['home',L('tDay'),L('hvDayH')],['prep',L('tTopic'),L('hvTopH')]];
+const hvName=()=>HVL().find(x=>x[0]===hv())[1];
+const hvPickHTML=()=>VIEW?'':`<button type="button" class="hvpick" data-hvpick aria-haspopup="dialog"><span class="hvic" aria-hidden="true">${TIC.plan}</span><span class="hvtx"><small>${L('hvNow')}</small><b>${hvName()}</b></span><span class="hvch">${L('hvBtn')} ›</span></button>`;
+let HVSH=null;
+const hvSheetClose=()=>{const el=$('hvs');if(el)el.remove();if(HVSH){document.body.style.overflow=HVSH.ov;const f=HVSH.focus;HVSH=null;try{f&&f.isConnected?f.focus():(document.querySelector('.mscr [data-hvpick]')||{focus(){}}).focus()}catch(e){}}};
+const hvSheetOpen=btn=>{hvSheetClose();HVSH={ov:document.body.style.overflow,focus:btn};trk('style_sheet_open',{view:hv()});
+ const el=document.createElement('div');el.id='hvs';el.innerHTML=`<div class="hvsb" role="dialog" aria-modal="true" aria-labelledby="hvsT"><div class="hvgrab" aria-hidden="true"></div><div class="hvhd"><h2 id="hvsT">${L('hvSheetT')}</h2><button type="button" class="btn ghost sm hvx" data-hvx>✕ ${L('closeX')}</button></div><p class="hvsub2">${L('hvSub')}</p>${HVL().map(([k,t,h])=>`<button type="button" class="hvo" data-hvo="${k}" aria-pressed="${hv()===k}"><span class="hvrad" aria-hidden="true">${hv()===k?icTick:''}</span><span class="hvot"><b>${t}</b><small>${h}</small></span>${hv()===k?`<span class="hvon">${L('hvCur')}</span>`:''}</button>`).join('')}</div>`;
+ document.body.appendChild(el);document.body.style.overflow='hidden';const c=el.querySelector('.hvo[aria-pressed=true]');if(c)c.focus()};
+/* One way to change the study style (Home sheet or Settings): saves {v,at}, syncs, and Home switches at once. */
+const setHv=(v,via)=>{if(!HVS.includes(v)||v===hv())return false;trk('home_view',{from:hv(),to:v,via});HVO={v,at:Date.now()};store.set('cgl_hview',HVO);progDirty();if(mtab!=='set')showTab(v);else screens();return true};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-hvpick],[data-hvo],[data-hvx],#hvs');if(!t)return;
+ if(t.dataset.hvpick!==undefined){hvSheetOpen(t);return}
+ if(t.dataset.hvo){const v=t.dataset.hvo;hvSheetClose();if(!setHv(v,'home_sheet'))trk('style_sheet_close',{view:hv(),same:1});return}
+ if(t.dataset.hvx!==undefined||e.target.id==='hvs'){trk('style_sheet_close',{view:hv()});hvSheetClose()}});
+addEventListener('keydown',e=>{if(HVSH&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();hvSheetClose()}},true);
+let mtab0=0;let mtab=store.get('cgl_mtab',null);if(!barTabs().includes(mtab))mtab=hv();
 const tabY={};let homeShown=false;
 const theme=store.get('cgl_theme','light');document.body.classList.toggle('dark',theme==='dark');
 const curWeek=()=>Math.min(25,Math.floor(openUpTo()/7));
 const DS=[['Mon','सोम'],['Tue','मंगल'],['Wed','बुध'],['Thu','गुरु'],['Fri','शुक्र'],['Sat','शनि'],['Sun','रवि']];
 let hDay=null,hDayW=null,hSlide=0,lastOg=null;
 const defDay=()=>{const og=openUpTo();return Math.floor(og/7)===selW&&og<182?og%7:0};
-const homeHTML=()=>{const og=openUpTo(),cw=curWeek(),mi=MONTHS.findIndex(M=>M.w.includes(selW));
+const homeHTMLOld=()=>{const og=openUpTo(),cw=curWeek(),mi=MONTHS.findIndex(M=>M.w.includes(selW));
  if(hDayW!==selW||hDay===null){hDayW=selW;hDay=defDay()}
- const wk=Array.from({length:26},(_,w)=>{const dn=w*7+6<og,cur=w===cw&&og<182,lk=!FULL&&w*7>og;return `<button type="button" class="wkb${dn?' ok':''}${cur?' cur':''}${lk?' lk':''}${w===selW?' on':''}" data-hw="${w}" aria-pressed="${w===selW}" aria-label="${L('week')} ${w+1}${dn?', '+L('stDone'):cur?', '+L('stCur'):lk?', '+L('stLock'):''}">${lk?icLock:`<b>${w+1}</b>`}${dn?`<i class="wbd">${icTick}</i>`:''}</button>`}).join('');
+ const wk=Array.from({length:26},(_,w)=>{const dn=w*7+6<og,cur=w===cw&&og<182,lk=!FULL&&w*7>og;return `<button type="button" class="wkb${dn?' ok':''}${cur?' cur':''}${lk?' lk':''}${w===selW?' on':''}" data-hw="${w}" aria-pressed="${w===selW}" aria-label="${L('week')} ${w+1}${dn?', '+L('stDone'):cur?', '+L('stCur'):lk?', '+L('stLock'):''}">${lk?icLock:dn?icTick:`<b>${w+1}</b>`}</button>`}).join('');
  const ds=[0,1,2,3,4,5,6].map(d=>{const g=selW*7+d,lk=!unlocked(selW,d),dd=!lk&&dayDone(selW,d),td=g===og,mk=!lk&&!!mockSeq[selW+'-'+d];return `<button type="button" role="tab" class="dc${lk?' lk':''}${dd?' ok':''}${td?' td':''}${d===hDay?' on':''}" data-hd="${d}" aria-selected="${d===hDay}" aria-label="${tr(DAYN[d])}, ${L('day')} ${g+1}${lk?', '+L('stLock'):dd?', '+L('stDone'):''}"><span class="dn">${tr(DS[d])}</span><span class="dd">${lk?icLock:dd?icTick:g+1}</span><i class="${mk?'mk':''}"></i></button>`}).join('');
- return `<p class="hlbl">${L('hWeeks')}</p><div class="hwk" role="group" aria-label="${L('hWeeks')}">${wk}</div><p class="hctx">${L('week')} ${selW+1} · ${L('month')} ${mi+1}: ${tr(MONTHS[mi].t)}${stkChip()}</p><p class="hlbl hlbl2">${L('hDays')}</p><div class="dstrip" role="tablist" aria-label="${L('hDays')}">${ds}</div><div class="hcard"></div>`};
-const fillHome=h=>{const box=h.querySelector('.hcard'),src=document.querySelectorAll('#weekSec .days>.day')[hDay];if(!box||!src)return;const c=src.cloneNode(true);c.classList.remove('sel');c.removeAttribute('role');c.removeAttribute('tabindex');c.removeAttribute('aria-expanded');if(c.classList.contains('locked'))c.classList.add('peek');if(hSlide&&!RM.matches)c.classList.add(hSlide>0?'from-r':'from-l');hSlide=0;box.appendChild(c);let x0=null,y0=0;box.addEventListener('touchstart',e=>{if(e.target.closest('input'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});box.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;{const nd=hDay+(dx<0?1:-1);trk('day_select',{from:hDay,to:nd,via:'swipe'})}homeDay(hDay+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
+ return `${hvPickHTML()}<p class="hlbl">${L('hWeeks')}</p><div class="hwk" role="group" aria-label="${L('hWeeks')}">${wk}</div><p class="hctx">${L('week')} ${selW+1} · ${L('month')} ${mi+1}: ${tr(MONTHS[mi].t)}${stkChip()}</p><p class="hlbl hlbl2">${L('hDays')}</p><div class="dstrip" role="tablist" aria-label="${L('hDays')}">${ds}</div><div class="hcard"></div>`};
+const fillHomeOld=h=>{const box=h.querySelector('.hcard'),src=document.querySelectorAll('#weekSec .days>.day')[hDay];if(!box||!src)return;const c=src.cloneNode(true);c.classList.remove('sel');c.removeAttribute('role');c.removeAttribute('tabindex');c.removeAttribute('aria-expanded');if(c.classList.contains('locked'))c.classList.add('peek');if(hSlide&&!RM.matches)c.classList.add(hSlide>0?'from-r':'from-l');hSlide=0;box.appendChild(c);let x0=null,y0=0;box.addEventListener('touchstart',e=>{if(e.target.closest('input'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});box.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;{const nd=hDay+(dx<0?1:-1);trk('day_select',{from:hDay,to:nd,via:'swipe'})}homeDay(hDay+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
  const W=h.querySelector('.hwk');setupH(W,'hwk');const on=W.querySelector('.on');if(on)W.scrollLeft=on.offsetLeft-W.offsetLeft-(W.clientWidth-on.offsetWidth)/2;fades(W)};
+/* 🏠 Home: the video Day plan in the Home look (week chips → day circles → day card); swipe the card for the next / previous day */
+const homeHTML=()=>{const P=tpPlan();if(!P)return '<p class="loading">Loading…</p>';const d=tpCur(),w=Math.floor(d/7),f=tpFirst(),cw=Math.floor(f/7),nw=Math.ceil(P.days.length/7),wd7=x=>{const a=[];for(let g=x*7;g<Math.min(P.days.length,x*7+7);g++)a.push(g);return a};
+ const wk=Array.from({length:nw},(_,x)=>{const dn=wd7(x).every(tpDayOk),cur=x===cw&&!dn;return `<button type="button" class="wkb${dn?' ok':''}${cur?' cur':''}${x===w?' on':''}" data-tpwk="${x}" aria-pressed="${x===w}" aria-label="${L('week')} ${x+1}${dn?', '+L('stDone'):cur?', '+L('stCur'):''}">${dn?icTick:`<b>${x+1}</b>`}</button>`}).join('');
+ const ds=wd7(w).map(g=>{const dd=tpDayOk(g),td=g===f,mk=!!P.days[g].mock;return `<button type="button" role="tab" class="dc${dd?' ok':''}${td?' td':''}${g===d?' on':''}" data-tpday="${g}" aria-selected="${g===d}" aria-label="${L('day')} ${g+1}${mk?', '+L('tpMockDay'):''}${dd?', '+L('stDone'):''}"><span class="dn">${tr(DS[g%7])}</span><span class="dd">${dd?icTick:g+1}</span><i class="${mk?'mk':''}"></i></button>`}).join('');
+ return `${hvPickHTML()}${tpKeptHTML()}<p class="soft tpint">${L('tpMixIntro')}</p><p class="hlbl">${L('hWeeks')}</p><div class="hwk" role="group" aria-label="${L('hWeeks')}">${wk}</div><p class="hctx">${L('week')} ${w+1} · ${L('tpDayN').replace('{n}',d+1)} ${L('tpOf').replace('{n}',P.days.length)}${stkChip()}</p><p class="hlbl hlbl2">${L('hDays')}</p><div class="dstrip" role="tablist" aria-label="${L('hDays')}">${ds}</div><div class="hcard">${dayHTML()}</div>`};
+const fillHome=h=>{h._stale=0;TPSL=0;const box=h.querySelector('.hcard');if(box){let x0=null,y0=0;box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});box.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;tpGo(tpCur()+(dx<0?1:-1),'swipe')},{passive:true})}
+ const W=h.querySelector('.hwk');if(!W)return;setupH(W,'hwk');const on=W.querySelector('.on');if(on)W.scrollLeft=on.offsetLeft-W.offsetLeft-(W.clientWidth-on.offsetWidth)/2;fades(W)};
+const tpGo=(d,via)=>{const P=tpPlan();if(!P)return;d=Math.max(0,Math.min(P.days.length-1,d));const was=tpCur();if(d===was)return;TPSL=d>was?1:-1;TPDAY=d;TPSET=true;TPNAV=true;if(!VIEW)store.set('cgl_tpday',d);trk('tp_day',{d,from:was,via});hdrUI();
+ const h=$('mhome');if(h&&mtab==='home'){h.innerHTML=homeHTML();fillHome(h)}if(via!=='swipe'&&via!=='chip'&&via!=='week')scrollTo({top:0,behavior:smooth()})};
 const homeDay=(d,dir)=>{if(d<0){if(selW===0)return;selW--;store.set('cgl_selw',selW);hDayW=selW;hDay=6}else if(d>6){if(selW===25)return;selW++;store.set('cgl_selw',selW);hDayW=selW;hDay=0}else hDay=d;hSlide=dir;viewPlan()};
-const utoast=()=>{let t=$('utoast');if(!t){t=document.createElement('button');t.type='button';t.id='utoast';document.body.appendChild(t);t.onclick=()=>{t.classList.remove('on');const og=openUpTo();trk('next_day_click',{g:og});if(og<182){selW=Math.floor(og/7);store.set('cgl_selw',selW);hDayW=selW;hDay=og%7;hSlide=1;if(mtab!=='home')showTab('home');viewPlan()}}}
+const utoast=()=>{let t=$('utoast');if(!t){t=document.createElement('button');t.type='button';t.id='utoast';document.body.appendChild(t);t.onclick=()=>{t.classList.remove('on');const og=openUpTo();trk('next_day_click',{g:og});if(og<182){selW=Math.floor(og/7);store.set('cgl_selw',selW);hDayW=selW;hDay=og%7;hSlide=1;if(mtab!=='old')showTab('old');viewPlan()}}}
  t.innerHTML=`${icTick}<span>${esc(UTMSG||L('dayUnl'))}</span><b>${L('nextDay')} ${chev(1)}</b>`;UTMSG=null;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),6000)};
 let SETV='main';
 const aboutHTML=()=>`<div class="sh"><button type="button" class="btn ghost backb" data-setback>← ${L('tSet')}</button><h1>${L('aboutApp')}</h1></div><section class="setc"><p><b>🔒 ${L('ruleT')}</b> ${L('ruleB')}</p><p>${L('aboutTxt')}</p><p class="soft">${L('foot')}</p></section>${SIMPLE?'':fullHTML()}${SIMPLE?'':`<section class="setc"><h3>🔓 ${L('unlT')}</h3>${unlockListHTML()}</section>`}`;
-const setHTML=()=>SETV==='about'?aboutHTML():`<div class="sh"><h1>${L('tSet')}</h1></div>${acctHTML()}${UPD?`<section class="setc updc"><h3>${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)}${L('updAvail')}</h3><button type="button" class="btn updb" data-upd>${L('updNow')}</button></section>`:''}<section class="setc"><h3>${svg('<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.6 3-3 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5"/>',20)}${L('langT')}</h3><div class="seg" role="group" aria-label="${L('langT')}"><button type="button" data-setlang="en" aria-pressed="${lang==='en'}" lang="en">English</button><button type="button" data-setlang="hi" aria-pressed="${lang==='hi'}" lang="hi">हिंदी</button></div></section>
+const setHTML=()=>SETV==='about'?aboutHTML():`<div class="sh"><h1>${L('tSet')}</h1></div>${acctHTML()}${UPD?`<section class="setc updc"><h3>${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)}${L('updAvail')}</h3><button type="button" class="btn updb" data-upd>${L('updNow')}</button></section>`:''}<section class="setc"><h3>${TIC.house}${L('hvT')}</h3><p class="soft hvsub">${L('hvSub')}</p><div class="seg seg3" role="group" aria-label="${L('hvT')}">${HVL().map(([k,t,h])=>`<button type="button" data-sethv="${k}" aria-pressed="${hv()===k}"><b>${t}</b><small>${h}</small></button>`).join('')}</div>${vreqHTML()}</section>
+ <section class="setc"><h3>${svg('<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.6 3-3 6.5-6.5 8M13 21l4-9 4 9M14.5 18h5"/>',20)}${L('langT')}</h3><div class="seg" role="group" aria-label="${L('langT')}"><button type="button" data-setlang="en" aria-pressed="${lang==='en'}" lang="en">English</button><button type="button" data-setlang="hi" aria-pressed="${lang==='hi'}" lang="hi">हिंदी</button></div></section>
  <section class="setc"><h3>${svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',20)}${L('themeT')}</h3><div class="seg" role="group" aria-label="${L('themeT')}"><button type="button" data-settheme="light" aria-pressed="${!document.body.classList.contains('dark')}">${svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',18)}${L('light')}</button><button type="button" data-settheme="dark" aria-pressed="${document.body.classList.contains('dark')}">${svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',18)}${L('dark')}</button></div></section>
  <button type="button" class="setc setrow" data-about><h3>${svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',20)}${L('aboutApp')}<span class="chev" aria-hidden="true">›</span></h3></button>
  <section class="setc"><h3>${svg('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',20)}${L('appVer')}</h3><div class="verrow"><span><b>${APP_VER==='__VER__'?'dev':esc(APP_VER)}</b>${UPD?'':`<small>${L('upToDate')}</small>`}</span><button type="button" class="btn ghost" data-upd>${L('refresh')}</button></div></section>`;
-const markAct=()=>{document.querySelectorAll('#mhome .act').forEach(x=>x.classList.remove('act'));if(!OPEN)return;const[w,d,x]=OPEN.split('-');
- const el=document.querySelector(x==='t'?`#mhome [data-dtest="${w}-${d}"]`:/^\d+$/.test(x)?`#mhome [data-open="${OPEN}"]`:`#mhome [data-xopen="${OPEN}"]`);if(el)(el.closest('.task')||el).classList.add('act')};
+const markAct=()=>{document.querySelectorAll('#mold .act').forEach(x=>x.classList.remove('act'));if(!OPEN)return;const[w,d,x]=OPEN.split('-');
+ const el=document.querySelector(x==='t'?`#mold [data-dtest="${w}-${d}"]`:/^\d+$/.test(x)?`#mold .task [data-open="${OPEN}"]`:`#mold [data-xopen="${OPEN}"]`);if(el)(el.closest('.task')||el).classList.add('act')};
 /* wide pane: always shows the selected day's next thing (first unticked task -> day test -> last task); a locked day shows only its lock */
 let paneT=null,paneL=null;
 const paneTarget=()=>{const w=selW,d=hDay===null?defDay():hDay;if(!unlocked(w,d))return w+'-'+d+'-lock';const A=tasks(w,d),can=t=>t.ti!==undefined||!!t.mock,i=A.findIndex((t,j)=>can(t)&&!done[w+'-'+d+'-'+j]);if(i>=0)return w+'-'+d+'-'+i;if(needTest(w,d)&&ticksDone(w,d))return w+'-'+d+'-t';const m=A.findIndex(t=>t.mock);if(m>=0)return w+'-'+d+'-'+m;const k=A.findIndex(can);return k>=0?w+'-'+d+'-'+k:w+'-'+d+'-rev'};
-const paneAuto=()=>{if(!WIDE.matches||!onPlan()||mtab==='prep'||(OPEN&&/^tp-/.test(OPEN))||!$('mhome')||(EX&&EX.inPanel&&!EX.done)||$('shs'))return;if(paneL!==lang){const re=paneL!==null&&OPEN&&!$('modal').hidden;paneL=lang;if(re){if(/-t$/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);openDt(w,d)}else if(/^\d+-\d+-\d+$/.test(OPEN))openModal();else{const[w,d,k]=OPEN.split('-');openX(+w,+d,k)}return}}const t=paneTarget();if(t===paneT&&!$('modal').hidden)return;paneT=t;const[w,d,x]=t.split('-');
+const paneAuto=()=>{if(!WIDE.matches||!onPlan()||mtab!=='plan'||(OPEN&&/^t[pw]-/.test(OPEN))||!$('mhome')||(EX&&EX.inPanel&&!EX.done)||$('shs'))return;if(paneL!==lang){const re=paneL!==null&&OPEN&&!$('modal').hidden;paneL=lang;if(re){if(/-t$/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);openDt(w,d)}else if(/^\d+-\d+-\d+$/.test(OPEN))openModal();else{const[w,d,k]=OPEN.split('-');openX(+w,+d,k)}return}}const t=paneTarget();if(t===paneT&&!$('modal').hidden)return;paneT=t;const[w,d,x]=t.split('-');
  if(x==='lock'){if(OPEN)closeModal();const M=$('modal');OPEN=null;M.hidden=false;M.innerHTML=`<div class="mbox plock" role="region"><div id="panel"><div class="lockpane"><span class="lkic" aria-hidden="true">🔒</span><p>${esc(lockTxt(+w,+d))}</p></div></div></div>`;return}
  if(OPEN===t)return;if(x==='t'){openDt(+w,+d);return}if(x==='rev'){openX(+w,+d,'rev');return}const tk=tasks(+w,+d)[+x];if(!tk||(tk.ti===undefined&&!tk.mock))return;OPEN=t;if(tk.ti!==undefined)ltab=+d<6?TABMAP[tk.s][+d]:FIRST_TAB;openModal()};
 WIDE.addEventListener('change',()=>{paneT=null;if(!WIDE.matches){if(OPEN&&!(EX&&EX.inPanel&&!EX.done))closeModal();else if(!OPEN){const M=$('modal');M.hidden=true;M.innerHTML=''}}else{if(OPEN&&$('panel'))fillPanel()}sched()});
 /* ---------- 📚 Topic wise Prep tab (his ask 16 Dec): any topic, free choice, 3 steps ▶ video → 📖 notes → 📝 topic mock.
-   A topic's mock result lives in mres['tm-<s>-<i>'] (synced like every mock); it gives the topic its ✓. ---------- */
-Object.assign(L0,{tPrep:['Topic wise Prep','टॉपिक वाइज़ तैयारी'],tpIntro:['Pick any topic. Watch the class, read the notes, then take the topic mock.','कोई भी टॉपिक चुनें। क्लास देखें, नोट्स पढ़ें, फिर टॉपिक मॉक दें।'],
+   A topic's mock result lives in mres['tm-<s>-<i>'] (synced like every mock); it gives the topic its ✓.
+   📅 Day plan (his ask 16 Dec 20:29, "always follow the topper approach even in topic wise"): every study day has one topic
+   (or one part of a long video) from EACH of Maths, Reasoning, English and GK, about 2 h of video in all, easy / high-weight
+   topics first. A topic finished on day d comes back as a 10-min revision mock on day d+3 and d+10; every 7th day is a mixed
+   mock day on the topics studied so far. Ticks live in tpt (synced with progress), the day on screen in cgl_tpday. ---------- */
+Object.assign(L0,{tPrep:['Topic Wise','टॉपिक वाइज़'],tpIntro:['Pick any topic. Watch the class, read the notes, then take the topic mock.','कोई भी टॉपिक चुनें। क्लास देखें, नोट्स पढ़ें, फिर टॉपिक मॉक दें।'],
  tpVid:['Watch video','वीडियो देखें'],tpNotes:['Read notes','नोट्स पढ़ें'],tpMock:['Topic mock','टॉपिक मॉक'],tpSoon:['Video coming soon','वीडियो जल्द आ रहा है'],
  tpNextN:['Next: Read notes','आगे: नोट्स पढ़ें'],tpNextM:['Next: Topic mock','आगे: टॉपिक मॉक'],
  tpInfo:['{n} questions from this topic · +1 for each right answer, no negative marking. You see the right answers at the end.','इस टॉपिक से {n} प्रश्न · हर सही उत्तर पर +1, कोई नेगेटिव मार्किंग नहीं। अंत में सही उत्तर दिखेंगे।'],
  tpTimed:['Start with timer ({m} min)','टाइमर के साथ शुरू करें ({m} मिनट)'],tpFree:['Start without timer','बिना टाइमर शुरू करें'],tpLast:['Last score','पिछला स्कोर'],
- tpAgain:['Take the mock again','मॉक फिर से दें'],tpAll:['All topics','सभी टॉपिक'],tpOk:['Mock done','मॉक पूरा']});
-Object.assign(MCFG,{tm:{n:0,time:15,plus:1,minus:0}});SXN.tm=15;
+ tpAgain:['Take the mock again','मॉक फिर से दें'],tpAll:['All topics','सभी टॉपिक'],tpOk:['Mock done','मॉक पूरा'],
+ tpDayV:['Day plan','दिन की योजना'],tpSubj:['Subject wise','विषय अनुसार'],
+ tpMixIntro:['Every day: a little of all 4 subjects, the way toppers study. About 2 hours of video a day.','हर दिन: चारों विषयों का थोड़ा-थोड़ा, जैसे टॉपर्स पढ़ते हैं। रोज़ लगभग 2 घंटे वीडियो।'],
+ tpDayN:['Day {n}','दिन {n}'],tpOf:['of {n}','/ {n}'],tpWeekN:['Week {n}','सप्ताह {n}'],tpPrev:['Previous day','पिछला दिन'],tpNextD:['Next day','अगला दिन'],
+ tpPart:['Part {k} of {p}','भाग {k} / {p}'],tpMin:['{m} min','{m} मिनट'],tpRev:['Revision','रिवीज़न'],tpRevN:['Revision {n}','रिवीज़न {n}'],
+ tpRevInfo:['10 questions · 10 min','10 प्रश्न · 10 मिनट'],tpWk:['Weekly mixed mock','साप्ताहिक मिश्रित मॉक'],tpMockDay:['Mock day','मॉक डे'],
+ tpWkShort:['All 4 subjects · 60 min · +2 / −0.5','चारों विषय · 60 मिनट · +2 / −0.5'],
+ tpWkInfo:['{q} questions from all 4 subjects, only from the topics you studied so far · 60 min · +2 for right, −0.5 for wrong.','चारों विषयों से {q} प्रश्न, सिर्फ़ अब तक पढ़े गए टॉपिक से · 60 मिनट · सही पर +2, गलत पर −0.5।'],
+ tpVidTotal:['about {t} of video','लगभग {t} वीडियो'],tpMockDayTxt:['no new video today: mock + revision','आज नया वीडियो नहीं: मॉक + रिवीज़न'],tpDone:['{a} of {b} done','{b} में से {a} पूरे'],
+ tpDayDone:['Day done! Next day','दिन पूरा! अगला दिन'],tpMark:['Mark done','पूरा हुआ'],tpMarked:['Done','पूरा'],tpBackDay:['Back to the day','दिन पर वापस'],
+ tpThen:['then 📖 notes + 📝 topic mock','फिर 📖 नोट्स + 📝 टॉपिक मॉक'],
+ hvT:['Study view','पढ़ाई का तरीका'],hvNow:['Your study style','आपका पढ़ाई का तरीका'],hvBtn:['Change study style','पढ़ाई का तरीका बदलें'],hvSheetT:['Change study style','पढ़ाई का तरीका बदलें'],hvCur:['Current','अभी यही'],vreqB:['Want another way to study? Tell us','पढ़ाई का कोई और तरीका चाहिए? बताइए'],vreqL:['How would you like to study?','आप कैसे पढ़ना चाहेंगे?'],vreqPh:['e.g. only mocks, one subject a day…','जैसे: सिर्फ़ मॉक, रोज़ एक विषय…'],vreqSend:['Send','भेजें'],vreqX:['Cancel','रद्द करें'],vreqOk:['Thanks! We got your idea.','धन्यवाद! आपका सुझाव हमें मिल गया।'],vreqShort:['Please write a few words.','कृपया कुछ शब्द लिखें।'],hvSub:['Home shows the view you pick. Change it any time.','होम पर वही तरीका दिखेगा जो आप चुनें। कभी भी बदल सकते हैं।'],
+ tOld:['Weekly Plan','साप्ताहिक योजना'],tDay:['Daily Mix','रोज़ का मिक्स'],tTopic:['Topic Wise','टॉपिक वाइज़'],
+ hvOldH:['26 weeks, one topic of each subject a week; pass the day test to open the next day','26 हफ़्ते, हर हफ़्ते हर विषय का एक टॉपिक; डे टेस्ट पास करके अगला दिन खोलें'],
+ hvDayH:['Every day a little of each subject: video, notes and mock','हर दिन हर विषय का थोड़ा: वीडियो, नोट्स और मॉक'],
+ hvTopH:['Pick any topic and finish it: video, notes, topic mock','कोई भी टॉपिक चुनें और पूरा करें: वीडियो, नोट्स, टॉपिक मॉक'],
+ tpAutoHintN:['✓ comes by itself when you open the notes','नोट्स खोलते ही ✓ अपने-आप लग जाएगा'],tpAutoHintM:['✓ comes by itself when you open the notes and submit the mock','नोट्स खोलकर मॉक सबमिट करते ही ✓ अपने-आप लग जाएगा'],tpAutoOk:['Done by itself','अपने-आप पूरा'],
+ stDone:['Done','पूरा'],stDoneLow:['done','पूरे'],stStart:['Start','शुरू करें'],stGoOn:['Continue','जारी रखें'],stOther:['done in another way','दूसरे तरीके में पूरा'],stParts:['{c} of {p} parts done','{p} में से {c} भाग पूरे'],
+ tpKept:['Your earlier progress is kept: {n} topics are already marked done. Continue from Day {d}.','आपकी पिछली प्रगति सुरक्षित है: {n} टॉपिक पहले से पूरे दिखाए गए हैं। दिन {d} से आगे बढ़ें।'],tpKeptX:['Hide','छिपाएँ']});
+Object.assign(MCFG,{tm:{n:0,time:15,plus:1,minus:0},tr:{n:0,time:10,plus:1,minus:0},tpw:{n:0,time:60,plus:2,minus:.5}});SXN.tm=15;SXN.tr=10;
+TIC.house=TIC.home;TIC.old=TIC.plan;TIC.home=svg('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5"/>');
 TIC.prep=svg('<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3M8.5 7.5h7M8.5 11h4.5"/>');
-const TPSUB=['m','r','e','g'],tmKey=(s,i)=>'tm-'+s+'-'+i;
-let TPS=store.get('cgl_tps','m'),TPSTEP=0;if(!TPSUB.includes(TPS))TPS='m';
-const prepHTML=()=>{const s=TPS,dn=x=>T[x].filter((_,i)=>mres[tmKey(x,i)]).length;
- return `<div class="sh"><h1>${L('tPrep')}</h1></div><p class="soft tpint">${L('tpIntro')}</p>
- <div class="tpsub" role="group" aria-label="${L('tPrep')}">${TPSUB.map(x=>`<button type="button" data-tps="${x}" aria-pressed="${x===s}" style="--sc:${SUB[x][1]}"><i class="k" style="background:${SUB[x][1]}"></i><span>${sname(x)}</span><small>${dn(x)}/${T[x].length}</small></button>`).join('')}</div>
- <ol class="tplist">${T[s].map((_,i)=>{const r=mres[tmKey(s,i)],v=!!VID[s+'|'+T[s][i]];return `<li><button type="button" class="tprow${r?' tpok':''}" data-tpo="${s}-${i}"><span class="tpn" aria-hidden="true">${r?'✓':i+1}</span><span class="tpt"><b>${esc(tn(s,i))}</b><small>▶ ${v?L('video'):L('tpSoon')} · 📖 ${L('notes')} · 📝 ${r?L('tpLast')+' '+r.score+'/'+r.max:L('tpMock')}</small></span>${r?`<span class="sr">${L('tpOk')}</span>`:''}<span class="chev" aria-hidden="true">›</span></button></li>`}).join('')}</ol>`};
-const fillPrep=()=>{const p=$('mprep');if(!p)return;const k=lang+TPS+READY+Object.keys(mres).filter(x=>x.startsWith('tm-')).map(x=>x+(mres[x].at||0)).join();if(p._k!==k){p._k=k;p.innerHTML=prepHTML()}};
+const TPSUB=['m','r','e','g'],tmKey=(s,i)=>'tm-'+s+'-'+i,trKey=y=>'tr-'+y.s+'-'+y.i+'-'+y.r,isTm=k=>k==='tm'||k==='tr';
+/* toppers' order: easy, high-weight basics first, the hard and old-paper topics last (indexes into T[s]) */
+const TPORD={m:[0,2,4,5,3,7,20,1,8,9,6,10,16,12,18,11,14,15,19,17,13,21],r:[1,2,0,3,11,4,5,6,9,15,16,14,12,8,13,18,7,10,17,20,19,21],
+ e:[0,10,1,11,2,12,3,13,4,8,5,9,6,7,14,15,16,18,17,19,20,21],g:[2,5,14,7,16,3,6,12,8,17,0,15,13,10,18,1,4,9,11,19,20,21]};
+const TPMIN=120,TPNOV=1800;
+let TPSET=false,TPNAV=false,TPSL=0,TPS=store.get('cgl_tps','m'),TPSTEP=0,TPV=store.get('cgl_tpv','day'),TPDAY=store.get('cgl_tpday',null),TPCTX=null,TPP=null,TPN=0;if(!TPSUB.includes(TPS))TPS='m';if(TPV!=='subj')TPV='day';
+const tpLen=(s,i)=>{const v=VID[s+'|'+T[s][i]];return v&&v.sec>0?v.sec:0};
+/* the plan: N study days (N = all video / 2 h); each subject's topics are cut into exactly N parts, the longest part cut first */
+const tpPlan=()=>{if(TPP)return TPP;if(!READY)return null;let tot=0;const LN={},Q={};
+ TPSUB.forEach(s=>{LN[s]=TPORD[s].map(i=>tpLen(s,i)||TPNOV);tot+=LN[s].reduce((a,b)=>a+b,0)});
+ const N=Math.max(...TPSUB.map(s=>TPORD[s].length),Math.round(tot/60/TPMIN));
+ TPSUB.forEach(s=>{const L=LN[s],P=L.map(()=>1),can=k=>!!tpLen(s,TPORD[s][k]);for(let n=P.length;n<N;n++){let j=-1;L.forEach((x,k)=>{if(can(k)&&(j<0||x/P[k]>L[j]/P[j]))j=k});if(j<0)break;P[j]++}
+  Q[s]=[];TPORD[s].forEach((i,o)=>{const v=tpLen(s,i);for(let k=1;k<=P[o];k++)Q[s].push({t:'v',s,i,k,p:P[o],a:Math.round(v*(k-1)/P[o]),b:Math.round(v*k/P[o]),min:Math.max(1,Math.round(L[o]/P[o]/60)),last:k===P[o],nov:!v,key:'v-'+s+'-'+i+'-'+k})})});
+ const D=[],mock=()=>{const n=D.filter(x=>x.mock).length;D.push({mock:1,it:[{t:'w',n,key:'w-'+n}]})};
+ for(let j=0;j<N;){if(D.length%7===6){mock();continue}D.push({it:TPSUB.map(s=>Q[s][Math.min(j,Q[s].length-1)])});j++}
+ if(!D[D.length-1].mock)mock();
+ D.forEach((x,d)=>x.it.forEach(y=>{if(y.t!=='v'||!y.last)return;y.d=d;[3,10].forEach((g,r)=>{const R=D[Math.min(D.length-1,d+g)];if(!R.it.some(z=>z.t==='r'&&z.s===y.s&&z.i===y.i))R.it.push({t:'r',s:y.s,i:y.i,r:r+1,key:'r-'+y.s+'-'+y.i+'-'+(r+1)})})}));
+ const byKey={};D.forEach(x=>x.it.forEach(y=>{byKey[y.key]=y}));
+ return TPP={days:D,N,byKey}};
+/* 🏠 Home = this Day plan (his ask 16 Dec 22:0x: "older progress should not be lost"). Nothing old is moved, renamed or
+   deleted: the old 26-week plan's day tests (dtest) and topic ticks (stat) and every topic mock (tm-*) are READ live and shown
+   as Day-plan ticks, so progress that syncs in later is mapped too and nothing can be mapped twice. A tick the student sets or
+   clears (tpt) always wins. Old week w (w<LEARN) taught topic w of each subject over 6 study days: k passed days = the first
+   k/6 of that topic's parts; a whole week passed (or stat done) = the whole topic, revisions too. A topic mock = the topic's
+   parts done; it also counts for the revisions only if taken before this update (TP_MIG_AT), so the plan's own revisions still come. */
+const TP_MIG_AT=Date.UTC(2026,11,16,16,15);
+const tpOld=()=>{if(TPOLD)return TPOLD;const o={};TPSUB.forEach(s=>T[s].forEach((_,i)=>{let f=0,rv=false;
+  if(i<LEARN){let k=0,k2=0;const j=TPSUB.indexOf(s);while(k<6&&dayDoneRaw(i,k))k++;while(k2<6&&done[i+'-'+k2+'-'+j])k2++;f=Math.max(k,k2)/6;rv=k>=6;if(stat[i+'-'+s]==='done'){f=1;rv=true}}
+  const m=mres[tmKey(s,i)];if(m&&typeof m==='object'){f=1;if((m.at||0)<TP_MIG_AT)rv=true}
+  if(f>0)o[s+'-'+i]={f,rv}}));return TPOLD=o};
+/* auto done (his rule 16 Dec: no manual tick for anything the app can track; the video is NOT tracked). A Day-plan part is
+   done by itself when its steps are done: a part with no mock of its own (not the topic's last part) = its 📖 notes opened from
+   that part; the topic's last part = its 📖 notes opened + 📝 topic mock submitted (a topic mock alone still fills the
+   whole topic through the old mapping, as before); revision / weekly mock = submitted. Each opened
+   notes is a stamp in tpt ('nt:<part key>' and 'nt:<s>-<i>'), so it syncs like the old ticks. Old manual ticks in tpt still count. */
+const tpNotesOk=(s,i)=>(tpt['nt:'+s+'-'+i]||0)>0,tpPartNotesOk=y=>(tpt['nt:'+y.key]||0)>0;
+const tpAuto=y=>y.t==='v'&&tpPartNotesOk(y)&&(!y.last||!!mres[tmKey(y.s,y.i)]);
+const tpStamp=k=>{if(VIEW||(tpt[k]||0)>0)return false;tpt[k]=Date.now();store.set('cgl_tpt',tpt);TPN++;trk('tp_auto',{key:k});return true};
+const tpNotesSeen=(s,i,y)=>{const a=tpStamp('nt:'+s+'-'+i),b=!!y&&tpStamp('nt:'+y.key);if(a||b)setTimeout(tpRefresh,0)};
+const tpDone=y=>{const t=tpt[y.key]||0;if(t>0||tpAuto(y)||(y.t==='r'&&!!mres[trKey(y)])||(y.t==='w'&&!!mres['tpw-'+y.n]))return true;if(t<0||y.t==='w')return false;
+ const o=tpOld()[y.s+'-'+y.i];return!!o&&(y.t==='v'?y.k<=o.f*y.p+1e-9:o.rv)};
+/* every topic's Day-plan parts done (c of p), read live from tpDone (old plan + Topic wise mock + Day-plan ticks), cached per change */
+let TPNEW=null,TPNEWK=null;
+const tpNew=()=>{const P=READY?tpPlan():null;if(!P)return{};const o=tpOld();const mn=Object.keys(mres).length;if(TPNEW&&TPNEWK&&TPNEWK[0]===o&&TPNEWK[1]===TPN&&TPNEWK[2]===P&&TPNEWK[3]===mn)return TPNEW;const r={};
+ Object.values(P.byKey).forEach(y=>{if(y.t!=='v')return;const k=y.s+'-'+y.i,e=r[k]||(r[k]={c:0,p:y.p});if(tpDone(y))e.c++});TPNEWK=[o,TPN,P,mn];return TPNEW=r};
+const tpPart=(s,i)=>tpNew()[s+'-'+i]||{c:0,p:1};
+/* old plan study day d (0–5) of topic w: shown done when the first (d+1)/6 of that topic is done in the other ways */
+OTX=(w,d,i)=>{if(w>=LEARN||d>5||i>3)return false;const e=tpNew()[TPSUB[i]+'-'+w];return!!e&&Math.floor(e.c/e.p*6+1e-9)>d};
+const stBar=(c,p)=>`<span class="stbar" role="img" aria-label="${L('stParts').replace('{c}',c).replace('{p}',p)}"><i style="width:${Math.round(c/p*100)}%"></i></span>`;
+const tpTick=(key,on)=>{if(VIEW||!key)return;const P=tpPlan(),y=P&&P.byKey[key],was=y?tpDone(y):(tpt[key]||0)>0;if(on===undefined)on=!was;if(on===was)return;tpt[key]=on?Date.now():-Date.now();store.set('cgl_tpt',tpt);TPN++;trk('tp_tick',{key,on});tpRefresh()};
+const tpFirst=()=>{const P=tpPlan();if(!P)return 0;const d=P.days.findIndex(x=>x.it.some(y=>!tpDone(y)));return d<0?P.days.length-1:d};
+const tpCur=()=>{const P=tpPlan();if(!P)return 0;if(!TPSET||!(Number.isInteger(TPDAY)&&TPDAY>=0&&TPDAY<P.days.length)){TPDAY=tpFirst();TPSET=true;if(!VIEW)store.set('cgl_tpday',TPDAY)}return TPDAY};
+const tpHM=m=>{const h=Math.floor(m/60),x=m%60;return(lang==='hi'?(h?h+' घंटे ':'')+(x?x+' मिनट':''):(h?h+' h ':'')+(x?x+' min':'')).trim()};
+const tpSub=y=>y.t==='w'?L('tpWkShort'):y.t==='r'?'🔁 '+L('tpRevN').replace('{n}',y.r)+' · '+L('tpRevInfo'):(y.p>1?L('tpPart').replace('{k}',y.k).replace('{p}',y.p)+' · ':'')+'▶ '+(y.nov?L('tpSoon'):L('tpMin').replace('{m}',y.min))+(y.last?' · '+L('tpThen'):'');
+const tpDayOk=d=>tpPlan().days[d].it.every(tpDone);
+const dayHTML=()=>{const P=tpPlan();if(!P)return '<p class="loading">Loading…</p>';const d=tpCur(),D=P.days[d],n=D.it.length,dn=D.it.filter(tpDone).length,vm=D.it.reduce((a,y)=>a+(y.t==='v'&&!y.nov?y.min:0),0);
+ const row=(y,j)=>{const ok=tpDone(y),s=y.t==='w'?null:y.s,c=s?SUB[s][1]:'var(--ink)',title=y.t==='w'?L('tpWk')+' '+(y.n+1):esc(tn(y.s,y.i));
+  return `<li class="tpit${ok?' tpok':''}" style="--sc:${c}"><span class="tpck" data-tpck="${y.key}" data-on="${ok}" aria-hidden="true"></span><button type="button" class="tprow" data-tpi="${d}-${j}"><span class="tpt"><small class="tpsn">${s?`<i class="k" style="background:${c}"></i>${sname(s)}${y.t==='r'?' · '+L('tpRev'):''}`:'📝 '+L('tpMockDay')}</small><b>${title}</b><small>${tpSub(y)}</small>${(()=>{if(ok||y.t!=='v'||y.p<2)return '';const e=tpPart(y.s,y.i);return e.c>0&&e.c<e.p?`<small class="stpt">${stBar(e.c,e.p)}${L('stParts').replace('{c}',e.c).replace('{p}',e.p)}</small>`:''})()}</span>${ok?`<span class="sr stdn">${L('stDone')}</span>`:`<span class="stgo" aria-hidden="true">${L('stStart')}</span>`}</button></li>`};
+ return `<div class="tphc${TPSL&&!RM.matches?(TPSL>0?' from-r':' from-l'):''}"><div class="tphh"><b>${L('tpDayN').replace('{n}',d+1)}</b><small>${L('tpOf').replace('{n}',P.days.length)} · ${tr(DAYN[d%7])}</small></div>
+ <div class="tpprog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${dn}"><i style="width:${Math.round(dn/n*100)}%"></i></div>
+ <p class="tpsum">${L('tpDone').replace('{a}',dn).replace('{b}',n)} · ${D.mock?L('tpMockDayTxt'):L('tpVidTotal').replace('{t}',tpHM(vm))}</p>
+ <ol class="tplist">${D.it.map(row).join('')}</ol>${dn===n&&d<P.days.length-1?`<div class="tpnext"><button type="button" class="btn" data-tpday="${d+1}">✓ ${L('tpDayDone')} ${chev(1)}</button></div>`:''}</div>`};
+/* old-progress note: shown until hidden; cgl_tpmig records once that this student's old progress was mapped (nothing is removed) */
+const tpKeptHTML=()=>{if(VIEW)return '';const n=Object.values(tpOld()).filter(o=>o.rv).length;if(!n)return '';let m=store.get('cgl_tpmig',null);if(!m){m={at:Date.now(),n,day:tpFirst()+1};store.set('cgl_tpmig',m);trk('tp_migrate',{n,day:m.day})}
+ return m.hide?'':`<p class="tpkept" role="status"><span>✓ ${L('tpKept').replace('{n}',n).replace('{d}',tpFirst()+1)}</span><button type="button" data-tpkept aria-label="${L('tpKeptX')}">✕</button></p>`};
+const tpFull=(s,i)=>{if(mres[tmKey(s,i)])return true;const e=tpNew()[s+'-'+i];return!!e&&e.c>=e.p};
+const subjHTML=()=>{const s=TPS,dn=x=>T[x].filter((_,i)=>tpFull(x,i)).length;
+ return `<p class="soft tpint">${L('tpIntro')}</p>
+ <div class="tpsub" role="group" aria-label="${L('tPrep')}">${TPSUB.map(x=>`<button type="button" data-tps="${x}" aria-pressed="${x===s}"${dn(x)===T[x].length?' class="ok"':''} style="--sc:${SUB[x][1]}"><i class="k" style="background:${SUB[x][1]}"></i><span>${sname(x)}</span><small>${dn(x)===T[x].length?'✓ ':''}${dn(x)}/${T[x].length}</small></button>`).join('')}</div>
+ <ol class="tplist">${T[s].map((_,i)=>{const r=mres[tmKey(s,i)],v=!!VID[s+'|'+T[s][i]],ok=tpFull(s,i),e=tpPart(s,i),pt=!ok&&e.c>0;return `<li><button type="button" class="tprow${ok?' tpok':''}" data-tpo="${s}-${i}"><span class="tpn" aria-hidden="true">${ok?'✓':i+1}</span><span class="tpt"><b>${esc(tn(s,i))}</b><small>▶ ${v?L('video'):L('tpSoon')} · 📖 ${L('notes')} · 📝 ${r?L('tpLast')+' '+r.score+'/'+r.max:L('tpMock')}</small>${pt?`<small class="stpt">${stBar(e.c,e.p)}${L('stParts').replace('{c}',e.c).replace('{p}',e.p)}</small>`:''}</span>${r?`<span class="sr">${L('tpOk')}</span>`:''}${ok?`<span class="sr stdn">${L('stDone')}</span>`:`<span class="stgo" aria-hidden="true">${pt?L('stGoOn'):L('stStart')}</span>`}</button></li>`}).join('')}</ol>`};
+/* the Day plan now lives on Home; this tab is the subject-wise list only (TPV / cgl_tpv kept, no longer shown) */
+const prepHTML=()=>`${hvPickHTML()}<div class="sh"><h1>${L('tPrep')}</h1></div>${subjHTML()}`;
+const fillPrep=()=>{const p=$('mprep');if(!p)return;const k=lang+hv()+TPS+READY+TPN+Object.values(tpNew()).map(e=>e.c).join('.')+Object.keys(mres).filter(x=>/^(tm|tr|tpw)-/.test(x)).map(x=>x+(mres[x].at||0)).join();if(p._k!==k){p._k=k;p.innerHTML=prepHTML()}};
+const tpRefresh=()=>{OLDST=1;fillPrep();hdrUI();const h=$('mhome');if(h&&mtab==='home'){h.innerHTML=homeHTML();fillHome(h)}else if(h)h._stale=1};
+/* test aid (localhost + ?mock=1 only, like fb.js mock): read-only view of the Day plan state for the headless checks */
+if(/[?&]mock=1\b/.test(location.search)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__tp={plan:tpPlan,done:tpDone,first:tpFirst,cur:tpCur,old:tpOld,data:()=>({mres,dtest,stat,mist,tpt}),addRes:(k,v)=>{mres[k]=v;store.set('cgl_mres',mres);tpRefresh()},notes:tpNotesSeen,trKey,tpt:()=>tpt};
 const tpOf=()=>{const[,s,i]=OPEN.split('-');return[s,+i]};
-const openTp=(s,i)=>{OPEN='tp-'+s+'-'+i;const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};
- if(EX&&EX.k==='tm'&&EX.done)EX=null;TPSTEP=EX&&EX.k==='tm'&&EX.s===s&&EX.i===i?2:VID[s+'|'+T[s][i]]?0:1;trk('task_open',{id:OPEN,kind:'topicprep',s,i,topic:T[s][i]});
- M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:${SUB[s][1]}"><div class="mhead"><span><b>${sname(s)}</b> · <span class="xtt">${esc(tn(s,i))}</span></span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel()};
-const tpPanel=()=>{const[s,i]=tpOf(),tt=document.querySelector('#modal .xtt');if(tt)tt.textContent=tn(s,i);if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
- if(TPSTEP===2&&EX&&EX.k==='tm'&&EX.s===s&&EX.i===i){vidHook(null);EX.done?renderResult():renderExam();return}
- const V=vidOf(s,i),data=lesson(s,i),r=mres[tmKey(s,i)];if(TPSTEP===0&&!V)TPSTEP=1;
- const steps=[...(V?[[0,'▶',L('tpVid')]]:[]),[1,'📖',L('tpNotes')],[2,'📝',L('tpMock')]],next=(k,t)=>`<div class="tpnext"><button type="button" class="btn" data-tpstep="${k}">${t} ${chev(1)}</button></div>`;
+const tpKind=()=>TPCTX&&TPCTX.t==='r'?'tr':'tm';
+const tpRes=(s,i)=>mres[tpKind()==='tr'?trKey(TPCTX):tmKey(s,i)];
+const tpHead=(s,i)=>esc(tn(s,i))+(TPCTX&&TPCTX.t==='v'&&TPCTX.p>1?' · '+L('tpPart').replace('{k}',TPCTX.k).replace('{p}',TPCTX.p):TPCTX&&TPCTX.t==='r'?' · 🔁 '+L('tpRevN').replace('{n}',TPCTX.r):'');
+const tpShell=(c,head)=>{const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};
+ M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:${c}"><div class="mhead"><span>${head}</span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel()};
+const openTp=(s,i)=>{OPEN='tp-'+s+'-'+i;const kd=tpKind();
+ if(EX&&isTm(EX.k)&&EX.done)EX=null;TPSTEP=TPCTX&&TPCTX.t==='v'&&!TPCTX.last?0:EX&&EX.k===kd&&EX.s===s&&EX.i===i||kd==='tr'?2:VID[s+'|'+T[s][i]]?0:1;trk('task_open',{id:OPEN,kind:TPCTX?'topicday':'topicprep',s,i,topic:T[s][i],item:TPCTX?TPCTX.key:undefined});
+ tpShell(SUB[s][1],`<b>${sname(s)}</b> · <span class="xtt">${tpHead(s,i)}</span>`)};
+const tpMarkBtn=()=>TPCTX&&TPCTX.t==='v'?`<p class="soft tpauto">${tpDone(TPCTX)?'✓ '+L('tpAutoOk'):TPCTX.last?L('tpAutoHintM'):L('tpAutoHintN')}</p>`:'';
+const tpPanel=()=>{const[s,i]=tpOf(),C=TPCTX,kd=tpKind(),tt=document.querySelector('#modal .xtt');if(tt)tt.innerHTML=tpHead(s,i);if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
+ if(TPSTEP===2&&EX&&EX.k===kd&&EX.s===s&&EX.i===i){vidHook(null);EX.done?renderResult():renderExam();return}
+ const part=C&&C.t==='v'?C:null,V=kd==='tr'?null:vidOf(s,i,part),data=lesson(s,i),r=tpRes(s,i),only=part&&!part.last;if(TPSTEP===0&&!V)TPSTEP=1;
+ const mk=kd==='tr'?[2,'🔁',L('tpRevN').replace('{n}',C.r)]:[2,'📝',L('tpMock')],steps=[...(V?[[0,'▶',L('tpVid')]]:[]),[1,'📖',L('tpNotes')],...(only?[]:[mk])],sOk=k=>k===2?!!r:k===1&&(part?tpPartNotesOk(part):tpNotesOk(s,i)),next=(k,t)=>`<div class="tpnext"><button type="button" class="btn" data-tpstep="${k}">${t} ${chev(1)}</button></div>`;
  let body;
- if(TPSTEP===0)body=vidHTML(V)+next(1,L('tpNextN'));
- else if(TPSTEP===1)body=(data?notesHTML(data):`<div class="empty">${L('notReady')}</div>`)+next(2,L('tpNextM'));
- else{const n=Math.min(SXN.tm,pyqFor(s,i).length+pracFor(s,i).length);
-  body=`<div class="mintro"><h3>📝 ${L('tpMock')}</h3><p style="margin-top:6px">${L('tpInfo').replace('{n}',n)}</p>${r?`<p class="last" style="margin-top:10px">${L('tpLast')}: ${r.score} / ${r.max}${r.best!==undefined?' · '+L('best')+': '+r.best+' / '+r.max:''}</p>`:''}${VIEW?(r?'':vNotTaken(false,'')):n?`<div class="tpgo"><button type="button" class="btn" data-tpgo="1">⏱ ${L('tpTimed').replace('{m}',MCFG.tm.time)}</button><button type="button" class="btn ghost" data-tpgo="0">${L('tpFree')}</button></div>`:`<div class="empty">${L('notReady')}</div>`}</div>`}
- host().innerHTML=`<div style="--sc:${SUB[s][1]}"><div class="tpstp" role="tablist">${steps.map(([k,ic,t],j)=>`<button type="button" role="tab" data-tpstep="${k}" aria-selected="${k===TPSTEP}"${k===2&&r?' class="ok"':''}><span class="n">${k===2&&r?'✓':j+1}</span><span>${ic} ${t}</span></button>`).join('')}</div>${V?'':`<p class="tpsoon">▶ ${L('tpSoon')}</p>`}${body}</div>`;vidHook(TPSTEP===0?V.meta:null)};
-const startTm=(s,i,timed)=>{if(!READY||VIEW)return;const o=mres[tmKey(s,i)],attempt=((o&&o.tries)||0)+1,items=buildSect('tm',s,attempt,[i]);if(!items.length){host().innerHTML=`<div class="empty">${L('notReady')}</div>`;return}
- clearInterval(tick);vidHook(null);EX={inPanel:true,k:'tm',n:0,s,i,attempt,free:!timed,secs:[[s,items]],cur:[0,0],ans:{},mark:{},left:MCFG.tm.time*60,started:Date.now(),done:false,confirm:false,filter:'all',clears:0};
- trk('tm_start',{s,i,topic:T[s][i],attempt,timed,qs:items.length,real:items.filter(x=>x.src).length});renderExam();startTick();const P=$('panel');if(P)P.parentNode.scrollTop=0};
-const tmFinish=()=>{EX.done=true;clearInterval(tick);const r=score(),x=r.R[0],now=Date.now(),k=tmKey(EX.s,EX.i),o=mres[k]||{};EX.used=EX.free?Math.round((now-EX.started)/1000):MCFG.tm.time*60-EX.left;
+ if(TPSTEP===0)body=(part&&part.p>1?`<p class="tppart">▶ ${L('tpPart').replace('{k}',part.k).replace('{p}',part.p)} · ${clock(part.a)} → ${clock(part.b)} (${L('tpMin').replace('{m}',part.min)})</p>`:'')+vidHTML(V)+next(1,L('tpNextN'))+tpMarkBtn();
+ else if(TPSTEP===1){tpNotesSeen(s,i,part);body=(data?notesHTML(data):`<div class="empty">${L('notReady')}</div>`)+(only?'':next(2,kd==='tr'?mk[1]+' '+mk[2]:L('tpNextM')))+(kd==='tr'?'':tpMarkBtn())}
+ else{const n=Math.min(SXN[kd],pyqFor(s,i).length+pracFor(s,i).length);
+  body=`<div class="mintro"><h3>${mk[1]} ${mk[2]}</h3><p style="margin-top:6px">${L('tpInfo').replace('{n}',n)}</p>${r?`<p class="last" style="margin-top:10px">${L('tpLast')}: ${r.score} / ${r.max}${r.best!==undefined?' · '+L('best')+': '+r.best+' / '+r.max:''}</p>`:''}${VIEW?(r?'':vNotTaken(false,'')):n?`<div class="tpgo"><button type="button" class="btn" data-tpgo="1">⏱ ${L('tpTimed').replace('{m}',MCFG[kd].time)}</button><button type="button" class="btn ghost" data-tpgo="0">${L('tpFree')}</button></div>`:`<div class="empty">${L('notReady')}</div>`}</div>`}
+ host().innerHTML=`<div style="--sc:${SUB[s][1]}">${steps.length>1?`<div class="tpstp" role="tablist">${steps.map(([k,ic,t],j)=>`<button type="button" role="tab" data-tpstep="${k}" aria-selected="${k===TPSTEP}"${sOk(k)?' class="ok"':''}><span class="n">${sOk(k)?'✓':j+1}</span><span>${ic} ${t}</span></button>`).join('')}</div>`:''}${V||kd==='tr'?'':`<p class="tpsoon">▶ ${L('tpSoon')}</p>`}${body}</div>`;vidHook(TPSTEP===0&&V?V.meta:null)};
+const startTm=(s,i,timed)=>{if(!READY||VIEW)return;const kd=tpKind(),o=tpRes(s,i),attempt=((o&&o.tries)||0)+1,items=buildSect(kd,s,attempt,[i]);if(!items.length){host().innerHTML=`<div class="empty">${L('notReady')}</div>`;return}
+ clearInterval(tick);vidHook(null);EX={inPanel:true,k:kd,n:0,s,i,r:TPCTX&&TPCTX.r,ctx:TPCTX?TPCTX.key:null,attempt,free:!timed,secs:[[s,items]],cur:[0,0],ans:{},mark:{},left:MCFG[kd].time*60,started:Date.now(),done:false,confirm:false,filter:'all',clears:0};
+ trk(kd+'_start',{s,i,topic:T[s][i],attempt,timed,qs:items.length,real:items.filter(x=>x.src).length,item:EX.ctx||undefined});renderExam();startTick();const P=$('panel');if(P)P.parentNode.scrollTop=0};
+const tmFinish=()=>{EX.done=true;clearInterval(tick);const r=score(),x=r.R[0],now=Date.now(),k=EX.k==='tr'?trKey(EX):tmKey(EX.s,EX.i),o=mres[k]||{};EX.used=EX.free?Math.round((now-EX.started)/1000):MCFG[EX.k].time*60-EX.left;
  mres[k]={score:r.tot,max:r.max,at:now,best:Math.max(o.best!==undefined?o.best:o.score!==undefined?o.score:r.tot,r.tot),tries:(o.tries||0)+1};store.set('cgl_mres',mres);exSeen();
- trk('tm_submit',{s:EX.s,i:EX.i,topic:T[EX.s][EX.i],score:r.tot,max:r.max,c:x.c,wr:x.w,sk:x.sk,acc:Math.round(x.c/Math.max(1,x.c+x.w)*100),used:EX.used,timed:!EX.free,timeUp:!EX.free&&EX.left<=0,attempt:EX.attempt,...exDetail()});markActive('tm');
- renderResult();fillPrep();const P=$('panel');if(P)P.parentNode.scrollTop=0};
-const renderTmResult=()=>{const r=score(),x=r.R[0],o=mres[tmKey(EX.s,EX.i)]||{},rows=[];EX.secs[0][1].forEach((it,qi)=>{const a=EX.ans[qid(0,qi)],st=a===undefined?'skip':a===it.q.a?'ok':'bad';if(EX.filter==='all'||EX.filter===st)rows.push([EX.s,it,a,st])});
- host().innerHTML=`<section class="band"><div class="in"><h1 style="margin-top:8px">${L('result')}: ${L('tpMock')} · ${esc(tn(EX.s,EX.i))}</h1>
+ trk(EX.k+'_submit',{s:EX.s,i:EX.i,topic:T[EX.s][EX.i],r:EX.r||undefined,item:EX.ctx||undefined,score:r.tot,max:r.max,c:x.c,wr:x.w,sk:x.sk,acc:Math.round(x.c/Math.max(1,x.c+x.w)*100),used:EX.used,timed:!EX.free,timeUp:!EX.free&&EX.left<=0,attempt:EX.attempt,...exDetail()});markActive(EX.k);
+ tpTick(EX.ctx,true);renderResult();tpRefresh();const P=$('panel');if(P)P.parentNode.scrollTop=0};
+const renderTmResult=()=>{const r=score(),x=r.R[0],o=mres[EX.k==='tr'?trKey(EX):tmKey(EX.s,EX.i)]||{},rows=[];EX.secs[0][1].forEach((it,qi)=>{const a=EX.ans[qid(0,qi)],st=a===undefined?'skip':a===it.q.a?'ok':'bad';if(EX.filter==='all'||EX.filter===st)rows.push([EX.s,it,a,st])});
+ host().innerHTML=`<section class="band"><div class="in"><h1 style="margin-top:8px">${L('result')}: ${EX.k==='tr'?L('tpRevN').replace('{n}',EX.r):L('tpMock')} · ${esc(tn(EX.s,EX.i))}</h1>
  <div class="res"><div class="tile"><span class="big">${r.tot}</span><span> / ${r.max} ${L('marks')}</span></div>${tile([[x.c,L('correct')],[x.w,L('wrong')],[x.sk,L('skipped')],[Math.round(x.c/Math.max(1,x.c+x.w)*100)+'%',L('accuracy')],[clock(EX.used||0),L('timeUsed')],...(o.best!==undefined?[[o.best+' / '+r.max,L('best')]]:[])])}</div>
- <div class="eact">${VIEW?'':`<button type="button" class="btn" data-tpgo="${EX.free?0:1}">↺ ${L('tpAgain')}</button>`}<button type="button" class="btn ghost" data-close>${L('tpAll')}</button></div>
+ <div class="eact">${VIEW?'':`<button type="button" class="btn" data-tpgo="${EX.free?0:1}">↺ ${L('tpAgain')}</button>`}<button type="button" class="btn ghost" data-close>${EX.ctx?L('tpBackDay'):L('tpAll')}</button></div>
  ${revHead()}<div class="rv">${reviewCards(rows,1)}</div></div></section>`};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tps],[data-tpo],[data-tpstep],[data-tpgo]');if(!t)return;
+/* weekly mixed mock: 4 sections (GK, Reasoning, Maths, English as in Tier 1), up to 25 Q each from the topics started before that day */
+const tpCov=n=>{const P=tpPlan(),dm=P.days.findIndex(x=>x.mock&&x.it[0].n===n),cov={};TPSUB.forEach(s=>cov[s]=new Set());for(let d=0;d<dm;d++)P.days[d].it.forEach(y=>{if(y.t==='v')cov[y.s].add(y.i)});return cov};
+const buildTpw=(n,attempt)=>{const cov=tpCov(n);return['g','r','m','e'].map(s=>{const R=rng((7919*(n+1)+attempt*104729+s.charCodeAt(0)*31)%2147483646+1),A=[];
+ cov[s].forEach(i=>{pyqFor(s,i).forEach(x=>A.push({...x,i}));pracFor(s,i).forEach(x=>A.push({...x,i}))});for(let k=A.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[A[k],A[j]]=[A[j],A[k]]}
+ return[s,A.slice(0,25).map(x=>({s,i:x.i,j:0,q:x.q,qid:x.qid,src:x.src}))]}).filter(([,q])=>q.length)};
+const twOf=()=>+OPEN.split('-')[1];
+const openTw=n=>{OPEN='tw-'+n;trk('task_open',{id:OPEN,kind:'topicweek',n});tpShell('var(--ink)',`<b>📝 <span class="xtt">${L('tpWk')} ${n+1}</span></b>`)};
+const twPanel=()=>{const n=twOf(),tt=document.querySelector('#modal .xtt');if(tt)tt.textContent=L('tpWk')+' '+(n+1);if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
+ if(EX&&EX.k==='tpw'&&EX.n===n){EX.done?renderResult():renderExam();return}
+ const r=mres['tpw-'+n],secs=buildTpw(n,1),q=secs.reduce((a,[,x])=>a+x.length,0);
+ host().innerHTML=`<div class="mintro"><h3>📝 ${L('tpWk')} ${n+1}</h3><p style="margin-top:6px">${L('tpWkInfo').replace('{q}',q)}</p><p class="tpsecs">${secs.map(([s,x])=>`<span><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)} · ${x.length}</span>`).join('')}</p>${r?`<p class="last" style="margin-top:10px">${L('tpLast')}: ${r.score} / ${r.max}${r.best!==undefined?' · '+L('best')+': '+r.best+' / '+r.max:''}</p>`:''}${VIEW?(r?'':vNotTaken(false,'')):q?`<div class="tpgo"><button type="button" class="btn" data-twgo="${n}">⏱ ${L('start')} →</button></div>`:`<div class="empty">${L('notReady')}</div>`}</div>`};
+const startTpw=n=>{if(!READY||VIEW)return;const o=mres['tpw-'+n],attempt=((o&&o.tries)||0)+1,secs=buildTpw(n,attempt);if(!secs.length)return;
+ clearInterval(tick);EX={inPanel:true,k:'tpw',n,attempt,ctx:'w-'+n,secs,cur:[0,0],ans:{},mark:{},left:MCFG.tpw.time*60,started:Date.now(),done:false,confirm:false,filter:'all',clears:0};
+ trk('tpw_start',{n,attempt,qs:secs.reduce((a,[,x])=>a+x.length,0),secs:secs.map(([s,x])=>({s,q:x.length}))});renderExam();startTick();const P=$('panel');if(P)P.parentNode.scrollTop=0};
+const tpwFinish=()=>{EX.done=true;clearInterval(tick);const r=score(),now=Date.now(),k='tpw-'+EX.n,o=mres[k]||{};EX.used=MCFG.tpw.time*60-EX.left;
+ mres[k]={score:r.tot,max:r.max,at:now,best:Math.max(o.best!==undefined?o.best:o.score!==undefined?o.score:r.tot,r.tot),tries:(o.tries||0)+1};store.set('cgl_mres',mres);exSeen();
+ const al=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});
+ trk('tpw_submit',{n:EX.n,score:r.tot,max:r.max,c:al.c,wr:al.w,sk:al.sk,acc:Math.round(al.c/Math.max(1,al.c+al.w)*100),used:EX.used,timeUp:EX.left<=0,attempt:EX.attempt,secs:r.R.map(x=>({s:x.s,c:x.c,w:x.w,sk:x.sk,sc:x.sc,max:x.max})),...exDetail()});markActive('tpw');
+ tpTick(EX.ctx,true);renderResult();tpRefresh();const P=$('panel');if(P)P.parentNode.scrollTop=0};
+const renderTpwResult=()=>{const r=score(),al=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0}),o=mres['tpw-'+EX.n]||{},rows=[];
+ EX.secs.forEach(([s,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)],st=a===undefined?'skip':a===it.q.a?'ok':'bad';if(EX.filter==='all'||EX.filter===st)rows.push([s,it,a,st])}));
+ host().innerHTML=`<section class="band"><div class="in"><h1 style="margin-top:8px">${L('result')}: ${L('tpWk')} ${EX.n+1}</h1>
+ <div class="res"><div class="tile"><span class="big">${r.tot}</span><span> / ${r.max} ${L('marks')}</span></div>${tile([[al.c,L('correct')],[al.w,L('wrong')],[al.sk,L('skipped')],[Math.round(al.c/Math.max(1,al.c+al.w)*100)+'%',L('accuracy')],[clock(EX.used||0),L('timeUsed')],...(o.best!==undefined?[[o.best+' / '+r.max,L('best')]]:[])])}</div>
+ <p class="tpsecs">${r.R.map(x=>`<span><i class="k" style="background:${SUB[x.s][1]}"></i>${sname(x.s)} ${x.sc} / ${x.max}</span>`).join('')}</p>
+ <div class="eact">${VIEW?'':`<button type="button" class="btn" data-twgo="${EX.n}">↺ ${L('tpAgain')}</button>`}<button type="button" class="btn ghost" data-close>${L('tpBackDay')}</button></div>
+ ${revHead()}<div class="rv">${reviewCards(rows,1)}</div></div></section>`};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tps],[data-tpo],[data-tpstep],[data-tpgo],[data-tpv],[data-tpday],[data-tpwk],[data-tpkept],[data-tpck],[data-tpi],[data-tpmark],[data-twgo]');if(!t)return;
+ if(t.dataset.tpv){if(t.dataset.tpv!==TPV){TPV=t.dataset.tpv;store.set('cgl_tpv',TPV);trk('tp_view',{v:TPV});fillPrep()}return}
+ if(t.dataset.tpday!==undefined){tpGo(+t.dataset.tpday,t.dataset.via||(t.closest('.dstrip')?'chip':'next'));return}
+ if(t.dataset.tpwk!==undefined){const w=+t.dataset.tpwk,f=tpFirst();tpGo(Math.floor(f/7)===w?f:w*7,'week');return}
+ if(t.dataset.tpkept!==undefined){const m=store.get('cgl_tpmig',{})||{};m.hide=1;store.set('cgl_tpmig',m);tpRefresh();return}
+  if(t.dataset.tpi){const P=tpPlan();if(!P)return;const[d,j]=t.dataset.tpi.split('-').map(Number),y=P.days[d]&&P.days[d].it[j];if(!y)return;TPCTX=y;if(y.t==='w')openTw(y.n);else openTp(y.s,y.i);return}
  if(t.dataset.tps){if(t.dataset.tps!==TPS){TPS=t.dataset.tps;store.set('cgl_tps',TPS);trk('tp_subject',{s:TPS});fillPrep()}return}
- if(t.dataset.tpo){const[s,i]=t.dataset.tpo.split('-');openTp(s,+i);return}
+ if(t.dataset.tpo){const[s,i]=t.dataset.tpo.split('-');TPCTX=null;openTp(s,+i);return}
+ if(t.dataset.twgo!==undefined){if(OPEN&&/^tw-/.test(OPEN))startTpw(+t.dataset.twgo);return}
  if(!OPEN||!/^tp-/.test(OPEN))return;const[s,i]=tpOf();
- if(t.dataset.tpstep!==undefined){if(EX&&EX.k==='tm'&&EX.done)EX=null;TPSTEP=+t.dataset.tpstep;trk('tp_step',{s,i,step:TPSTEP});tpPanel();const P=$('panel');if(P)P.parentNode.scrollTop=0;return}
+ if(t.dataset.tpstep!==undefined){if(EX&&isTm(EX.k)&&EX.done)EX=null;TPSTEP=+t.dataset.tpstep;trk('tp_step',{s,i,step:TPSTEP});tpPanel();const P=$('panel');if(P)P.parentNode.scrollTop=0;return}
  if(t.dataset.tpgo!==undefined){TPSTEP=2;startTm(s,i,t.dataset.tpgo==='1')}});
 const screens=()=>{hdrUI();const want=onPlan()&&!!$('weekSec');const B=document.body;
- let h=$('mhome'),st=$('mset'),n=$('bnav'),pp=$('mprep');
- if(!want){B.classList.remove('has-bn','mt-home','mt-plan','mt-set','mt-prep');[h,st,n,pp].forEach(e=>e&&e.remove());return}
+ let h=$('mhome'),st=$('mset'),n=$('bnav'),pp=$('mprep'),o=$('mold');
+ if(!want){B.classList.remove('has-bn','mt-old','mt-home','mt-plan','mt-set','mt-prep');[h,st,n,pp,o].forEach(e=>e&&e.remove());return}
  if(!h){h=document.createElement('div');h.id='mhome';h.className='mscr';$('app').after(h)}
+ if(!o){o=document.createElement('div');o.id='mold';o.className='mscr';h.before(o)}
  if(!st){st=document.createElement('div');st.id='mset';st.className='mscr';h.after(st)}
  if(!pp){pp=document.createElement('div');pp.id='mprep';pp.className='mscr';st.before(pp)}
- B.classList.add('has-bn');['home','plan','set','prep'].forEach(k=>B.classList.toggle('mt-'+k,k===mtab));fillPrep();
- const og2=openUpTo();if(!VIEW&&lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);markAct();paneAuto();const sk=SETV+lang+document.body.className+UPD+FULL+(FREQ?FREQ.at:'')+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
+ B.classList.add('has-bn');['old','home','plan','set','prep'].forEach(k=>B.classList.toggle('mt-'+k,k===mtab));fillPrep();
+ const og2=openUpTo();if(!VIEW&&mtab==='old'&&lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);o.innerHTML=homeHTMLOld();fillHomeOld(o);markAct();paneAuto();const sk=SETV+hv()+VREQ+lang+document.body.className+UPD+FULL+(FREQ?FREQ.at:'')+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
  if(!n){n=document.createElement('nav');n.id='bnav';n.className='bn';document.body.appendChild(n);n.addEventListener('click',e=>{const b=e.target.closest('[data-tab2]');if(b)showTab(b.dataset.tab2)})}
- const nh=[['home',L('tHome')],['prep',L('tPrep')],['set',L('tSet')]].map(([k,t])=>`<button type="button" data-tab2="${k}" aria-current="${k===mtab?'page':'false'}"><span class="ic">${TIC[k]}${k==='set'&&UPD?'<i class="udot" aria-label="'+L('updAvail')+'"></i>':''}</span><span>${t}</span></button>`).join('');
- if(n._h!==nh){n._h=nh;n.innerHTML=nh;n.setAttribute('aria-label',L('tHome')+' / '+L('tPrep')+' / '+L('tSet'))}
+ const nb=barTabs().map((k,j)=>[k,j===0?L('tHome'):k==='prep'?L('tTopic'):L('tSet'),j===0?'house':k]),nh=nb.map(([k,t,ic])=>`<button type="button" data-tab2="${k}" aria-current="${k===mtab?'page':'false'}"><span class="ic">${TIC[ic]}${k==='set'&&UPD?'<i class="udot" aria-label="'+L('updAvail')+'"></i>':''}</span><span>${t}</span></button>`).join('');
+ if(n._h!==nh){n._h=nh;n.innerHTML=nh;n.setAttribute('aria-label',nb.map(x=>x[1]).join(' / '))}
  if(!homeShown&&READY){homeShown=true;const cw=curWeek();if(selW!==cw){selW=cw;store.set('cgl_selw',selW);hDayW=null;viewPlan()}}};
-const showTab=k=>{if(k!=='set')SETV='main';if(k!=='prep'&&OPEN&&/^tp-/.test(OPEN))closeModal();if(k===mtab){if(k==='set'&&SETV!=='main'){SETV='main';screens()}scrollTo({top:0,behavior:smooth()});return}trk('screen',{from:mtab,to:k});tabY[mtab]=scrollY;mtab=k;store.set('cgl_mtab',k);screens();
- scrollTo(0,k==='home'?0:(tabY[k]||0));
- const s=k==='home'?$('mhome'):k==='set'?$('mset'):k==='prep'?$('mprep'):$('app');if(s&&!RM.matches){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}progress()};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-hw],[data-hd],#goNow,[data-setlang],[data-settheme],[data-qstep],[data-qall]');if(!t)return;
- if(t.id==='goNow'){hDayW=null;if(mtab!=='home')requestAnimationFrame(()=>showTab('home'));return}
+const showTab=k=>{if(!barTabs().includes(k))k=hv();if(k!=='set'){SETV='main';VREQ=0}if(k!==mtab&&OPEN&&/^t[pw]-/.test(OPEN))closeModal();if(k===mtab){if(k==='set'&&SETV!=='main'){SETV='main';screens()}scrollTo({top:0,behavior:smooth()});return}trk('screen',{from:mtab,to:k});tabY[mtab]=scrollY;mtab=k;store.set('cgl_mtab',k);if(k==='old'&&OLDST&&!OPEN)viewPlan();else screens();
+ scrollTo(0,k==='home'||k==='old'?0:(tabY[k]||0));
+ const s=k==='home'?$('mhome'):k==='old'?$('mold'):k==='set'?$('mset'):k==='prep'?$('mprep'):$('app');if(s&&!RM.matches){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}progress()};if(window.__tp)__tp.show=showTab;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-hw],[data-hd],#goNow,[data-setlang],[data-settheme],[data-sethv],[data-vreq],[data-vreqsend],[data-vreqx],[data-qstep],[data-qall]');if(!t)return;
+ if(t.id==='goNow'){hDayW=null;if(mtab!=='old')requestAnimationFrame(()=>showTab('old'));return}
  if(t.dataset.hw!==undefined){const w=+t.dataset.hw;if(w===selW)return;trk('week_select',{to:w,w,via:'chip',locked:!FULL&&w*7>openUpTo()});hSlide=w>selW?1:-1;selW=w;store.set('cgl_selw',selW);hDayW=null;viewPlan();return}
  if(t.dataset.hd!==undefined){const d=+t.dataset.hd;if(d!==hDay){trk(unlocked(selW,d)?'day_select':'locked_tap',{w:selW,d,via:'chip'});homeDay(d,d>hDay?1:-1)}return}
  if(t.dataset.setlang){if(t.dataset.setlang!==lang){LANGVIA='settings';$(t.dataset.setlang==='hi'?'lHi':'lEn').click();LANGVIA=null}return}
+ if(t.dataset.vreq!==undefined){VREQ=1;trk('view_request_open',{});screens();const ta=$('vreqT');if(ta)ta.focus();return}
+ if(t.dataset.vreqsend!==undefined){vreqSend();return}
+ if(t.dataset.vreqx!==undefined){VREQ=0;screens();return}
+ if(t.dataset.sethv){setHv(t.dataset.sethv,'settings');return}
  if(t.dataset.settheme){const dk=t.dataset.settheme==='dark';if(dk!==document.body.classList.contains('dark'))trk('theme',{to:dk?'dark':'light'});document.body.classList.toggle('dark',dk);store.set('cgl_theme',dk?'dark':'light');hdrUI();$('mset').innerHTML=setHTML();return}
  if(t.dataset.qall!==undefined){qAll=!qAll;trk('practice_see_all',{on:qAll,s:CUR&&CUR.s,i:CUR&&CUR.i,tab:ltab});practiceView(true);return}
  if(t.dataset.qstep){const k=qKey();if(!k)return;trk('practice_step',{dir:+t.dataset.qstep,pos:(qPos[k]||0)+ +t.dataset.qstep,s:CUR.s,i:CUR.i,tab:ltab});qPos[k]=(qPos[k]||0)+ +t.dataset.qstep;practiceView(true);const c=document.querySelector('#panel .qnav');if(c){const mb=c.closest('.mbox');mb.scrollTo({top:c.offsetTop-mb.querySelector('.mhead').offsetHeight-60,behavior:smooth()})}}});
@@ -2086,7 +2358,7 @@ let EVQ=store.get('cgl_evq',[]);if(!Array.isArray(EVQ))EVQ=[];
 /* tracking mode (fb.js TRACK_MODE, admin can flip it in config/app): 'full' = every event batched + progress sync;
    'lean' = Firestore writes only at these key moments (events doc + progress/summary doc), everything else stays local */
 let LEAN=store.get('cgl_lean',null);
-const KEYEV=new Set(['daytest_submit','mock_submit','sect_submit','speed_submit','tm_submit','ca_submit','day_complete','session_start']);
+const KEYEV=new Set(['daytest_submit','mock_submit','sect_submit','speed_submit','tm_submit','tr_submit','tpw_submit','ca_submit','day_complete','session_start']);
 let KQ=store.get('cgl_kq',[]);if(!Array.isArray(KQ))KQ=[];let kT=0;
 const keyMoment=()=>{clearTimeout(kT);kT=setTimeout(()=>{kT=0;flushEv()},2500)};
 /* the mode is remembered on the device, so the next start knows it before Firebase answers */
@@ -2096,7 +2368,7 @@ let SUMD=store.get('cgl_sumd',null)||SUM0();
 let LASTACT=null,QT0=Date.now(),MOPEN=null,TAB=null,VT=null,actSec=0,lastIn=Date.now(),evT=0,BSEQ=0;
 const evSaveNow=()=>{clearTimeout(evT);evT=0;store.set('cgl_evq',EVQ);store.set('cgl_sumd',SUMD)};
 const evSave=()=>{if(!evT)evT=setTimeout(evSaveNow,1500)};
-const ctxWD=()=>{try{if(OPEN&&/^\d/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);return{w,d}}return{w:selW,d:hDay!==null&&mtab==='home'?hDay:undefined}}catch(e){return{}}};
+const ctxWD=()=>{try{if(OPEN&&/^\d/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);return{w,d}}return{w:selW,d:hDay!==null&&mtab==='old'?hDay:undefined}}catch(e){return{}}};
 const skey=k=>String(k).replace(/[^\w-]/g,'_');
 const inc=(p,n)=>{if(n)SUMD.inc[p]=(SUMD.inc[p]||0)+n};
 const vt=e=>`'${e.title||e.topic||e.vid}'`;
@@ -2173,8 +2445,8 @@ const mergeIn=p=>{if(!p)return;Object.keys(p.done||{}).forEach(k=>{done[k]=1});O
  Object.entries(p.prac||{}).forEach(([k,v])=>{if(typeof v==='number'&&(prac[k]===undefined||v>prac[k]))prac[k]=v});
  Object.entries(p.mres||{}).forEach(([k,v])=>{if(v&&(!mres[k]||(v.at||0)>(mres[k].at||0)))mres[k]=v});
  Object.entries(p.dtest||{}).forEach(([k,v])=>{if(v&&typeof v==='object')dtest[k]=mergeDt(dtest[k],v)});mergeExtra(p);
- const pd=progDirty;progDirty=()=>{};['done','stat','prac','mres','dtest'].forEach(k=>store.set('cgl_'+k,{done,stat,prac,mres,dtest}[k]));[['cgl_streak',streak],['cgl_bm',bm],['cgl_mist',mist],['cgl_ca',caSt],['cgl_sect',sect],['cgl_unl',unl]].forEach(([k,v])=>store.set(k,v));progDirty=pd};
-const clearLocal=()=>{done={};stat={};prac={};mres={};dtest={};streak={days:[],best:0};bm={};mist={};caSt={ans:{},done:{},hist:[]};sect={hist:[]};unl={};newsSt={read:{}};ntSt={};OGM=-1;COVM=null;FULL=false;FREQ=null;['cgl_full','cgl_freq','cgl_done','cgl_stat','cgl_prac','cgl_mres','cgl_dtest','cgl_dtseen','cgl_streak','cgl_bm','cgl_mist','cgl_ca','cgl_sect','cgl_unl','cgl_news','cgl_sseen','cgl_cacloud','cgl_newtoday','cgl_evq','cgl_sumd','cgl_evpb','cgl_kq','cgl_sday'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});EVQ=[];KQ=[];SUMD=SUM0();PB=null};
+ const pd=progDirty;progDirty=()=>{};['done','stat','prac','mres','dtest'].forEach(k=>store.set('cgl_'+k,{done,stat,prac,mres,dtest}[k]));[['cgl_streak',streak],['cgl_bm',bm],['cgl_mist',mist],['cgl_ca',caSt],['cgl_sect',sect],['cgl_unl',unl],['cgl_tpt',tpt]].forEach(([k,v])=>store.set(k,v));progDirty=pd;if(!TPNAV)TPSET=false};
+const clearLocal=()=>{tpt={};done={};stat={};prac={};mres={};dtest={};streak={days:[],best:0};bm={};mist={};caSt={ans:{},done:{},hist:[]};sect={hist:[]};unl={};newsSt={read:{}};ntSt={};OGM=-1;COVM=null;TPOLD=null;TPSET=false;TPNAV=false;FULL=false;FREQ=null;['cgl_full','cgl_freq','cgl_done','cgl_stat','cgl_prac','cgl_mres','cgl_dtest','cgl_dtseen','cgl_streak','cgl_bm','cgl_mist','cgl_ca','cgl_sect','cgl_unl','cgl_news','cgl_sseen','cgl_cacloud','cgl_newtoday','cgl_evq','cgl_sumd','cgl_evpb','cgl_kq','cgl_sday','cgl_tpt','cgl_tpday','cgl_tpmig','cgl_vreqq'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});EVQ=[];KQ=[];SUMD=SUM0();PB=null};
 const onUser=async u=>{if(VIEW)return viewAs(u);const B=AUTH.fb;if(!u){const had=AUTH.user;AUTH.ok=false;AUTH.user=null;try{localStorage.removeItem('cgl_user')}catch(e){}chip();if(had)trk('signed_out_elsewhere');gate(true);return}
  const prev=store.get('cgl_uid',null);if(prev&&prev!==u.uid){clearLocal();lastOg=null}
  store.set('cgl_uid',u.uid);AUTH.user=u;store.set('cgl_user',u);gate(false);chip();
@@ -2185,7 +2457,7 @@ const onUser=async u=>{if(VIEW)return viewAs(u);const B=AUTH.fb;if(!u){const had
  const rf=store.get('cgl_refby',null),refBy=!d&&rf&&rf!==String(u.uid).slice(0,8)?rf:null;
  try{if(!d)await B.createUser(u.uid,{...(refBy?{refBy}:{}),name:u.name,email:u.email,photo:u.photo,device:devInfo(),appVer:APP_VER==='__VER__'?'dev':APP_VER,progress:Object.assign({done,stat,prac,mres,dtest},extraProgress())})}catch(e){}
  AUTH.ok=true;if(rf){try{localStorage.removeItem('cgl_refby')}catch(e){}}if(GSIGN){trk('signin',{method:GSIGN,first:!d,refBy:refBy||undefined});GSIGN=null}else trk('auth_restore',{});
- if(!LEAN){cloudSave();flushEv()}else if(KQ.length||PB)flushEv();loadCloudCa();loadAccess()};
+ if(!LEAN){cloudSave();flushEv()}else if(KQ.length||PB)flushEv();loadCloudCa();loadAccess();vreqFlush()};
 let GSIGN=null;
 const doSignOut=async()=>{trk('signout',{});tabMark(null);vidEnd();evSaveNow();
  const wait=p=>Promise.race([p,new Promise(r=>setTimeout(r,4000))]);try{await wait(flushEv());await wait(cloudSave())}catch(e){}
@@ -2327,7 +2599,7 @@ const viewAs=async u=>{const B=AUTH.fb;vBar('');
  if(dv.lang&&dv.lang!==lang){const b2=$(dv.lang==='hi'?'lHi':'lEn');if(b2)b2.click()}
  vBar('');refresh();screens();loadCloudCa(true);vDeco()};
 /* read only: any click that would tick, answer, start, retry, save or sign out is stopped */
-const V_BLOCK='input[type=checkbox],button[data-o],button[data-eo],[data-caa],[data-rva],[data-dtstart],[data-start],[data-dtretry],[data-dtnext],[data-sxs],[data-reset],#retry,[data-caagain],[data-canext],[data-bm],.bmk,[data-fullask],[data-fullchk],[data-signout],[data-upd],[data-ntok],[data-sh],#gOff,#askGo';
+const V_BLOCK='input[type=checkbox],button[data-o],button[data-eo],[data-caa],[data-rva],[data-dtstart],[data-start],[data-dtretry],[data-dtnext],[data-sxs],[data-reset],#retry,[data-caagain],[data-canext],[data-bm],.bmk,[data-fullask],[data-fullchk],[data-signout],[data-upd],[data-ntok],[data-sh],#gOff,#askGo,[data-tpck],[data-tpmark],[data-twgo],[data-tpgo]';
 if(VIEW){document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest(V_BLOCK);if(!t||t.closest('#vbar'))return;e.preventDefault();e.stopImmediatePropagation();toast('Read only: you are viewing this student.','👁 ')},true);
  let vq=0;new MutationObserver(()=>{if(!vq)vq=requestAnimationFrame(()=>{vq=0;vDeco()})}).observe(document.body,{childList:true,subtree:true});
  document.title='👁 '+document.title}

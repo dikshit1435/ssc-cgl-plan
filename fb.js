@@ -91,6 +91,8 @@ async function realApi() {
     /* w = {set:{'a.b':v}, inc:{'sum.x':n}, union:{field:[...]}, stamp:['lastSeen']}; dotted keys = nested field paths */
     updateUser: (uid, w) => FS.updateDoc(userRef(uid), fieldsFor(w)),
     addEvents: (uid, id, sid, ev) => FS.setDoc(FS.doc(db, 'users', uid, 'events', id), {at: FS.serverTimestamp(), sid, ev}),
+    /* "another way to study" requests from Settings: {uid, text, asked (device time), at (server time)} */
+    addViewRequest: (uid, text, asked) => FS.addDoc(FS.collection(db, 'view_requests'), {uid, text, asked, at: FS.serverTimestamp()}),
     async listUsers() { const s = await FS.getDocs(FS.collection(db, 'users')); return s.docs.map(d => ({id: d.id, ...plain(d.data())})); },
     async listEvents(uid, {n = 20, after = null} = {}) {
       const parts = [FS.collection(db, 'users', uid, 'events'), FS.orderBy('at', 'desc')];
@@ -189,6 +191,7 @@ function mockApi() {
       if (E[id]) throw err('permission-denied', 'events are create-only');
       E[id] = {at: Date.now(), sid, ev: JSON.parse(JSON.stringify(ev))}; api.writes = (api.writes || 0) + 1; save(db);
     },
+    async addViewRequest(uid, text, asked) { countWrite('addViewRequest'); await delay(); const db = load(); const id = 'vr' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); (db.view_requests = db.view_requests || {})[id] = {uid, text, asked, at: Date.now()}; save(db); return id; },
     async listUsers() { await delay(); const db = load(); return Object.entries(db.users).map(([id, d]) => ({id, ...d})); },
     async listEvents(uid, {n = 20, after = null} = {}) {
       await delay(); const E = Object.entries(load().events[uid] || {}).map(([id, d]) => ({id, ...d})).sort((a, b) => b.at - a.at);
