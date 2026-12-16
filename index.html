@@ -579,7 +579,7 @@ footer{font-size:12.5px;color:var(--soft)}
 
  .bar .lang{display:none}
  body.has-bn #app,body.has-bn #app~section.band{display:none}
- body:not(.mt-home) #mhome,body:not(.mt-set) #mset{display:none}
+ body:not(.mt-home) #mhome,body:not(.mt-set) #mset,body:not(.mt-prep) #mprep{display:none}
  .mscr{padding:14px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px));min-height:calc(100vh - 120px)}
  .mscr.enter,#app.enter{animation:rise .3s var(--ease) both}
  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -655,7 +655,34 @@ footer{font-size:12.5px;color:var(--soft)}
  .seg button:active{transform:scale(.97)}
  .seg button[aria-pressed=true]{background:var(--card,#fff);color:var(--ink);box-shadow:0 1px 4px rgba(20,22,27,.15)}
  .seg button:focus-visible{outline:2px solid var(--ink)}
- .bn{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bn{grid-template-columns:repeat(3,minmax(0,1fr))}
+ /* Topic wise Prep tab: subject picker, topic list, 3-step topic */
+ #mprep .tpint{margin:2px 0 12px;font-size:14.5px}
+ .tpsub{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .tpsub button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card,#fff);font:700 15.5px/1.2 Inter,'Noto Sans Devanagari',sans-serif;color:var(--ink);cursor:pointer;min-width:0}
+ .tpsub button span{min-width:0;overflow-wrap:anywhere}
+ .tpsub button small{margin-left:auto;font-weight:600;font-size:12.5px;color:var(--soft)}
+ .tpsub button[aria-pressed=true]{border-color:var(--sc);box-shadow:inset 0 0 0 1.5px var(--sc)}
+ .tpsub button:focus-visible,.tprow:focus-visible,.tpstp button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ .tplist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+ .tprow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card,#fff);cursor:pointer;transition:transform .12s}
+ .tprow:active{transform:scale(.99)}
+ .tpn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pale);font:700 14px Inter,sans-serif;color:var(--soft)}
+ .tpok .tpn{background:var(--ok);color:#fff}
+ .tpt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+ .tpt b{font-size:15.5px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+ .tpt small{font-size:12.5px;color:var(--soft);line-height:1.35}
+ .tprow .chev{font-size:24px;line-height:1;color:var(--soft)}
+ .tpstp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:12px 0}
+ .tpstp button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:6px 4px;border-radius:12px;border:1.5px solid var(--line);text-align:center;font:600 13px/1.2 Inter,'Noto Sans Devanagari',sans-serif;color:var(--soft);cursor:pointer}
+ .tpstp .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--pale);font-weight:700;font-size:12.5px}
+ .tpstp button[aria-selected=true]{border-color:var(--sc);color:var(--ink);font-weight:700}
+ .tpstp button[aria-selected=true] .n{background:var(--sc);color:#fff}
+ .tpstp button.ok .n{background:var(--ok);color:#fff}
+ .tpsoon{font-size:13px;color:var(--soft);margin:-4px 0 10px}
+ .tpnext{display:flex;justify-content:flex-end;margin-top:16px}
+ .tpnext .btn,.tpgo .btn{min-height:48px}
+ .tpgo{display:grid;gap:8px;margin-top:14px}
  .bn button[aria-current=page]{color:var(--ink);font-weight:700}
  .bn button[aria-current=page] .ic{background:var(--okbg,#e3f4e8);color:var(--okt,#1d7a37)}
  :root{--ck0:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11.5' fill='%23fff' stroke='%23b4bac5' stroke-width='2'/%3E%3C/svg%3E");--ck1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12.5' fill='%232e9d4a'/%3E%3Cpath d='M7.5 13.6l3.6 3.6 7.4-7.6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -935,8 +962,8 @@ body.scrolled .appbar{box-shadow:0 6px 18px -10px rgba(20,22,27,.3)}
  .lockpane{max-width:420px;text-align:center;display:grid;gap:12px;justify-items:center;font-size:17px;font-weight:600;color:var(--soft);padding:24px}
  .lkic{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:32px;background:var(--pale)}
  #mhome .act{background:color-mix(in srgb,var(--x) 11%,transparent);box-shadow:inset 3px 0 0 var(--x);border-radius:12px}
- body:has(#panel #timer) :is(#mhome,#mset,#bnav){pointer-events:none}
- body:has(#panel #timer) :is(#mhome,#mset,#bnav button){opacity:.45;filter:saturate(.4)}
+ body:has(#panel #timer) :is(#mhome,#mset,#mprep,#bnav){pointer-events:none}
+ body:has(#panel #timer) :is(#mhome,#mset,#mprep,#bnav button){opacity:.45;filter:saturate(.4)}
 }
 .ttag{display:inline-block;margin-left:6px;font-style:normal;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;vertical-align:middle}
 .tg-need{background:#e6f4ea;color:#1e8e3e}.tg-rec{background:#fff4d6;color:#8a6100}.tg-opt{background:#eef0f3;color:#6b7280}
@@ -988,7 +1015,7 @@ body.dark .vb{background:#2b2147;color:#c9b6ff}body.dark .vb.no{background:#2326
 
 <script>
 {
-const APP_VER='20261215225422';
+const APP_VER='20261216161345';
 const L0={
  plan:['Plan','योजना'],mocks:['Mock tests','मॉक टेस्ट'],
  title:['Namaste SSC','नमस्ते SSC'],hDone:['done ✓','पूरा ✓'],hToday:['today','आज'],appName:['Namaste SSC','नमस्ते SSC'],aboutApp:['About Namaste SSC','नमस्ते SSC के बारे में'],
@@ -1187,7 +1214,7 @@ const viewPlan=()=>{trackUnlocks();
 const toast=(m,ic='🔒 ')=>{let T2=$('toast');if(!T2){T2=document.createElement('div');T2.id='toast';T2.setAttribute('role','status');document.body.appendChild(T2)}T2.textContent=ic+m;T2.classList.add('on');clearTimeout(T2._t);T2._t=setTimeout(()=>T2.classList.remove('on'),3500)};
 const openModal=()=>{const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};trk('task_open',{id:OPEN,w,d,i,s:t.s,kind:t.ti!==undefined?'lesson':'mock',topic:t.ti!==undefined?T[t.s][t.ti]:mockName(t.mock||['t1',0]),tab:t.ti!==undefined?ltab:undefined});M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:${SUB[t.s][1]}"><div class="mhead"><span><b>${L('week')} ${w+1} · ${tr(DAYN[d])}</b> · ${t.ti!==undefined?esc(tn(t.s,t.ti)):esc(mockName(t.mock||['t1',0]))}</span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel();if(t.ti!==undefined)tabMark(ltab)};
 const closeModal=()=>{paneT=null;tabMark(null);vidEnd();if(MOPEN){trk('task_close',{id:MOPEN.id,sec:Math.round((Date.now()-MOPEN.t0)/1000),inMock:!!(EX&&EX.inPanel&&!EX.done)});MOPEN=null}OPEN=null;const M=$('modal');M.hidden=true;M.innerHTML='';document.body.style.overflow='';viewPlan()};
-const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|cat|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}if(VIEW&&vResult(k,n))return;const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p>${VIEW?vNotTaken(!!mres[k+'-'+n],''):`<button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button>`}</div>`}};
+const fillPanel=()=>{if(!OPEN||!$('panel'))return;if(/^tp-/.test(OPEN)){tpPanel();return}if(/-t$/.test(OPEN)){dtPanel();return}{const xm=/-(news|cat|ca|sect|speed|rev)$/.exec(OPEN);if(xm){xPanel(xm[1]);return}}const[w,d,i]=OPEN.split('-').map(Number),t=tasks(w,d)[i];if(!t)return;if(t.ti!==undefined){viewTopic(t.s,t.ti);return}if(t.mock){const[k,n]=t.mock;if(EX&&EX.k===k&&EX.n===n){EX.done?renderResult():renderExam();return}if(VIEW&&vResult(k,n))return;const P=k==='pyq'?PYQ[n]:null,info=k==='pyq'?(P?P.questions.length+' Q · 60 '+L('minutes')+' · +2 / −0.5':''):(k==='t1'?'100 Q · 60 '+L('minutes')+' · +2 / −0.5':'150 Q · 135 '+L('minutes')+' · +3 / −1');host().innerHTML=`<div class="mintro"><h3>${esc(mockName(t.mock))}</h3><p class="soft">${info}</p><p style="margin-top:6px">${L('mockHow')}</p>${VIEW?vNotTaken(!!mres[k+'-'+n],''):`<button class="btn" style="margin-top:12px" data-start="${k}-${n}">${L('start')} →</button>`}</div>`}};
 const libHTML=()=>`<section class="band alt" id="library"><div class="in"><h2>${L('lib')}</h2><p class="soft" style="margin-top:6px;max-width:75ch">${L('libIntro')}</p><p style="margin-top:6px;font-weight:600">${L('libWeek')}</p>
  <div class="lib">${['m','r','e','g','c'].map(s=>`<div class="libc" style="--sc:${SUB[s][1]}"><h3><i class="k" style="background:${SUB[s][1]}"></i>${sname(s)}</h3><ol>${T[s].map((_,i)=>`<li><span class="lrow">${topicLink(s,i)}${topicDone(i,s)?' ✓':''}<a class="wkl" href="#week-${i+1}" title="${L('openWeek')}">${L('wk')} ${i+1}</a></span></li>`).join('')}</ol></div>`).join('')}</div>
  <div class="lib" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
@@ -1225,15 +1252,18 @@ const askRun=async(s,i)=>{const q=($('askQ')||{}).value?.trim();if(!q||askUsed()
  catch(e){trk('error',{msg:String(e&&e.message||e).slice(0,200),kind:'ask'});const o=$('askOut');if(o)o.insertAdjacentHTML('afterbegin',`<p class="soft">${L('askErr')}</p>`);B.disabled=false;B.textContent=L('askBtn');return}
  refresh()};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#askGo');if(b)askRun(b.dataset.s,+b.dataset.i)});
+/* one topic's video + notes; the lesson view and Topic wise Prep both use these */
+const vidOf=(s,i)=>{const vd=VID[s+'|'+T[s][i]];if(!vd)return null;return{vd,src:(vd.list?'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(vd.list)+'&':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vd.id)+'?')+'enablejsapi=1&origin='+encodeURIComponent(location.origin),meta:{vid:vd.id||vd.list,title:vd.title||'',topic:T[s][i],s,i}}};
+const vidHTML=V=>`<div class="vid"><iframe src="${V.src}" title="${esc(V.vd.title||'')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="soft" style="font-size:13px;margin-top:6px">${esc(V.vd.title||'')} · ${esc(V.vd.author||'')}</p>`;
+const notesHTML=data=>{const ls=pick(data.lesson);return ls?`<div class="board2">${ls.map((x,k)=>`<article class="step"><span class="sn">${k+1}</span><div><h3>${rich(x.h)}</h3><p class="st">${rich(x.t)}</p>${x.ex?`<div class="sx"><b>${L('eg')}</b> ${rich(x.ex)}</div>`:''}${x.tip?`<div class="tip"><b>💡 ${L('tipL')}</b> ${rich(x.tip)}</div>`:''}${x.hack?`<div class="hack"><b>🏆 ${L('hackL')}</b> ${rich(x.hack)}</div>`:''}${x.trap?`<div class="trap"><b>⚠️ ${L('trapL')}</b> ${rich(x.trap)}</div>`:''}</div></article>`).join('')}</div>`:`<ol class="notes">${(pick(data.notes)||[]).map(n=>`<li>${rich(n)}</li>`).join('')}</ol>`};
 const viewTopic=(s,i)=>{CUR={s,i};if(!tabOn(ltab))ltab=ltab==='pyq'?'practice':'notes';if(ltab==='pyq'&&READY&&!topicPyq(s,i).length)ltab='practice';if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
  const data=lesson(s,i),title=tn(s,i),color=SUB[s][1],key=s+'-'+i,best=prac[key];
  const extras=RES&&RES.topics?(RES.topics[s+'|'+T[s][i]]||[]):[];
- const vd=VID[s+'|'+T[s][i]],src=vd?(vd.list?'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(vd.list)+'&':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vd.id)+'?')+'enablejsapi=1&origin='+encodeURIComponent(location.origin):'';
- const vmeta=vd?{vid:vd.id||vd.list,title:vd.title||'',topic:T[s][i],s,i}:null;
+ const V=vidOf(s,i),vmeta=V?V.meta:null;
  const bodyFor=k=>{let body='';
-  if(k==='video')body=(vd?`<div class="vid"><iframe src="${src}" title="${esc(vd.title||'')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="soft" style="font-size:13px;margin-top:6px">${esc(vd.title||'')} · ${esc(vd.author||'')}</p>`:`<div class="empty">${L('noVideo')}</div>`)+`<div class="topper"><h3>${L('toppers')}</h3><p><b>${L('teacher')}:</b> ${tr(TOP[s][0])}</p><p><b>${L('book')}:</b> ${tr(TOP[s][1])}</p></div>`;
+  if(k==='video')body=(V?vidHTML(V):`<div class="empty">${L('noVideo')}</div>`)+`<div class="topper"><h3>${L('toppers')}</h3><p><b>${L('teacher')}:</b> ${tr(TOP[s][0])}</p><p><b>${L('book')}:</b> ${tr(TOP[s][1])}</p></div>`;
  else if(!data&&k!=='pyq')body=`<div class="empty">${L('notReady')}</div>`;
- else if(k==='notes'){const ls=pick(data.lesson);body=ls?`<div class="board2">${ls.map((x,k)=>`<article class="step"><span class="sn">${k+1}</span><div><h3>${rich(x.h)}</h3><p class="st">${rich(x.t)}</p>${x.ex?`<div class="sx"><b>${L('eg')}</b> ${rich(x.ex)}</div>`:''}${x.tip?`<div class="tip"><b>💡 ${L('tipL')}</b> ${rich(x.tip)}</div>`:''}${x.hack?`<div class="hack"><b>🏆 ${L('hackL')}</b> ${rich(x.hack)}</div>`:''}${x.trap?`<div class="trap"><b>⚠️ ${L('trapL')}</b> ${rich(x.trap)}</div>`:''}</div></article>`).join('')}</div>`:`<ol class="notes">${(pick(data.notes)||[]).map(n=>`<li>${rich(n)}</li>`).join('')}</ol>`}
+ else if(k==='notes')body=notesHTML(data);
  else if(k==='example'){const ex=pick(data.example);body=ex?`<div class="ex"><p class="q">${rich(ex.q)}</p><ol>${ex.steps.map(x=>`<li>${rich(x)}</li>`).join('')}</ol></div>`:''}
  else if(k==='practice'||k==='pyq'){const Q=qset(s,i,k),pk=k==='pyq'?key+'-pyq':key,st=pstate[pk]||(pstate[pk]={}),best=prac[pk];const got=Object.keys(st).filter(j=>st[j]===Q[j].a).length,ans=Object.keys(st).length;
   body=`<div class="score"><span class="pill">${L('scoreL')}: ${got} / ${Q.length}</span>${best!==undefined?`<span class="pill">${L('best')}: ${best} / ${Q.length}</span>`:''}${ans?`<button class="btn ghost sm" id="retry">${L('retry')}</button>`:''}</div>`+
@@ -1277,8 +1307,8 @@ const viewMocks=()=>{const card=(k,n)=>{const r=mres[k+'-'+n];return `<div class
  <h2 style="margin-top:30px">${L('pyq')}</h2><p class="soft" style="margin-top:6px">${L('pyqIntro')}</p>${PYQ.length?`<div class="mgrid">${PYQ.map((p,i)=>{const r=mres['pyq-'+i];return `<div class="mcard"><h3>${esc(p.paper)}</h3><p class="meta">${p.questions.length} Q · 60 ${L('minutes')}</p>${r?`<p class="last">${L('lastScore')}: ${r.score} / ${r.max}</p>`:''}<a class="btn${r?' ghost':''}" href="#pyq-${i}">${r?L('again'):L('start')}</a></div>`}).join('')}</div>`:`<div class="empty">${L('pyqSoon')}</div>`}</div></section>`};
 const startMock=(k,n)=>{if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}const secs=k==='pyq'?pyqSecs(n):buildMock(k,n);if(!secs.some(([,q])=>q.length)){host().innerHTML=`<section class="band"><div class="in"><div class="empty">${L('notReady')}</div></div></section>`;return}
  EX={inPanel:!!$('panel'),k,n,secs,cur:[0,0],ans:{},mark:{},left:MCFG[k].time*60,started:Date.now(),done:false,confirm:false,filter:'all',clears:0};trk('mock_start',{k,n,name:mockName([k,n]),qs:secs.reduce((a,[,q])=>a+q.length,0),mins:MCFG[k].time});renderExam();startTick()};
-const lowT=()=>EX.left<(EX.k==='speed'?60:EX.k==='dt'||EX.k==='sect'?120:300);
-const startTick=()=>{clearInterval(tick);tick=setInterval(()=>{if(!EX||EX.done)return;EX.left--;const qk=qid(EX.cur[0],EX.cur[1]);EX.qt=EX.qt||{};EX.qt[qk]=(EX.qt[qk]||0)+1;const t=$('timer');if(t){t.textContent=clock(EX.left);t.classList.toggle('low',lowT())}if(EX.left<=0)finish()},1000)};
+const lowT=()=>EX.left<(EX.k==='speed'?60:EX.k==='dt'||EX.k==='sect'||EX.k==='tm'?120:300);
+const startTick=()=>{clearInterval(tick);tick=setInterval(()=>{if(!EX||EX.done)return;if(!EX.free)EX.left--;const qk=qid(EX.cur[0],EX.cur[1]);EX.qt=EX.qt||{};EX.qt[qk]=(EX.qt[qk]||0)+1;const t=$('timer');if(t){t.textContent=clock(EX.left);t.classList.toggle('low',lowT())}if(EX.left<=0)finish()},1000)};
 const clock=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
 const qid=(si,qi)=>si+'-'+qi;
 /* result screens (mock, day test, sectional/speed): add a Share button or leaderboard row here; EX.k tells which test */
@@ -1286,16 +1316,16 @@ const resultExtras=r=>shareBtn(r);
 const exDetail=()=>{const qs=[],wt={};EX.secs.forEach(([s,Q],si)=>Q.forEach((it,qi)=>{const k=qid(si,qi),a=EX.ans[k],c=a===it.q.a?1:0,ts=it.s||s;qs.push([exRef(it),a===undefined?-1:a,c,(EX.qt||{})[k]||0]);if(a!==undefined&&!c&&it.i!==undefined&&T[ts]&&T[ts][it.i]){const tk=ts+'-'+it.i;wt[tk]=(wt[tk]||0)+1}}));
  return{qs,wrongTopics:Object.entries(wt).map(([k,n])=>{const[ts,i]=k.split('-');return{s:ts,i:+i,topic:T[ts][i],n}}),total:EX.used}};
 const renderExam=()=>{if(EX.done)return renderResult();const[si,qi]=EX.cur,[s,Q]=EX.secs[si],item=Q[qi],v=pick(item.q),a=EX.ans[qid(si,qi)];let gq=0;for(let i=0;i<si;i++)gq+=EX.secs[i][1].length;
- host().innerHTML=`<div class="ebar"><div class="in"><div class="secs">${EX.secs.map(([x,q],i)=>`<button data-sec="${i}" aria-pressed="${i===si}"><i class="k" style="background:${SUB[x][1]}"></i>${sname(x)} (${q.length})</button>`).join('')}</div><span class="timer${lowT()?' low':''}" id="timer">${clock(EX.left)}</span></div></div>
- <section class="band"><div class="in exam"><div><div class="qcard" style="max-width:none;margin-top:0"><p class="qn">${sname(s)} · Q${gq+qi+1}${EX.k==='dt'||EX.k==='sect'||EX.k==='speed'?qtag(item):''}</p><p class="qt">${rich(v.q)}</p>${qFig(item.q,v)}<div class="opts${hasOFig(item.q)?' fopts':''}">${v.o.map((o,k)=>`<button class="opt${a===k?' sel':''}" data-eo="${k}"><b>${'ABCD'[k]}</b>${oBody(item.q,o,k)}</button>`).join('')}</div></div>
+ host().innerHTML=`<div class="ebar"><div class="in"><div class="secs">${EX.secs.map(([x,q],i)=>`<button data-sec="${i}" aria-pressed="${i===si}"><i class="k" style="background:${SUB[x][1]}"></i>${sname(x)} (${q.length})</button>`).join('')}</div>${EX.free?'':`<span class="timer${lowT()?' low':''}" id="timer">${clock(EX.left)}</span>`}</div></div>
+ <section class="band"><div class="in exam"><div><div class="qcard" style="max-width:none;margin-top:0"><p class="qn">${sname(s)} · Q${gq+qi+1}${EX.k==='dt'||EX.k==='sect'||EX.k==='speed'||EX.k==='tm'?qtag(item):''}</p><p class="qt">${rich(v.q)}</p>${qFig(item.q,v)}<div class="opts${hasOFig(item.q)?' fopts':''}">${v.o.map((o,k)=>`<button class="opt${a===k?' sel':''}" data-eo="${k}"><b>${'ABCD'[k]}</b>${oBody(item.q,o,k)}</button>`).join('')}</div></div>
  <div class="eact"><button class="btn ghost" id="eprev">${L('prev')}</button><button class="btn ghost" id="emark">${L('mark')}</button><button class="btn ghost" id="eclear">${L('clear')}</button><button class="btn" id="enext">${L('next')}</button></div></div>
  <aside class="pal"><h3>${sname(s)}</h3><div class="pgrid">${Q.map((_,j)=>{const id=qid(si,j);return `<button data-pq="${j}" class="${EX.ans[id]!==undefined?'ans':''}${EX.mark[id]?' mark':''}${j===qi?' cur':''}">${j+1}</button>`}).join('')}</div>
  <div class="pkey"><span><i style="background:var(--ok);border-color:var(--ok)"></i>${L('answered')}</span><span><i style="background:#8a5cf6;border-color:#8a5cf6"></i>${L('marked')}</span><span><i></i>${L('notAns')}</span></div>
  <p class="soft" style="font-size:13px;margin-top:10px">${Object.keys(EX.ans).length} / ${EX.secs.reduce((a,[,q])=>a+q.length,0)} ${L('answered')}</p>
  <button class="btn" style="width:100%;margin-top:12px" id="esub">${L('submit')}</button>${EX.confirm?`<div class="confirm">${L('sureSubmit')}<div class="eact"><button class="btn" id="eyes">${L('yesSubmit')}</button><button class="btn ghost" id="eno">${L('cancel')}</button></div></div>`:''}</aside></div></section>`};
 const score=()=>{const C=MCFG[EX.k];let tot=0,max=0,R=[];EX.secs.forEach(([s,Q],si)=>{let c=0,w=0,sk=0;Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)];if(a===undefined)sk++;else if(a===it.q.a)c++;else w++});const isQ=EX.k==='t2'&&s==='c';const sc=c*C.plus-w*C.minus;if(!isQ){tot+=sc;max+=Q.length*C.plus}R.push({s,c,w,sk,sc,max:Q.length*C.plus,qual:isQ})});return{tot:Math.round(tot*100)/100,max,R}};
-const finish=()=>{if(!EX||EX.done)return;if(EX.k==='dt')return dtFinish();if(EX.k==='sect'||EX.k==='speed')return sectFinish();EX.done=true;clearInterval(tick);const og0=openUpTo(),r=score();EX.secs.forEach(([,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)];if(a!==undefined)qAnswered({r:exRef(it),s:it.s,i:it.i,src:EX.k==='pyq'&&PYQ[EX.n]?PYQ[EX.n].paper:undefined,q:it.q},a===it.q.a,'mock')}));markActive('mock');mres[EX.k+'-'+EX.n]={score:r.tot,max:r.max,at:Date.now()};store.set('cgl_mres',mres);{const md=mockDay(EX.k,EX.n);if(md&&!needTest(md[0],md[1])){const dk=md.join('-'),o=dtest[dk]||{};dtest[dk]={best:Math.max(o.best||0,r.tot),max:r.max,tries:(o.tries||0)+1,passed:true,mock:1,at:Date.now()};store.set('cgl_dtest',dtest);afterUnlock(og0,md[0],md[1],false)}}EX.used=Math.min(MCFG[EX.k].time*60,MCFG[EX.k].time*60-EX.left);{const al=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});trk('mock_submit',{k:EX.k,n:EX.n,name:mockName([EX.k,EX.n]),score:r.tot,max:r.max,c:al.c,wr:al.w,sk:al.sk,acc:Math.round(al.c/Math.max(1,al.c+al.w)*100),used:EX.used,timeUp:EX.left<=0,marked:Object.values(EX.mark).filter(Boolean).length,clears:EX.clears||0,secs:r.R.map(x=>({s:x.s,c:x.c,w:x.w,sk:x.sk,sc:x.sc,max:x.max,q:x.qual?1:0})),...exDetail()})}renderResult();const P=$('panel');if(P)P.parentNode.scrollTop=0;else scrollTo(0,0)};
-const renderResult=()=>{if(EX.k==='dt')return renderDtResult();if(EX.k==='sect'||EX.k==='speed')return renderSectResult();const r=score(),all=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});
+const finish=()=>{if(!EX||EX.done)return;if(EX.k==='dt')return dtFinish();if(EX.k==='sect'||EX.k==='speed')return sectFinish();if(EX.k==='tm')return tmFinish();EX.done=true;clearInterval(tick);const og0=openUpTo(),r=score();EX.secs.forEach(([,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)];if(a!==undefined)qAnswered({r:exRef(it),s:it.s,i:it.i,src:EX.k==='pyq'&&PYQ[EX.n]?PYQ[EX.n].paper:undefined,q:it.q},a===it.q.a,'mock')}));markActive('mock');mres[EX.k+'-'+EX.n]={score:r.tot,max:r.max,at:Date.now()};store.set('cgl_mres',mres);{const md=mockDay(EX.k,EX.n);if(md&&!needTest(md[0],md[1])){const dk=md.join('-'),o=dtest[dk]||{};dtest[dk]={best:Math.max(o.best||0,r.tot),max:r.max,tries:(o.tries||0)+1,passed:true,mock:1,at:Date.now()};store.set('cgl_dtest',dtest);afterUnlock(og0,md[0],md[1],false)}}EX.used=Math.min(MCFG[EX.k].time*60,MCFG[EX.k].time*60-EX.left);{const al=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});trk('mock_submit',{k:EX.k,n:EX.n,name:mockName([EX.k,EX.n]),score:r.tot,max:r.max,c:al.c,wr:al.w,sk:al.sk,acc:Math.round(al.c/Math.max(1,al.c+al.w)*100),used:EX.used,timeUp:EX.left<=0,marked:Object.values(EX.mark).filter(Boolean).length,clears:EX.clears||0,secs:r.R.map(x=>({s:x.s,c:x.c,w:x.w,sk:x.sk,sc:x.sc,max:x.max,q:x.qual?1:0})),...exDetail()})}renderResult();const P=$('panel');if(P)P.parentNode.scrollTop=0;else scrollTo(0,0)};
+const renderResult=()=>{if(EX.k==='dt')return renderDtResult();if(EX.k==='tm')return renderTmResult();if(EX.k==='sect'||EX.k==='speed')return renderSectResult();const r=score(),all=r.R.reduce((a,x)=>({c:a.c+x.c,w:a.w+x.w,sk:a.sk+x.sk}),{c:0,w:0,sk:0});
  const rows=[];EX.secs.forEach(([s,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)],st=a===undefined?'skip':a===it.q.a?'ok':'bad';if(EX.filter==='all'||(EX.filter==='bad'&&st==='bad')||(EX.filter==='skip'&&st==='skip'))rows.push([s,si,qi,it,a])}));
  host().innerHTML=`<section class="band"><div class="in"><p class="crumb">${$('panel')?'':`<a class="tl" href="#plan">${L('backPlan')}</a> &nbsp; `}<button class="btn sm" data-reset="${EX.k==='pyq'?'pyq-'+EX.n:EX.k+'-'+EX.n}" data-go="1">↺ ${L('resetTake')}</button></p><h1 style="margin-top:8px">${L('result')}: ${esc(mockName([EX.k,EX.n]))}</h1>
  <div class="res"><div class="tile"><span class="big">${r.tot}</span><span> / ${r.max} ${L('marks')}</span></div>${tile([[all.c,L('correct')],[all.w,L('wrong')],[all.sk,L('skipped')],[Math.round(all.c/Math.max(1,all.c+all.w)*100)+'%',L('accuracy')],[clock(EX.used||0),L('timeUsed')]])}</div>${resultExtras(r)}${EX.k==='t1'||EX.k==='pyq'?sscCard(r.tot,r.max):''}
@@ -1604,7 +1634,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-rva],[data
 /* ---- ⏱ sectional (one subject, 25 Q, 15 min) and ⚡ speed (10 Q, 5 min) tests on the mock engine ---- */
 Object.assign(MCFG,{sect:{n:0,time:15,plus:2,minus:.5},speed:{n:0,time:5,plus:2,minus:.5}});
 const SXN={sect:25,speed:10},SXS={sect:['m','r','e','g'],speed:['m','r']};
-const buildSect=(k,s,attempt)=>{const top=[...(k==='speed'?SPEED_TOPICS.filter(i=>cov()[s].has(i)).concat([...cov()[s]]):cov()[s])],R=rng(((k==='sect'?31:57)*1009+s.charCodeAt(0)*7919+attempt*104729)%2147483646+1),seen=store.get('cgl_sseen',{});
+const buildSect=(k,s,attempt,only)=>{const top=only||[...(k==='speed'?SPEED_TOPICS.filter(i=>cov()[s].has(i)).concat([...cov()[s]]):cov()[s])],R=rng(((k==='sect'?31:57)*1009+s.charCodeAt(0)*7919+attempt*104729)%2147483646+1),seen=store.get('cgl_sseen',{});
  const order=A=>{A=A.slice();for(let i=A.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[A[i],A[j]]=[A[j],A[i]]}return A.sort((x,y)=>(seen[x.qid]||0)-(seen[y.qid]||0))};
  const real=[],prac=[];for(const i of new Set(top)){pyqFor(s,i).forEach(x=>real.push({...x,i}));pracFor(s,i).forEach(x=>prac.push({...x,i}))}
  return order(real).concat(order(prac)).slice(0,SXN[k]).map(x=>({s,i:x.i,j:0,q:x.q,qid:x.qid,src:x.src}))};
@@ -1616,18 +1646,20 @@ const startSect=(k,s)=>{if(!READY||!OPEN)return;const[w,d]=OPEN.split('-').map(N
  clearInterval(tick);EX={inPanel:true,k,n:0,s,w,d,attempt,secs:[[s,items]],cur:[0,0],ans:{},mark:{},left:MCFG[k].time*60,started:Date.now(),done:false,confirm:false,filter:'all',clears:0};
  trk(k+'_start',{s,attempt,qs:items.length,real:items.filter(x=>x.src).length,topics:cov()[s].size});renderExam();startTick();const P=$('panel');if(P)P.parentNode.scrollTop=0};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-sxs]');if(!t)return;const[k,s]=t.dataset.sxs.split('-');startSect(k,s)});
+const exSeen=()=>{const seen=store.get('cgl_sseen',{});EX.secs[0][1].forEach((it,qi)=>{seen[it.qid]=(seen[it.qid]||0)+1;const a=EX.ans[qid(0,qi)];if(a!==undefined)qAnswered({r:it.qid,s:it.s,i:it.i,src:it.src,q:it.q},a===it.q.a,EX.k)});store.set('cgl_sseen',seen)};
 const sectFinish=()=>{EX.done=true;clearInterval(tick);const r=score(),x=r.R[0],now=Date.now();EX.used=Math.min(MCFG[EX.k].time*60,MCFG[EX.k].time*60-EX.left);
  sect.hist=sect.hist.concat({k:EX.k,s:EX.s,g:EX.w*7+EX.d,score:r.tot,max:r.max,c:x.c,w:x.w,sk:x.sk,used:EX.used,at:now}).slice(-80);store.set('cgl_sect',sect);
- const seen=store.get('cgl_sseen',{});EX.secs[0][1].forEach((it,qi)=>{seen[it.qid]=(seen[it.qid]||0)+1;const a=EX.ans[qid(0,qi)];if(a!==undefined)qAnswered({r:it.qid,s:it.s,i:it.i,src:it.src,q:it.q},a===it.q.a,EX.k)});store.set('cgl_sseen',seen);
+ exSeen();
  trk(EX.k+'_submit',{s:EX.s,score:r.tot,max:r.max,c:x.c,wr:x.w,sk:x.sk,acc:Math.round(x.c/Math.max(1,x.c+x.w)*100),used:EX.used,timeUp:EX.left<=0,attempt:EX.attempt,...exDetail()});markActive(EX.k);
  renderResult();const P=$('panel');if(P)P.parentNode.scrollTop=0};
 const reviewCards=(rows,tag)=>rows.map(([s,it,a,st])=>{const v=pick(it.q);return `<div class="qcard"><p class="qn"><i class="k" style="background:${SUB[s][1]};margin-right:6px"></i>${sname(s)} · ${esc(tn(s,it.i))}${tag?qtag(it):''} ${star({r:exRef(it),s,i:it.i,src:it.src,q:it.q})}</p><p class="qt">${rich(v.q)}</p>${qFig(it.q,v)}<div class="opts${hasOFig(it.q)?' fopts':''}">${v.o.map((o,k)=>`<div class="opt${k===it.q.a?' right':k===a?' wrong':''}"><b>${'ABCD'[k]}</b>${oBody(it.q,o,k)}</div>`).join('')}</div><div class="xp"><b>${st==='ok'?'✓ '+L('correct'):st==='bad'?'✗ '+L('wrong'):L('skipped')} · ${L('rightAns')}: ${'ABCD'[it.q.a]}${a!==undefined&&st==='bad'?' · '+L('yourAns')+': '+'ABCD'[a]:''}</b><br>${rich(v.x)}</div></div>`}).join('');
+const revHead=()=>`<h2 style="margin-top:28px">${L('review')}</h2><div class="filter">${[['all',L('all')],['bad',L('onlyWrong')],['skip',L('onlySkipped')]].map(([k,t])=>`<button class="btn sm${EX.filter===k?'':' ghost'}" data-f="${k}">${t}</button>`).join('')}</div>`;
 const renderSectResult=()=>{const r=score(),x=r.R[0],rows=[];EX.secs.forEach(([s,Q],si)=>Q.forEach((it,qi)=>{const a=EX.ans[qid(si,qi)],st=a===undefined?'skip':a===it.q.a?'ok':'bad';if(EX.filter==='all'||EX.filter===st||(EX.filter==='bad'&&st==='bad'))rows.push([s,it,a,st])}));
  const H=sect.hist.filter(h=>h.k===EX.k&&h.s===EX.s),best=Math.max(...H.map(h=>h.score));
  host().innerHTML=`<section class="band"><div class="in"><h1 style="margin-top:8px">${L('result')}: ${EX.k==='sect'?L('sectT'):L('speedT')} · ${sname(EX.s)}</h1>
  <div class="eact"><button class="btn ghost" data-sxs="${EX.k}-${EX.s}">↺ ${L('caAgain')}</button></div>
  <div class="res"><div class="tile"><span class="big">${r.tot}</span><span> / ${r.max} ${L('marks')}</span></div>${tile([[x.c,L('correct')],[x.w,L('wrong')],[x.sk,L('skipped')],[Math.round(x.c/Math.max(1,x.c+x.w)*100)+'%',L('accuracy')],[clock(EX.used||0),L('timeUsed')],[best+' / '+r.max,L('best')]])}</div>${resultExtras(r)}
- <h2 style="margin-top:28px">${L('review')}</h2><div class="filter">${[['all',L('all')],['bad',L('onlyWrong')],['skip',L('onlySkipped')]].map(([k,t])=>`<button class="btn sm${EX.filter===k?'':' ghost'}" data-f="${k}">${t}</button>`).join('')}</div>
+ ${revHead()}
  <div class="rv">${reviewCards(rows,1)}</div></div></section>`};
 /* ---- 📊 you vs the real SSC exam (Tier 1, out of 200) ---- */
 let SSCY=null;
@@ -1830,7 +1862,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-m]'
  const[si,qi]=EX.cur;
  if(t.dataset.sec!==undefined){if(+t.dataset.sec!==si)trk('mock_section',{k:EX.k,n:EX.n,from:EX.secs[si][0],to:EX.secs[+t.dataset.sec][0]});EX.cur=[+t.dataset.sec,0];EX.confirm=false;renderExam();return}
  if(t.dataset.pq!==undefined){EX.cur=[si,+t.dataset.pq];renderExam();return}
- if(t.dataset.eo!==undefined){const it=EX.secs[si][1][qi];if(EX.k==='sect'||EX.k==='speed')trk(EX.k+'_answer',{s:it.s,topic:T[it.s][it.i],qid:it.qid,src:it.src?'real':'practice',chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});else if(EX.k==='dt')trk('daytest_answer',{w:EX.w,d:EX.d,attempt:EX.attempt,qid:it.qid,src:it.src?'real':'practice',paper:it.src||undefined,s:it.s,topic:T[it.s][it.i],chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});else trk('mock_answer',{k:EX.k,n:EX.n,sec:EX.secs[si][0],q:qi,chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});EX.ans[qid(si,qi)]=+t.dataset.eo;renderExam();return}
+ if(t.dataset.eo!==undefined){const it=EX.secs[si][1][qi];if(EX.k==='sect'||EX.k==='speed'||EX.k==='tm')trk(EX.k+'_answer',{s:it.s,topic:T[it.s][it.i],qid:it.qid,src:it.src?'real':'practice',chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});else if(EX.k==='dt')trk('daytest_answer',{w:EX.w,d:EX.d,attempt:EX.attempt,qid:it.qid,src:it.src?'real':'practice',paper:it.src||undefined,s:it.s,topic:T[it.s][it.i],chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});else trk('mock_answer',{k:EX.k,n:EX.n,sec:EX.secs[si][0],q:qi,chosen:+t.dataset.eo,correct:+t.dataset.eo===it.q.a,change:EX.ans[qid(si,qi)]!==undefined});EX.ans[qid(si,qi)]=+t.dataset.eo;renderExam();return}
  const nextQ=()=>{const Q=EX.secs[si][1];if(qi<Q.length-1)EX.cur=[si,qi+1];else if(si<EX.secs.length-1)EX.cur=[si+1,0]};
  if(t.id==='enext'){nextQ();renderExam();return}
  if(t.id==='eprev'){if(qi>0)EX.cur=[si,qi-1];else if(si>0)EX.cur=[si-1,EX.secs[si-1][1].length-1];renderExam();return}
@@ -1918,7 +1950,7 @@ Object.assign(L0,{updAvail:['New update available','नया अपडेट �
 if(SIMPLE)L0.aboutTxt=['Your scores and progress are saved on this device and in your Google account, so you can continue on any device.','आपके स्कोर और प्रगति इस डिवाइस और आपके Google खाते में सेव रहते हैं, इसलिए आप किसी भी डिवाइस पर आगे पढ़ सकते हैं।'];
 const TIC={home:svg('<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>'),plan:svg('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3M8 17h6"/>'),set:svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
 const icLock=svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',18),icTick=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>',18),icPlay=svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',16);
-let mtab0=0;let mtab=store.get('cgl_mtab','home');if(!['home','set'].includes(mtab))mtab='home';
+let mtab0=0;let mtab=store.get('cgl_mtab','home');if(!['home','set','prep'].includes(mtab))mtab='home';
 const tabY={};let homeShown=false;
 const theme=store.get('cgl_theme','light');document.body.classList.toggle('dark',theme==='dark');
 const curWeek=()=>Math.min(25,Math.floor(openUpTo()/7));
@@ -1946,24 +1978,74 @@ const markAct=()=>{document.querySelectorAll('#mhome .act').forEach(x=>x.classLi
 /* wide pane: always shows the selected day's next thing (first unticked task -> day test -> last task); a locked day shows only its lock */
 let paneT=null,paneL=null;
 const paneTarget=()=>{const w=selW,d=hDay===null?defDay():hDay;if(!unlocked(w,d))return w+'-'+d+'-lock';const A=tasks(w,d),can=t=>t.ti!==undefined||!!t.mock,i=A.findIndex((t,j)=>can(t)&&!done[w+'-'+d+'-'+j]);if(i>=0)return w+'-'+d+'-'+i;if(needTest(w,d)&&ticksDone(w,d))return w+'-'+d+'-t';const m=A.findIndex(t=>t.mock);if(m>=0)return w+'-'+d+'-'+m;const k=A.findIndex(can);return k>=0?w+'-'+d+'-'+k:w+'-'+d+'-rev'};
-const paneAuto=()=>{if(!WIDE.matches||!onPlan()||!$('mhome')||(EX&&EX.inPanel&&!EX.done)||$('shs'))return;if(paneL!==lang){const re=paneL!==null&&OPEN&&!$('modal').hidden;paneL=lang;if(re){if(/-t$/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);openDt(w,d)}else if(/^\d+-\d+-\d+$/.test(OPEN))openModal();else{const[w,d,k]=OPEN.split('-');openX(+w,+d,k)}return}}const t=paneTarget();if(t===paneT&&!$('modal').hidden)return;paneT=t;const[w,d,x]=t.split('-');
+const paneAuto=()=>{if(!WIDE.matches||!onPlan()||mtab==='prep'||(OPEN&&/^tp-/.test(OPEN))||!$('mhome')||(EX&&EX.inPanel&&!EX.done)||$('shs'))return;if(paneL!==lang){const re=paneL!==null&&OPEN&&!$('modal').hidden;paneL=lang;if(re){if(/-t$/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);openDt(w,d)}else if(/^\d+-\d+-\d+$/.test(OPEN))openModal();else{const[w,d,k]=OPEN.split('-');openX(+w,+d,k)}return}}const t=paneTarget();if(t===paneT&&!$('modal').hidden)return;paneT=t;const[w,d,x]=t.split('-');
  if(x==='lock'){if(OPEN)closeModal();const M=$('modal');OPEN=null;M.hidden=false;M.innerHTML=`<div class="mbox plock" role="region"><div id="panel"><div class="lockpane"><span class="lkic" aria-hidden="true">🔒</span><p>${esc(lockTxt(+w,+d))}</p></div></div></div>`;return}
  if(OPEN===t)return;if(x==='t'){openDt(+w,+d);return}if(x==='rev'){openX(+w,+d,'rev');return}const tk=tasks(+w,+d)[+x];if(!tk||(tk.ti===undefined&&!tk.mock))return;OPEN=t;if(tk.ti!==undefined)ltab=+d<6?TABMAP[tk.s][+d]:FIRST_TAB;openModal()};
 WIDE.addEventListener('change',()=>{paneT=null;if(!WIDE.matches){if(OPEN&&!(EX&&EX.inPanel&&!EX.done))closeModal();else if(!OPEN){const M=$('modal');M.hidden=true;M.innerHTML=''}}else{if(OPEN&&$('panel'))fillPanel()}sched()});
+/* ---------- 📚 Topic wise Prep tab (his ask 16 Dec): any topic, free choice, 3 steps ▶ video → 📖 notes → 📝 topic mock.
+   A topic's mock result lives in mres['tm-<s>-<i>'] (synced like every mock); it gives the topic its ✓. ---------- */
+Object.assign(L0,{tPrep:['Topic wise Prep','टॉपिक वाइज़ तैयारी'],tpIntro:['Pick any topic. Watch the class, read the notes, then take the topic mock.','कोई भी टॉपिक चुनें। क्लास देखें, नोट्स पढ़ें, फिर टॉपिक मॉक दें।'],
+ tpVid:['Watch video','वीडियो देखें'],tpNotes:['Read notes','नोट्स पढ़ें'],tpMock:['Topic mock','टॉपिक मॉक'],tpSoon:['Video coming soon','वीडियो जल्द आ रहा है'],
+ tpNextN:['Next: Read notes','आगे: नोट्स पढ़ें'],tpNextM:['Next: Topic mock','आगे: टॉपिक मॉक'],
+ tpInfo:['{n} questions from this topic · +1 for each right answer, no negative marking. You see the right answers at the end.','इस टॉपिक से {n} प्रश्न · हर सही उत्तर पर +1, कोई नेगेटिव मार्किंग नहीं। अंत में सही उत्तर दिखेंगे।'],
+ tpTimed:['Start with timer ({m} min)','टाइमर के साथ शुरू करें ({m} मिनट)'],tpFree:['Start without timer','बिना टाइमर शुरू करें'],tpLast:['Last score','पिछला स्कोर'],
+ tpAgain:['Take the mock again','मॉक फिर से दें'],tpAll:['All topics','सभी टॉपिक'],tpOk:['Mock done','मॉक पूरा']});
+Object.assign(MCFG,{tm:{n:0,time:15,plus:1,minus:0}});SXN.tm=15;
+TIC.prep=svg('<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3M8.5 7.5h7M8.5 11h4.5"/>');
+const TPSUB=['m','r','e','g'],tmKey=(s,i)=>'tm-'+s+'-'+i;
+let TPS=store.get('cgl_tps','m'),TPSTEP=0;if(!TPSUB.includes(TPS))TPS='m';
+const prepHTML=()=>{const s=TPS,dn=x=>T[x].filter((_,i)=>mres[tmKey(x,i)]).length;
+ return `<div class="sh"><h1>${L('tPrep')}</h1></div><p class="soft tpint">${L('tpIntro')}</p>
+ <div class="tpsub" role="group" aria-label="${L('tPrep')}">${TPSUB.map(x=>`<button type="button" data-tps="${x}" aria-pressed="${x===s}" style="--sc:${SUB[x][1]}"><i class="k" style="background:${SUB[x][1]}"></i><span>${sname(x)}</span><small>${dn(x)}/${T[x].length}</small></button>`).join('')}</div>
+ <ol class="tplist">${T[s].map((_,i)=>{const r=mres[tmKey(s,i)],v=!!VID[s+'|'+T[s][i]];return `<li><button type="button" class="tprow${r?' tpok':''}" data-tpo="${s}-${i}"><span class="tpn" aria-hidden="true">${r?'✓':i+1}</span><span class="tpt"><b>${esc(tn(s,i))}</b><small>▶ ${v?L('video'):L('tpSoon')} · 📖 ${L('notes')} · 📝 ${r?L('tpLast')+' '+r.score+'/'+r.max:L('tpMock')}</small></span>${r?`<span class="sr">${L('tpOk')}</span>`:''}<span class="chev" aria-hidden="true">›</span></button></li>`}).join('')}</ol>`};
+const fillPrep=()=>{const p=$('mprep');if(!p)return;const k=lang+TPS+READY+Object.keys(mres).filter(x=>x.startsWith('tm-')).map(x=>x+(mres[x].at||0)).join();if(p._k!==k){p._k=k;p.innerHTML=prepHTML()}};
+const tpOf=()=>{const[,s,i]=OPEN.split('-');return[s,+i]};
+const openTp=(s,i)=>{OPEN='tp-'+s+'-'+i;const M=$('modal');M.hidden=false;document.body.style.overflow='hidden';MOPEN={id:OPEN,t0:Date.now()};
+ if(EX&&EX.k==='tm'&&EX.done)EX=null;TPSTEP=EX&&EX.k==='tm'&&EX.s===s&&EX.i===i?2:VID[s+'|'+T[s][i]]?0:1;trk('task_open',{id:OPEN,kind:'topicprep',s,i,topic:T[s][i]});
+ M.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" style="--sc:${SUB[s][1]}"><div class="mhead"><span><b>${sname(s)}</b> · <span class="xtt">${esc(tn(s,i))}</span></span><span style="display:flex;gap:6px"><button class="btn ghost sm" data-lang="1">${lang==='hi'?'English':'हिंदी'}</button><button class="btn ghost sm" data-close>✕ ${L('closeX')}</button></span></div><div id="panel"></div></div>`;fillPanel()};
+const tpPanel=()=>{const[s,i]=tpOf(),tt=document.querySelector('#modal .xtt');if(tt)tt.textContent=tn(s,i);if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
+ if(TPSTEP===2&&EX&&EX.k==='tm'&&EX.s===s&&EX.i===i){vidHook(null);EX.done?renderResult():renderExam();return}
+ const V=vidOf(s,i),data=lesson(s,i),r=mres[tmKey(s,i)];if(TPSTEP===0&&!V)TPSTEP=1;
+ const steps=[...(V?[[0,'▶',L('tpVid')]]:[]),[1,'📖',L('tpNotes')],[2,'📝',L('tpMock')]],next=(k,t)=>`<div class="tpnext"><button type="button" class="btn" data-tpstep="${k}">${t} ${chev(1)}</button></div>`;
+ let body;
+ if(TPSTEP===0)body=vidHTML(V)+next(1,L('tpNextN'));
+ else if(TPSTEP===1)body=(data?notesHTML(data):`<div class="empty">${L('notReady')}</div>`)+next(2,L('tpNextM'));
+ else{const n=Math.min(SXN.tm,pyqFor(s,i).length+pracFor(s,i).length);
+  body=`<div class="mintro"><h3>📝 ${L('tpMock')}</h3><p style="margin-top:6px">${L('tpInfo').replace('{n}',n)}</p>${r?`<p class="last" style="margin-top:10px">${L('tpLast')}: ${r.score} / ${r.max}${r.best!==undefined?' · '+L('best')+': '+r.best+' / '+r.max:''}</p>`:''}${VIEW?(r?'':vNotTaken(false,'')):n?`<div class="tpgo"><button type="button" class="btn" data-tpgo="1">⏱ ${L('tpTimed').replace('{m}',MCFG.tm.time)}</button><button type="button" class="btn ghost" data-tpgo="0">${L('tpFree')}</button></div>`:`<div class="empty">${L('notReady')}</div>`}</div>`}
+ host().innerHTML=`<div style="--sc:${SUB[s][1]}"><div class="tpstp" role="tablist">${steps.map(([k,ic,t],j)=>`<button type="button" role="tab" data-tpstep="${k}" aria-selected="${k===TPSTEP}"${k===2&&r?' class="ok"':''}><span class="n">${k===2&&r?'✓':j+1}</span><span>${ic} ${t}</span></button>`).join('')}</div>${V?'':`<p class="tpsoon">▶ ${L('tpSoon')}</p>`}${body}</div>`;vidHook(TPSTEP===0?V.meta:null)};
+const startTm=(s,i,timed)=>{if(!READY||VIEW)return;const o=mres[tmKey(s,i)],attempt=((o&&o.tries)||0)+1,items=buildSect('tm',s,attempt,[i]);if(!items.length){host().innerHTML=`<div class="empty">${L('notReady')}</div>`;return}
+ clearInterval(tick);vidHook(null);EX={inPanel:true,k:'tm',n:0,s,i,attempt,free:!timed,secs:[[s,items]],cur:[0,0],ans:{},mark:{},left:MCFG.tm.time*60,started:Date.now(),done:false,confirm:false,filter:'all',clears:0};
+ trk('tm_start',{s,i,topic:T[s][i],attempt,timed,qs:items.length,real:items.filter(x=>x.src).length});renderExam();startTick();const P=$('panel');if(P)P.parentNode.scrollTop=0};
+const tmFinish=()=>{EX.done=true;clearInterval(tick);const r=score(),x=r.R[0],now=Date.now(),k=tmKey(EX.s,EX.i),o=mres[k]||{};EX.used=EX.free?Math.round((now-EX.started)/1000):MCFG.tm.time*60-EX.left;
+ mres[k]={score:r.tot,max:r.max,at:now,best:Math.max(o.best!==undefined?o.best:o.score!==undefined?o.score:r.tot,r.tot),tries:(o.tries||0)+1};store.set('cgl_mres',mres);exSeen();
+ trk('tm_submit',{s:EX.s,i:EX.i,topic:T[EX.s][EX.i],score:r.tot,max:r.max,c:x.c,wr:x.w,sk:x.sk,acc:Math.round(x.c/Math.max(1,x.c+x.w)*100),used:EX.used,timed:!EX.free,timeUp:!EX.free&&EX.left<=0,attempt:EX.attempt,...exDetail()});markActive('tm');
+ renderResult();fillPrep();const P=$('panel');if(P)P.parentNode.scrollTop=0};
+const renderTmResult=()=>{const r=score(),x=r.R[0],o=mres[tmKey(EX.s,EX.i)]||{},rows=[];EX.secs[0][1].forEach((it,qi)=>{const a=EX.ans[qid(0,qi)],st=a===undefined?'skip':a===it.q.a?'ok':'bad';if(EX.filter==='all'||EX.filter===st)rows.push([EX.s,it,a,st])});
+ host().innerHTML=`<section class="band"><div class="in"><h1 style="margin-top:8px">${L('result')}: ${L('tpMock')} · ${esc(tn(EX.s,EX.i))}</h1>
+ <div class="res"><div class="tile"><span class="big">${r.tot}</span><span> / ${r.max} ${L('marks')}</span></div>${tile([[x.c,L('correct')],[x.w,L('wrong')],[x.sk,L('skipped')],[Math.round(x.c/Math.max(1,x.c+x.w)*100)+'%',L('accuracy')],[clock(EX.used||0),L('timeUsed')],...(o.best!==undefined?[[o.best+' / '+r.max,L('best')]]:[])])}</div>
+ <div class="eact">${VIEW?'':`<button type="button" class="btn" data-tpgo="${EX.free?0:1}">↺ ${L('tpAgain')}</button>`}<button type="button" class="btn ghost" data-close>${L('tpAll')}</button></div>
+ ${revHead()}<div class="rv">${reviewCards(rows,1)}</div></div></section>`};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tps],[data-tpo],[data-tpstep],[data-tpgo]');if(!t)return;
+ if(t.dataset.tps){if(t.dataset.tps!==TPS){TPS=t.dataset.tps;store.set('cgl_tps',TPS);trk('tp_subject',{s:TPS});fillPrep()}return}
+ if(t.dataset.tpo){const[s,i]=t.dataset.tpo.split('-');openTp(s,+i);return}
+ if(!OPEN||!/^tp-/.test(OPEN))return;const[s,i]=tpOf();
+ if(t.dataset.tpstep!==undefined){if(EX&&EX.k==='tm'&&EX.done)EX=null;TPSTEP=+t.dataset.tpstep;trk('tp_step',{s,i,step:TPSTEP});tpPanel();const P=$('panel');if(P)P.parentNode.scrollTop=0;return}
+ if(t.dataset.tpgo!==undefined){TPSTEP=2;startTm(s,i,t.dataset.tpgo==='1')}});
 const screens=()=>{hdrUI();const want=onPlan()&&!!$('weekSec');const B=document.body;
- let h=$('mhome'),st=$('mset'),n=$('bnav');
- if(!want){B.classList.remove('has-bn','mt-home','mt-plan','mt-set');[h,st,n].forEach(e=>e&&e.remove());return}
+ let h=$('mhome'),st=$('mset'),n=$('bnav'),pp=$('mprep');
+ if(!want){B.classList.remove('has-bn','mt-home','mt-plan','mt-set','mt-prep');[h,st,n,pp].forEach(e=>e&&e.remove());return}
  if(!h){h=document.createElement('div');h.id='mhome';h.className='mscr';$('app').after(h)}
  if(!st){st=document.createElement('div');st.id='mset';st.className='mscr';h.after(st)}
- B.classList.add('has-bn');['home','plan','set'].forEach(k=>B.classList.toggle('mt-'+k,k===mtab));
+ if(!pp){pp=document.createElement('div');pp.id='mprep';pp.className='mscr';st.before(pp)}
+ B.classList.add('has-bn');['home','plan','set','prep'].forEach(k=>B.classList.toggle('mt-'+k,k===mtab));fillPrep();
  const og2=openUpTo();if(!VIEW&&lastOg!==null&&og2>lastOg&&og2<182)utoast();lastOg=og2;h.innerHTML=homeHTML();fillHome(h);markAct();paneAuto();const sk=SETV+lang+document.body.className+UPD+FULL+(FREQ?FREQ.at:'')+(AUTH.user?AUTH.user.uid+AUTH.user.photo:'')+FEAT.map(f=>featOn(f.k)?1:0).join('');if(st._k!==sk){st._k=sk;st.innerHTML=setHTML()}
  if(!n){n=document.createElement('nav');n.id='bnav';n.className='bn';document.body.appendChild(n);n.addEventListener('click',e=>{const b=e.target.closest('[data-tab2]');if(b)showTab(b.dataset.tab2)})}
- const nh=[['home',L('tHome')],['set',L('tSet')]].map(([k,t])=>`<button type="button" data-tab2="${k}" aria-current="${k===mtab?'page':'false'}"><span class="ic">${TIC[k]}${k==='set'&&UPD?'<i class="udot" aria-label="'+L('updAvail')+'"></i>':''}</span><span>${t}</span></button>`).join('');
- if(n._h!==nh){n._h=nh;n.innerHTML=nh;n.setAttribute('aria-label',L('tHome')+' / '+L('tSet'))}
+ const nh=[['home',L('tHome')],['prep',L('tPrep')],['set',L('tSet')]].map(([k,t])=>`<button type="button" data-tab2="${k}" aria-current="${k===mtab?'page':'false'}"><span class="ic">${TIC[k]}${k==='set'&&UPD?'<i class="udot" aria-label="'+L('updAvail')+'"></i>':''}</span><span>${t}</span></button>`).join('');
+ if(n._h!==nh){n._h=nh;n.innerHTML=nh;n.setAttribute('aria-label',L('tHome')+' / '+L('tPrep')+' / '+L('tSet'))}
  if(!homeShown&&READY){homeShown=true;const cw=curWeek();if(selW!==cw){selW=cw;store.set('cgl_selw',selW);hDayW=null;viewPlan()}}};
-const showTab=k=>{if(k!=='set')SETV='main';if(k===mtab){if(k==='set'&&SETV!=='main'){SETV='main';screens()}scrollTo({top:0,behavior:smooth()});return}trk('screen',{from:mtab,to:k});tabY[mtab]=scrollY;mtab=k;store.set('cgl_mtab',k);screens();
+const showTab=k=>{if(k!=='set')SETV='main';if(k!=='prep'&&OPEN&&/^tp-/.test(OPEN))closeModal();if(k===mtab){if(k==='set'&&SETV!=='main'){SETV='main';screens()}scrollTo({top:0,behavior:smooth()});return}trk('screen',{from:mtab,to:k});tabY[mtab]=scrollY;mtab=k;store.set('cgl_mtab',k);screens();
  scrollTo(0,k==='home'?0:(tabY[k]||0));
- const s=k==='home'?$('mhome'):k==='set'?$('mset'):$('app');if(s&&!RM.matches){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}progress()};
+ const s=k==='home'?$('mhome'):k==='set'?$('mset'):k==='prep'?$('mprep'):$('app');if(s&&!RM.matches){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}progress()};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-hw],[data-hd],#goNow,[data-setlang],[data-settheme],[data-qstep],[data-qall]');if(!t)return;
  if(t.id==='goNow'){hDayW=null;if(mtab!=='home')requestAnimationFrame(()=>showTab('home'));return}
  if(t.dataset.hw!==undefined){const w=+t.dataset.hw;if(w===selW)return;trk('week_select',{to:w,w,via:'chip',locked:!FULL&&w*7>openUpTo()});hSlide=w>selW?1:-1;selW=w;store.set('cgl_selw',selW);hDayW=null;viewPlan();return}
@@ -2004,7 +2086,7 @@ let EVQ=store.get('cgl_evq',[]);if(!Array.isArray(EVQ))EVQ=[];
 /* tracking mode (fb.js TRACK_MODE, admin can flip it in config/app): 'full' = every event batched + progress sync;
    'lean' = Firestore writes only at these key moments (events doc + progress/summary doc), everything else stays local */
 let LEAN=store.get('cgl_lean',null);
-const KEYEV=new Set(['daytest_submit','mock_submit','sect_submit','speed_submit','ca_submit','day_complete','session_start']);
+const KEYEV=new Set(['daytest_submit','mock_submit','sect_submit','speed_submit','tm_submit','ca_submit','day_complete','session_start']);
 let KQ=store.get('cgl_kq',[]);if(!Array.isArray(KQ))KQ=[];let kT=0;
 const keyMoment=()=>{clearTimeout(kT);kT=setTimeout(()=>{kT=0;flushEv()},2500)};
 /* the mode is remembered on the device, so the next start knows it before Firebase answers */
@@ -2014,7 +2096,7 @@ let SUMD=store.get('cgl_sumd',null)||SUM0();
 let LASTACT=null,QT0=Date.now(),MOPEN=null,TAB=null,VT=null,actSec=0,lastIn=Date.now(),evT=0,BSEQ=0;
 const evSaveNow=()=>{clearTimeout(evT);evT=0;store.set('cgl_evq',EVQ);store.set('cgl_sumd',SUMD)};
 const evSave=()=>{if(!evT)evT=setTimeout(evSaveNow,1500)};
-const ctxWD=()=>{try{if(OPEN){const[w,d]=OPEN.split('-').map(Number);return{w,d}}return{w:selW,d:hDay!==null&&mtab==='home'?hDay:undefined}}catch(e){return{}}};
+const ctxWD=()=>{try{if(OPEN&&/^\d/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);return{w,d}}return{w:selW,d:hDay!==null&&mtab==='home'?hDay:undefined}}catch(e){return{}}};
 const skey=k=>String(k).replace(/[^\w-]/g,'_');
 const inc=(p,n)=>{if(n)SUMD.inc[p]=(SUMD.inc[p]||0)+n};
 const vt=e=>`'${e.title||e.topic||e.vid}'`;
