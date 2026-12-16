@@ -1073,6 +1073,9 @@ const store={get(k,d){try{const v=LS.get(k);return v===null?d:JSON.parse(v)}catc
 /* SIMPLE (his ask 15 Dec, "for the time being"): no optional parts, no ticks, day test always open, lean mobile day card.
    Set to false to bring the full app back; nothing below is deleted. */
 const SIMPLE=true;
+/* SIMPLE exceptions (his ask 16 Dec): optional parts still shown in SIMPLE mode */
+const SIMPLE_KEEP={video:true};
+const tabOn=k=>!SIMPLE||NEEDK[k]==='need'||!!SIMPLE_KEEP[k],FIRST_TAB=SIMPLE?'notes':'video';
 if(SIMPLE)document.documentElement.classList.add('simple');
 /* SIMPLE, part 2 (his ask 15 Dec night): a topic shows only Notes, Worked example and Practice, so day tasks
    no longer speak of old papers or news, and an old-papers day opens Practice. */
@@ -1222,7 +1225,7 @@ const askRun=async(s,i)=>{const q=($('askQ')||{}).value?.trim();if(!q||askUsed()
  catch(e){trk('error',{msg:String(e&&e.message||e).slice(0,200),kind:'ask'});const o=$('askOut');if(o)o.insertAdjacentHTML('afterbegin',`<p class="soft">${L('askErr')}</p>`);B.disabled=false;B.textContent=L('askBtn');return}
  refresh()};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#askGo');if(b)askRun(b.dataset.s,+b.dataset.i)});
-const viewTopic=(s,i)=>{CUR={s,i};if(SIMPLE&&NEEDK[ltab]!=='need')ltab=ltab==='pyq'?'practice':'notes';if(ltab==='pyq'&&READY&&!topicPyq(s,i).length)ltab='practice';if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
+const viewTopic=(s,i)=>{CUR={s,i};if(!tabOn(ltab))ltab=ltab==='pyq'?'practice':'notes';if(ltab==='pyq'&&READY&&!topicPyq(s,i).length)ltab='practice';if(!READY){host().innerHTML='<p class="loading">Loading…</p>';return}
  const data=lesson(s,i),title=tn(s,i),color=SUB[s][1],key=s+'-'+i,best=prac[key];
  const extras=RES&&RES.topics?(RES.topics[s+'|'+T[s][i]]||[]):[];
  const vd=VID[s+'|'+T[s][i]],src=vd?(vd.list?'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(vd.list)+'&':'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vd.id)+'?')+'enablejsapi=1&origin='+encodeURIComponent(location.origin):'';
@@ -1239,7 +1242,7 @@ const viewTopic=(s,i)=>{CUR={s,i};if(SIMPLE&&NEEDK[ltab]!=='need')ltab=ltab==='p
  else body=`<p style="margin-top:16px">${L('extraHelp')}</p><div class="extra">${extras.length?extras.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}<span>${esc(x.url)}</span></a>`).join(''):'<p class="soft">—</p>'}</div>`;
  return (SIMPLE?'':`<p class="why why-${NEEDK[k]}">${L('tg_'+NEEDK[k])} · ${L('why_'+k)}</p>`)+body};
  let body=bodyFor(ltab);
- const tabs=[['video',L('video')],['notes',L('notes')],['example',L('example')],['practice',L('practice')+(data?' ('+(data.questions||[]).length+')':'')],...(topicPyq(s,i).length?[['pyq',L('pyqTab')+' ('+topicPyq(s,i).length+')']]:[]),['more',L('more')],['ask',L('askTab')]].filter(([k])=>!SIMPLE||NEEDK[k]==='need');
+ const tabs=[['video',L('video')],['notes',L('notes')],['example',L('example')],['practice',L('practice')+(data?' ('+(data.questions||[]).length+')':'')],...(topicPyq(s,i).length?[['pyq',L('pyqTab')+' ('+topicPyq(s,i).length+')']]:[]),['more',L('more')],['ask',L('askTab')]].filter(([k])=>tabOn(k));
  const ttag=k=>SIMPLE?'':`<em class="ttag tg-${NEEDK[k]}">${L('tg_'+NEEDK[k])}</em>`,dplan=SIMPLE?'':`<div class="dplan">✅ <b>${L('dpT')}</b> ${L('dpB')}</div>`;
  const tabsHTML=`<div class="ltabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-lt="${k}" aria-selected="${ltab===k}">${t}${ttag(k)}</button>`).join('')}</div>${dplan}`;
  if($('panel')&&WIDE.matches){flowTopic(s,i,color,title,tabs,bodyFor);vidHook(vmeta);return}
@@ -1798,7 +1801,7 @@ const route=()=>{const h=location.hash.slice(1)||'plan';let m;
  else viewPlan()};
 const rerender=()=>{if(EX&&!EX.inPanel&&(location.hash.startsWith('#mock-')||location.hash.startsWith('#pyq-')))renderExam();else refresh()};
 let lastHash=location.hash;
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#topic')&&!lastHash.startsWith('#topic-'+location.hash.split('-')[1]))ltab='video';lastHash=location.hash;trk('route',{to:location.hash});route();scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#topic')&&!lastHash.startsWith('#topic-'+location.hash.split('-')[1]))ltab=FIRST_TAB;lastHash=location.hash;trk('route',{to:location.hash});route();scrollTo(0,0)});
 /* ---------- events ---------- */
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.id){const og0=openUpTo();if(t.checked)done[t.dataset.id]=1;else delete done[t.dataset.id];store.set('cgl_done',done);if(t.checked)markActive('tick');onTick(t.dataset.id,t.checked,og0);viewPlan()}
@@ -1816,7 +1819,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-m]'
  if(t.id==='retry'){if(CUR){trk('practice_retry',{s:CUR.s,i:CUR.i,topic:T[CUR.s][CUR.i],tab:ltab});delete pstate[CUR.s+'-'+CUR.i+(ltab==='pyq'?'-pyq':'')];refresh()}return}
  if(t.dataset.close!==undefined){closeModal();return}
  if(t.dataset.lang){lang=lang==='hi'?'en':'hi';trk('lang',{to:lang,via:'lesson'});store.set('cgl_lang',lang);document.body.classList.toggle('hi',lang==='hi');$('lEn').setAttribute('aria-pressed',lang==='en');$('lHi').setAttribute('aria-pressed',lang==='hi');t.textContent=lang==='hi'?'English':'हिंदी';refresh();return}
- if(t.dataset.open){const id=t.dataset.open,[lw,ld]=id.split('-').map(Number);if(!unlocked(lw,ld)){const og=openUpTo();trk('locked_tap',{w:lw,d:ld,id,via:'task'});toast(L('lockMsg').replace('{d}',og+1).replace('{w}',Math.floor(og/7)+1));return}OPEN=id;if(t.dataset.tab)ltab=t.dataset.tab;else if(OPEN){const[w,d,i]=id.split('-').map(Number),tk=tasks(w,d)[i];if(tk.ti!==undefined)ltab=d<6?TABMAP[tk.s][d]:'video'}openModal();return}
+ if(t.dataset.open){const id=t.dataset.open,[lw,ld]=id.split('-').map(Number);if(!unlocked(lw,ld)){const og=openUpTo();trk('locked_tap',{w:lw,d:ld,id,via:'task'});toast(L('lockMsg').replace('{d}',og+1).replace('{w}',Math.floor(og/7)+1));return}OPEN=id;if(t.dataset.tab)ltab=t.dataset.tab;else if(OPEN){const[w,d,i]=id.split('-').map(Number),tk=tasks(w,d)[i];if(tk.ti!==undefined)ltab=d<6?TABMAP[tk.s][d]:FIRST_TAB}openModal();return}
  if(t.dataset.dtest){const[w,d]=t.dataset.dtest.split('-').map(Number);if(!unlocked(w,d)){trk('locked_tap',{w,d,via:'daytest'});toast(lockTxt(w,d));return}if(!ticksDone(w,d)&&!VIEW){toast(L('dtNeedTicks'),'');return}openDt(w,d);return}
  if(t.dataset.dtstart){const[w,d]=t.dataset.dtstart.split('-').map(Number);startDayTest(w,d);return}
  if(t.dataset.dtretry){const[w,d]=t.dataset.dtretry.split('-').map(Number);if(!unlocked(w,d)||!ticksDone(w,d))return;const o=dtest[w+'-'+d];trk('daytest_retry',{w,d,attempt:(o&&!o.mock?o.tries||0:0)+1,prev:o&&o.history&&o.history.length?o.history[o.history.length-1].score:null});clearInterval(tick);EX=null;startDayTest(w,d);const P=$('panel');if(P)P.parentNode.scrollTop=0;return}
@@ -1945,7 +1948,7 @@ let paneT=null,paneL=null;
 const paneTarget=()=>{const w=selW,d=hDay===null?defDay():hDay;if(!unlocked(w,d))return w+'-'+d+'-lock';const A=tasks(w,d),can=t=>t.ti!==undefined||!!t.mock,i=A.findIndex((t,j)=>can(t)&&!done[w+'-'+d+'-'+j]);if(i>=0)return w+'-'+d+'-'+i;if(needTest(w,d)&&ticksDone(w,d))return w+'-'+d+'-t';const m=A.findIndex(t=>t.mock);if(m>=0)return w+'-'+d+'-'+m;const k=A.findIndex(can);return k>=0?w+'-'+d+'-'+k:w+'-'+d+'-rev'};
 const paneAuto=()=>{if(!WIDE.matches||!onPlan()||!$('mhome')||(EX&&EX.inPanel&&!EX.done)||$('shs'))return;if(paneL!==lang){const re=paneL!==null&&OPEN&&!$('modal').hidden;paneL=lang;if(re){if(/-t$/.test(OPEN)){const[w,d]=OPEN.split('-').map(Number);openDt(w,d)}else if(/^\d+-\d+-\d+$/.test(OPEN))openModal();else{const[w,d,k]=OPEN.split('-');openX(+w,+d,k)}return}}const t=paneTarget();if(t===paneT&&!$('modal').hidden)return;paneT=t;const[w,d,x]=t.split('-');
  if(x==='lock'){if(OPEN)closeModal();const M=$('modal');OPEN=null;M.hidden=false;M.innerHTML=`<div class="mbox plock" role="region"><div id="panel"><div class="lockpane"><span class="lkic" aria-hidden="true">🔒</span><p>${esc(lockTxt(+w,+d))}</p></div></div></div>`;return}
- if(OPEN===t)return;if(x==='t'){openDt(+w,+d);return}if(x==='rev'){openX(+w,+d,'rev');return}const tk=tasks(+w,+d)[+x];if(!tk||(tk.ti===undefined&&!tk.mock))return;OPEN=t;if(tk.ti!==undefined)ltab=+d<6?TABMAP[tk.s][+d]:'video';openModal()};
+ if(OPEN===t)return;if(x==='t'){openDt(+w,+d);return}if(x==='rev'){openX(+w,+d,'rev');return}const tk=tasks(+w,+d)[+x];if(!tk||(tk.ti===undefined&&!tk.mock))return;OPEN=t;if(tk.ti!==undefined)ltab=+d<6?TABMAP[tk.s][+d]:FIRST_TAB;openModal()};
 WIDE.addEventListener('change',()=>{paneT=null;if(!WIDE.matches){if(OPEN&&!(EX&&EX.inPanel&&!EX.done))closeModal();else if(!OPEN){const M=$('modal');M.hidden=true;M.innerHTML=''}}else{if(OPEN&&$('panel'))fillPanel()}sched()});
 const screens=()=>{hdrUI();const want=onPlan()&&!!$('weekSec');const B=document.body;
  let h=$('mhome'),st=$('mset'),n=$('bnav');
