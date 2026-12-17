@@ -1,6 +1,64 @@
 {
- "updated": "2026-12-16 17:32 IST",
+ "updated": "2026-12-17 12:22 IST",
  "runs": [
+  {
+   "at": "2026-12-17 12:22 IST",
+   "sources": [
+    {
+     "id": "pib_en",
+     "name": "PIB English feed",
+     "ok": true,
+     "code": 200,
+     "items": 20,
+     "note": "Working (daily news job)"
+    },
+    {
+     "id": "pib_hi",
+     "name": "PIB Hindi feed",
+     "ok": false,
+     "code": 403,
+     "items": 0,
+     "note": "Blocked or empty for the daily news job"
+    },
+    {
+     "id": "pib_rel",
+     "name": "PIB release list",
+     "ok": true,
+     "code": 403,
+     "items": 0,
+     "note": "Pages blocked, so the quiz uses the daily-news copy of PIB items (7 today)"
+    },
+    {
+     "id": "air",
+     "name": "All India Radio",
+     "ok": true,
+     "code": 200,
+     "items": 20,
+     "note": "Working"
+    },
+    {
+     "id": "dd_india",
+     "name": "DD India",
+     "ok": true,
+     "code": 200,
+     "items": 10,
+     "note": "Working"
+    },
+    {
+     "id": "dd_news",
+     "name": "DD News",
+     "ok": false,
+     "code": 0,
+     "items": 0,
+     "note": "Not reachable: URLError - backup only, used when the PIB feed fails",
+     "backup": true
+    }
+   ],
+   "quiz": "sources {'pib': 7, 'pib_from_news_json': 7, 'air': 191, 'dd': 157} (23 requests); new questions 0, new fact cards 33; written: data/ca_auto.json",
+   "news_latest": "2026-12-17",
+   "ca_latest": "2026-12-17",
+   "ca_today": 15
+  },
   {
    "at": "2026-12-16 17:32 IST",
    "sources": [
